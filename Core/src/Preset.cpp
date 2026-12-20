@@ -253,7 +253,69 @@ Preset Preset::capture(const Synth& synth, const SampleBank* bank) {
     return p;
 }
 
-void Preset::apply(Synth& synth, SampleBank* bank, std::vector<std::string>* warnings) const {
+namespace {
+// Sets a layer's Source from a source name; optionally loads the instrument.
+void resolveSource(params::Store& st, SampleBank* bank, int layer, const std::string& src, std::vector<std::string>* warnings,
+                   bool loadNow) {
+    if (src.empty()) return;
+    const int eng = int(st.layer(layer, params::Engine) + 0.5f);
+    if (src.rfind("table:", 0) == 0) {
+        const std::string t = src.substr(6);
+        int found = -1;
+        for (int k = 0; k < numGrainTables(); ++k) if (t == grainTableName(k)) found = k;
+        if (found < 0) { if (warnings) warnings->push_back("unknown grain table " + t); return; }
+        st.setLayer(layer, Source, float(found));
+        return;
+    }
+    const int inst = bank ? bank->find(src) : -1;
+    if (inst < 0) { if (warnings) warnings->push_back("missing instrument " + src); return; }
+    std::string err;
+    if (loadNow && !bank->load(inst, &err) && warnings) warnings->push_back(err);
+    st.setLayer(layer, Source, float(eng == kGranular ? numGrainTables() + inst : inst));
+}
+} // namespace
+
+int Preset::numLayersUsed() const noexcept {
+    int n = 0;
+    for (int l = 0; l < kNumLayers; ++l) {
+        float on = l == 0 ? 1.f : 0.f;
+        const std::string id = "l" + std::to_string(l + 1) + ".on";
+        for (const auto& kv : params) if (kv.first == id) on = kv.second;
+        n += on > 0.5f;
+    }
+    return n;
+}
+
+int loadInstrumentsInUse(const Synth& synth, SampleBank& bank) {
+    int loaded = 0;
+    for (int l = 0; l < kNumLayers; ++l) {
+        if (synth.params().layer(l, On) < 0.5f) continue;
+        const int eng = int(synth.params().layer(l, params::Engine) + 0.5f), src = int(synth.params().layer(l, Source) + 0.5f);
+        int inst = -1;
+        if (eng == kSample) inst = src;
+        else if (eng == kGranular && src >= numGrainTables()) inst = src - numGrainTables();
+        if (inst >= 0 && inst < bank.numInstruments() && !bank.ready(inst) && bank.load(inst)) ++loaded;
+    }
+    return loaded;
+}
+
+void Preset::applyLayer(Synth& synth, SampleBank* bank, int fromLayer, int toLayer, std::vector<std::string>* warnings,
+                        bool loadNow) const {
+    auto& st = synth.params();
+    for (int p = 0; p < kNumLayerParams; ++p) st.setLayer(toLayer, LayerParam(p), kLayerDefs[p].defaultValue);
+    const std::string from = "l" + std::to_string(fromLayer + 1) + ".";
+    for (const auto& kv : params) {
+        if (kv.first.rfind(from, 0) != 0) continue;
+        const std::string target = "l" + std::to_string(toLayer + 1) + "." + kv.first.substr(from.size());
+        const int i = indexOfId(target.c_str());
+        if (i < 0) { if (warnings) warnings->push_back("unknown parameter " + kv.first); continue; }
+        st.set(i, kv.second);
+    }
+    st.setLayer(toLayer, On, 1.f);
+    resolveSource(st, bank, toLayer, sources[fromLayer], warnings, loadNow);
+}
+
+void Preset::apply(Synth& synth, SampleBank* bank, std::vector<std::string>* warnings, bool loadNow) const {
     auto& st = synth.params();
     st.resetToDefaults();
     for (const auto& kv : params) {
@@ -261,23 +323,7 @@ void Preset::apply(Synth& synth, SampleBank* bank, std::vector<std::string>* war
         if (i < 0) { if (warnings) warnings->push_back("unknown parameter " + kv.first); continue; }
         st.set(i, kv.second);
     }
-    for (int l = 0; l < kNumLayers; ++l) {
-        if (sources[l].empty()) continue;
-        const int eng = int(st.layer(l, params::Engine) + 0.5f);
-        if (sources[l].rfind("table:", 0) == 0) {
-            const std::string t = sources[l].substr(6);
-            int found = -1;
-            for (int k = 0; k < numGrainTables(); ++k) if (t == grainTableName(k)) found = k;
-            if (found < 0) { if (warnings) warnings->push_back("unknown grain table " + t); continue; }
-            st.setLayer(l, Source, float(found));
-            continue;
-        }
-        const int inst = bank ? bank->find(sources[l]) : -1;
-        if (inst < 0) { if (warnings) warnings->push_back("missing instrument " + sources[l]); continue; }
-        std::string err;
-        if (!bank->load(inst, &err) && warnings) warnings->push_back(err);
-        st.setLayer(l, Source, float(eng == kGranular ? numGrainTables() + inst : inst));
-    }
+    for (int l = 0; l < kNumLayers; ++l) resolveSource(st, bank, l, sources[l], warnings, loadNow);
     for (int m = 0; m < Synth::kMacros; ++m)
         for (int k = 0; k < Synth::kTargetsPerMacro; ++k) synth.setMacroTarget(m, k, {});
     int used[Synth::kMacros] = {};

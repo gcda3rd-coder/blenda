@@ -736,6 +736,10 @@ def main(out):
         png = cairo.ImageSurface(cairo.FORMAT_ARGB32, 512, 512)
         draw_tile(cairo.Context(png), fam, fn, 512)
         png.write_to_png(os.path.join(out, key + ".png"))
+        ui = cairo.ImageSurface(cairo.FORMAT_ARGB32, 256, 256)   # transparent, for the plugin interface
+        draw_tile(cairo.Context(ui), fam, fn, 256, background=False)
+        os.makedirs(os.path.join(out, "ui"), exist_ok=True)
+        ui.write_to_png(os.path.join(out, "ui", key + ".png"))
     # contact sheet
     cols, tile, pad, lab = 5, 220, 18, 30
     rows = (len(CATS) + cols - 1) // cols

@@ -1,0 +1,268 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Blenda - Copyright (C) 2026 the Blenda authors (see AUTHORS).
+// Free software under the GNU Affero General Public License v3 or later; see LICENSE.
+#include "PluginProcessor.h"
+
+#include "PluginEditor.h"
+#include "blenda/engine/Engines.h"
+
+namespace blenda::desktop {
+
+using namespace params;
+using engine::Preset;
+
+juce::File BlendaProcessor::defaultLibraryFolder() {
+    // 1) Documents/Blenda/Library  2) a "Blenda Library" folder next to the plugin
+    const auto docs = juce::File::getSpecialLocation(juce::File::userDocumentsDirectory).getChildFile("Blenda").getChildFile("Library");
+    if (docs.isDirectory()) return docs;
+    const auto here = juce::File::getSpecialLocation(juce::File::currentExecutableFile).getParentDirectory();
+    for (auto d = here; d.exists() && d != d.getParentDirectory(); d = d.getParentDirectory())
+        if (d.getChildFile("Blenda Library").isDirectory()) return d.getChildFile("Blenda Library");
+    return docs;
+}
+
+BlendaProcessor::BlendaProcessor()
+    : AudioProcessor(BusesProperties().withOutput("Output", juce::AudioChannelSet::stereo(), true)) {
+    params_.reserve(size_t(kNumParams));
+    for (int i = 0; i < kNumParams; ++i) {
+        auto* p = new BlendaParameter(synth_.params(), i);
+        params_.push_back(p);
+        addParameter(p);
+    }
+    for (int m = 0; m < engine::Synth::kMacros; ++m) macroNames_[m] = engine::defaultMacroName(m);
+    for (auto& c : layerCategory_) c = "Oscillators";
+    events_.reserve(2048);
+    synth_.setSampleBank(bank_.get());
+    if (const char* env = std::getenv("BLENDA_LIBRARY")) libraryFolder_ = juce::File(env);
+    else libraryFolder_ = defaultLibraryFolder();
+    bank_->scanLibrary(libraryFolder_.getFullPathName().toStdString());
+    // start with the first piano, so the plugin makes a nice sound out of the box
+    const auto pianos = presets_.inCategory("Pianos");
+    const int concert = presets_.find("Pianos", "Concert Steinway");
+    if (bank_->numInstruments() > 0 && (concert >= 0 || !pianos.isEmpty())) loadPreset(concert >= 0 ? concert : pianos[0], true);
+    else initPreset();
+    startTimerHz(20);
+}
+
+BlendaProcessor::~BlendaProcessor() {
+    stopTimer();
+    loader_.removeAllJobs(true, 10000);
+}
+
+bool BlendaProcessor::isBusesLayoutSupported(const BusesLayout& layouts) const {
+    const auto& out = layouts.getMainOutputChannelSet();
+    return out == juce::AudioChannelSet::stereo() || out == juce::AudioChannelSet::mono();
+}
+
+void BlendaProcessor::prepareToPlay(double sampleRate, int samplesPerBlock) {
+    synth_.prepare(sampleRate, std::max(32, samplesPerBlock));
+    keyboard_.reset();
+    prepared_ = true;
+}
+
+void BlendaProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi) {
+    juce::ScopedNoDenormals noDenormals;
+    const int n = buffer.getNumSamples();
+    keyboard_.processNextMidiBuffer(midi, 0, n, true);   // the on-screen keyboard
+    events_.clear();
+    for (const auto meta : midi) {
+        if (events_.size() >= events_.capacity()) break;   // never allocate here
+        const auto m = meta.getMessage();
+        const auto* raw = m.getRawData();
+        if (m.getRawDataSize() < 2 || (raw[0] & 0xF0) == 0xF0) continue;
+        events_.push_back({ std::clamp(meta.samplePosition, 0, n - 1), raw[0], raw[1], uint8_t(m.getRawDataSize() > 2 ? raw[2] : 0) });
+    }
+    double tempo = 0.0, ppq = 0.0;
+    bool playing = false;
+    if (auto* ph = getPlayHead())
+        if (auto pos = ph->getPosition()) {
+            if (auto bpm = pos->getBpm()) tempo = *bpm;
+            if (auto q = pos->getPpqPosition()) ppq = *q;
+            playing = pos->getIsPlaying();
+        }
+    hostTempo_.store(tempo > 0 ? tempo : double(synth_.params().global(Tempo)), std::memory_order_relaxed);
+    float* L = buffer.getWritePointer(0);
+    float* R = buffer.getNumChannels() > 1 ? buffer.getWritePointer(1) : nullptr;
+    if (R) {
+        synth_.process(L, R, n, events_.data(), int(events_.size()), tempo, ppq, playing);
+    } else {   // mono output: render stereo into a scratch half of the buffer is not possible; mix down in place
+        float tmp[1024];
+        for (int done = 0; done < n; done += 1024) {
+            const int m = std::min(1024, n - done);
+            int first = 0, count = 0;
+            while (first < int(events_.size()) && events_[size_t(first)].offset < done) ++first;
+            while (first + count < int(events_.size()) && events_[size_t(first + count)].offset < done + m) ++count;
+            for (int k = 0; k < count; ++k) events_[size_t(first + k)].offset -= done;
+            synth_.process(L + done, tmp, m, events_.data() + first, count, tempo, ppq, playing);
+            for (int i = 0; i < m; ++i) L[done + i] = 0.5f * (L[done + i] + tmp[i]);
+        }
+    }
+    for (int c = 2; c < buffer.getNumChannels(); ++c) buffer.clear(c, 0, n);
+    midi.clear();
+}
+
+// ---------------------------------------------------------------- presets
+void BlendaProcessor::afterLoad(const Preset& p, int index, bool waitForSamples) {
+    currentPreset_ = index;
+    presetName_ = p.name;
+    presetCategory_ = p.category;
+    for (int m = 0; m < engine::Synth::kMacros; ++m)
+        macroNames_[m] = p.macroNames[m].empty() ? engine::defaultMacroName(m) : p.macroNames[m].c_str();
+    for (int l = 0; l < kNumLayers; ++l) layerCategory_[l] = p.category;
+    for (int l = 0; l < kNumLayers; ++l) {   // a sample layer shows its instrument's own picture
+        const int eng = int(synth_.params().layer(l, params::Engine) + 0.5f);
+        const int src = int(synth_.params().layer(l, Source) + 0.5f);
+        if (eng == engine::kSample && src < bank_->numInstruments()) layerCategory_[l] = bank_->instrument(src).category.c_str();
+    }
+    syncParamsToHost();
+    if (waitForSamples) engine::loadInstrumentsInUse(synth_, *bank_);   // start-up and session restore: ready to play
+    else queueInstrumentLoads();
+    updateHostDisplay(ChangeDetails().withProgramChanged(true));
+    if (onPresetChanged) onPresetChanged();
+}
+
+void BlendaProcessor::loadPreset(int index, bool waitForSamples) {
+    if (index < 0 || index >= presets_.size()) return;
+    const Preset& p = presets_[index].preset;
+    p.apply(synth_, bank_.get(), nullptr, false);
+    afterLoad(p, index, waitForSamples);
+}
+
+void BlendaProcessor::loadPresetIntoLayer(int index, int layer) {
+    if (index < 0 || index >= presets_.size() || layer < 0 || layer >= kNumLayers) return;
+    const Preset& p = presets_[index].preset;
+    p.applyLayer(synth_, bank_.get(), 0, layer, nullptr, false);
+    layerCategory_[layer] = p.category;
+    const int eng = int(synth_.params().layer(layer, params::Engine) + 0.5f), src = int(synth_.params().layer(layer, Source) + 0.5f);
+    if (eng == engine::kSample && src < bank_->numInstruments()) layerCategory_[layer] = bank_->instrument(src).category.c_str();
+    presetName_ = presetName_.endsWith(" *") ? presetName_ : presetName_ + " *";   // edited
+    syncParamsToHost();
+    queueInstrumentLoads();
+    if (onPresetChanged) onPresetChanged();
+}
+
+void BlendaProcessor::initPreset() {
+    Preset init;
+    init.name = "Init";
+    init.category = "Oscillators";
+    init.apply(synth_, bank_.get(), nullptr, false);
+    synth_.params().setLayer(0, FiltType, 0.f);
+    afterLoad(init, -1);
+}
+
+juce::File BlendaProcessor::saveUserPreset(const juce::String& name, const juce::String& category) {
+    Preset p = Preset::capture(synth_, bank_.get());
+    p.name = name.toStdString();
+    p.category = category.toStdString();
+    p.author = "User";
+    for (int m = 0; m < engine::Synth::kMacros; ++m) p.macroNames[m] = macroNames_[m].toStdString();
+    auto f = presets_.saveUser(p);
+    if (f.existsAsFile()) {
+        presetName_ = name;
+        presetCategory_ = category;
+        currentPreset_ = presets_.find(category, name);
+        if (onPresetChanged) onPresetChanged();
+    }
+    return f;
+}
+
+int BlendaProcessor::getNumPrograms() { return std::max(1, presets_.size()); }
+void BlendaProcessor::setCurrentProgram(int index) { loadPreset(index); }
+const juce::String BlendaProcessor::getProgramName(int index) {
+    return index >= 0 && index < presets_.size() ? juce::String(presets_[index].preset.name) : juce::String("Init");
+}
+
+juce::String BlendaProcessor::layerTitle(int layer) const {
+    const int eng = int(synth_.params().layer(layer, params::Engine) + 0.5f);
+    const int src = int(synth_.params().layer(layer, Source) + 0.5f);
+    if (eng == engine::kSample) return src < bank_->numInstruments() ? juce::String(bank_->instrument(src).name) : "(no instrument)";
+    if (eng == engine::kGranular)
+        return src < engine::numGrainTables() ? juce::String("Grains: ") + engine::grainTableName(src)
+             : src - engine::numGrainTables() < bank_->numInstruments() ? "Grains: " + juce::String(bank_->instrument(src - engine::numGrainTables()).name)
+                                                                         : juce::String("Granular");
+    if (eng == engine::kMallet) {
+        const int model = std::clamp(int(synth_.params().layer(layer, E1) * 0.01f * float(engine::numMalletModels())), 0, engine::numMalletModels() - 1);
+        return juce::String("Mallet: ") + engine::malletModelName(model);
+    }
+    return kEngine[std::clamp(eng, 0, 7)] + juce::String(eng == 0 ? " Synth" : "");
+}
+
+bool BlendaProcessor::layerLoading(int layer) const {
+    const int eng = int(synth_.params().layer(layer, params::Engine) + 0.5f), src = int(synth_.params().layer(layer, Source) + 0.5f);
+    int inst = -1;
+    if (eng == engine::kSample) inst = src;
+    else if (eng == engine::kGranular && src >= engine::numGrainTables()) inst = src - engine::numGrainTables();
+    return inst >= 0 && inst < bank_->numInstruments() && !bank_->ready(inst);
+}
+
+// ---------------------------------------------------------------- background work
+void BlendaProcessor::queueInstrumentLoads() {
+    bool needed = false;
+    for (int l = 0; l < kNumLayers; ++l) needed = needed || (synth_.params().layer(l, On) > 0.5f && layerLoading(l));
+    if (!needed || loadsPending_.load() > 0) return;
+    ++loadsPending_;
+    loader_.addJob([this] {
+        engine::loadInstrumentsInUse(synth_, *bank_);
+        --loadsPending_;
+    });
+}
+
+void BlendaProcessor::syncParamsToHost() {
+    for (auto* p : params_) p->syncFromStore();
+}
+
+void BlendaProcessor::timerCallback() {
+    syncParamsToHost();          // macro or preset changes made by Blenda itself
+    queueInstrumentLoads();      // a source picked in the interface or by automation
+}
+
+void BlendaProcessor::setLibraryFolder(const juce::File& dir) {
+    loader_.removeAllJobs(true, 30000);
+    suspendProcessing(true);
+    const Preset keep = Preset::capture(synth_, bank_.get());
+    // a fresh bank: the old instruments' memory is released, indices are rebuilt from names
+    bank_->~SampleBank();
+    new (bank_.get()) engine::SampleBank();
+    libraryFolder_ = dir;
+    bank_->scanLibrary(dir.getFullPathName().toStdString());
+    keep.apply(synth_, bank_.get(), nullptr, false);
+    suspendProcessing(false);
+    queueInstrumentLoads();
+    if (onPresetChanged) onPresetChanged();
+}
+
+// ---------------------------------------------------------------- session state
+void BlendaProcessor::getStateInformation(juce::MemoryBlock& dest) {
+    Preset p = Preset::capture(synth_, bank_.get());
+    p.name = presetName_.toStdString();
+    p.category = presetCategory_.toStdString();
+    for (int m = 0; m < engine::Synth::kMacros; ++m) p.macroNames[m] = macroNames_[m].toStdString();
+    juce::DynamicObject::Ptr root = new juce::DynamicObject();
+    root->setProperty("blendaState", 1);
+    root->setProperty("preset", juce::String(p.toJson()));
+    root->setProperty("presetIndex", currentPreset_);
+    juce::String layers;
+    for (int l = 0; l < kNumLayers; ++l) layers << layerCategory_[l] << (l + 1 < kNumLayers ? "|" : "");
+    root->setProperty("layerCategories", layers);
+    const juce::String json = juce::JSON::toString(juce::var(root.get()), true);
+    dest.replaceAll(json.toRawUTF8(), json.getNumBytesAsUTF8());
+}
+
+void BlendaProcessor::setStateInformation(const void* data, int size) {
+    const juce::var v = juce::JSON::parse(juce::String::fromUTF8(static_cast<const char*>(data), size));
+    if (!v.isObject() || !v.hasProperty("preset")) return;
+    Preset p;
+    if (!p.parse(v["preset"].toString().toStdString())) return;
+    p.apply(synth_, bank_.get(), nullptr, false);
+    afterLoad(p, int(v.getProperty("presetIndex", -1)), true);
+    juce::StringArray cats;
+    cats.addTokens(v.getProperty("layerCategories", "").toString(), "|", "");
+    for (int l = 0; l < kNumLayers && l < cats.size(); ++l) layerCategory_[l] = cats[l];
+    if (onPresetChanged) onPresetChanged();
+}
+
+juce::AudioProcessorEditor* BlendaProcessor::createEditor() { return new BlendaEditor(*this); }
+
+} // namespace blenda::desktop
+
+juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter() { return new blenda::desktop::BlendaProcessor(); }

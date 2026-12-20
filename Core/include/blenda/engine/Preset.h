@@ -40,8 +40,19 @@ struct Preset {
     // Applies to a synth: resets every parameter to default, sets the preset's values, resolves sources
     // (loading sample instruments if needed; blocking, so call off the audio thread or while stopped), and
     // sets the macro routings. Unknown ids and missing instruments are reported in `warnings`.
-    void apply(Synth& synth, SampleBank* bank, std::vector<std::string>* warnings = nullptr) const;
+    // loadNow = false: sources are resolved but not loaded (load them later off the audio thread with
+    // loadInstrumentsInUse()).
+    void apply(Synth& synth, SampleBank* bank, std::vector<std::string>* warnings = nullptr, bool loadNow = true) const;
+
+    // Loads one of this preset's layers into a layer of the synth (that layer's parameters only; the other
+    // layers, effects sends, macros and globals are untouched). How the instrument browser works.
+    void applyLayer(Synth& synth, SampleBank* bank, int fromLayer, int toLayer,
+                    std::vector<std::string>* warnings = nullptr, bool loadNow = true) const;
+    int numLayersUsed() const noexcept;   // layers switched on
 };
+
+// Loads (blocking) every sample instrument the synth's layers currently use. Returns how many it loaded.
+int loadInstrumentsInUse(const Synth& synth, SampleBank& bank);
 
 // Default macro names when a preset does not name them.
 const char* defaultMacroName(int macro) noexcept;
