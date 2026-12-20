@@ -1,0 +1,185 @@
+{
+ "name": "Synth Drums",
+ "category": "Percussion",
+ "author": "Blenda Factory",
+ "comment": "",
+ "tags": [
+  "synth",
+  "electronic"
+ ],
+ "phrase": "drums",
+ "params": {
+  "rev.size": 35,
+  "rev.damp": 55,
+  "rev.predelay": 8,
+  "l1.on": 1,
+  "l1.engine": 0,
+  "l1.voices": 16,
+  "l1.o1.wave": 4,
+  "l1.f.type": 0,
+  "l1.a.dec": 0.35,
+  "l1.a.sus": 0,
+  "l1.a.rel": 0.1,
+  "l1.lfo2.dest": 1,
+  "l1.lfo2.shape": 3,
+  "l1.lfo2.rate": 6,
+  "l1.lfo2.amount": 40,
+  "l1.keyHi": 47,
+  "l2.on": 1,
+  "l2.engine": 0,
+  "l2.voices": 16,
+  "l2.o1.level": 0,
+  "l2.noise": 100,
+  "l2.f.type": 4,
+  "l2.f.cutoff": 6000,
+  "l2.a.dec": 0.08,
+  "l2.a.sus": 0,
+  "l2.a.rel": 0.05,
+  "l2.keyLo": 42,
+  "l2.keyHi": 46,
+  "l2.volume": -3.09,
+  "l3.on": 1,
+  "l3.engine": 0,
+  "l3.voices": 16,
+  "l3.o1.wave": 3,
+  "l3.noise": 60,
+  "l3.f.cutoff": 3000,
+  "l3.a.dec": 0.2,
+  "l3.a.sus": 0,
+  "l3.a.rel": 0.1,
+  "l3.keyLo": 37,
+  "l3.keyHi": 40,
+  "l3.volume": 0.91,
+  "l4.on": 0,
+  "master.volume": 4.5,
+  "l1.volume": -3.09
+ },
+ "sources": {},
+ "macros": [
+  {
+   "macro": 1,
+   "param": "l2.f.cutoff",
+   "depth": 0.35
+  },
+  {
+   "macro": 1,
+   "param": "l3.f.cutoff",
+   "depth": 0.35
+  },
+  {
+   "macro": 2,
+   "param": "l1.a.att",
+   "depth": 0.3
+  },
+  {
+   "macro": 2,
+   "param": "l2.a.att",
+   "depth": 0.3
+  },
+  {
+   "macro": 2,
+   "param": "l3.a.att",
+   "depth": 0.3
+  },
+  {
+   "macro": 3,
+   "param": "l1.a.rel",
+   "depth": 0.3
+  },
+  {
+   "macro": 3,
+   "param": "l2.a.rel",
+   "depth": 0.3
+  },
+  {
+   "macro": 3,
+   "param": "l3.a.rel",
+   "depth": 0.3
+  },
+  {
+   "macro": 4,
+   "param": "l1.send1",
+   "depth": 0.5
+  },
+  {
+   "macro": 4,
+   "param": "l2.send1",
+   "depth": 0.5
+  },
+  {
+   "macro": 4,
+   "param": "l3.send1",
+   "depth": 0.5
+  },
+  {
+   "macro": 5,
+   "param": "l1.volume",
+   "depth": -0.15
+  },
+  {
+   "macro": 5,
+   "param": "l2.volume",
+   "depth": 0.12
+  },
+  {
+   "macro": 5,
+   "param": "l3.volume",
+   "depth": 0.12
+  },
+  {
+   "macro": 6,
+   "param": "l1.lfo1.amp",
+   "depth": 0.35
+  },
+  {
+   "macro": 6,
+   "param": "l2.lfo1.cutoff",
+   "depth": 0.4
+  },
+  {
+   "macro": 6,
+   "param": "l3.lfo1.cutoff",
+   "depth": 0.4
+  },
+  {
+   "macro": 7,
+   "param": "l1.send2",
+   "depth": 0.4
+  },
+  {
+   "macro": 7,
+   "param": "l2.f.drive",
+   "depth": 0.4
+  },
+  {
+   "macro": 7,
+   "param": "l3.f.drive",
+   "depth": 0.4
+  },
+  {
+   "macro": 8,
+   "param": "l1.uni.detune",
+   "depth": 0.3
+  },
+  {
+   "macro": 8,
+   "param": "l2.uni.detune",
+   "depth": 0.3
+  },
+  {
+   "macro": 8,
+   "param": "l3.uni.detune",
+   "depth": 0.3
+  }
+ ],
+ "macroNames": [
+  "Tone",
+  "Attack",
+  "Release",
+  "Space",
+  "Blend",
+  "Motion",
+  "Character",
+  "Width"
+ ]
+}

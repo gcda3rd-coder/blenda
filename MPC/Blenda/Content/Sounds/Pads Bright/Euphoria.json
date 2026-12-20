@@ -1,0 +1,158 @@
+{
+ "name": "Euphoria",
+ "category": "Pads Bright",
+ "author": "Blenda Factory",
+ "comment": "",
+ "tags": [
+  "trance",
+  "big"
+ ],
+ "phrase": "pad",
+ "params": {
+  "rev.size": 72,
+  "rev.damp": 45,
+  "rev.predelay": 25,
+  "dly.div": 9,
+  "dly.fb": 35,
+  "l1.on": 1,
+  "l1.engine": 0,
+  "l1.voices": 16,
+  "l1.o1.wave": 0,
+  "l1.o2.wave": 0,
+  "l1.o2.level": 70,
+  "l1.o2.fine": 7,
+  "l1.unison": 7,
+  "l1.uni.detune": 30,
+  "l1.f.type": 1,
+  "l1.f.cutoff": 3000,
+  "l1.f.res": 12,
+  "l1.f.env": 15,
+  "l1.fe.att": 1.0,
+  "l1.fe.dec": 2.0,
+  "l1.fe.sus": 40,
+  "l1.a.att": 0.4,
+  "l1.a.dec": 2,
+  "l1.a.sus": 90,
+  "l1.a.rel": 2.2,
+  "l1.send1": 50,
+  "l1.send2": 25,
+  "l2.on": 1,
+  "l2.engine": 0,
+  "l2.voices": 16,
+  "l2.o1.wave": 0,
+  "l2.o2.wave": 0,
+  "l2.o2.level": 70,
+  "l2.o2.fine": 7,
+  "l2.unison": 3,
+  "l2.uni.detune": 20,
+  "l2.f.type": 1,
+  "l2.f.cutoff": 2000,
+  "l2.f.res": 12,
+  "l2.f.env": 15,
+  "l2.fe.att": 1.0,
+  "l2.fe.dec": 2.0,
+  "l2.fe.sus": 40,
+  "l2.a.att": 0.9,
+  "l2.a.dec": 2,
+  "l2.a.sus": 90,
+  "l2.a.rel": 2.2,
+  "l2.send1": 40,
+  "l2.transpose": -12,
+  "l2.volume": -8,
+  "l3.on": 0,
+  "l4.on": 0
+ },
+ "sources": {},
+ "macros": [
+  {
+   "macro": 1,
+   "param": "l1.f.cutoff",
+   "depth": 0.35
+  },
+  {
+   "macro": 1,
+   "param": "l2.f.cutoff",
+   "depth": 0.35
+  },
+  {
+   "macro": 2,
+   "param": "l1.a.att",
+   "depth": 0.3
+  },
+  {
+   "macro": 2,
+   "param": "l2.a.att",
+   "depth": 0.3
+  },
+  {
+   "macro": 3,
+   "param": "l1.a.rel",
+   "depth": 0.3
+  },
+  {
+   "macro": 3,
+   "param": "l2.a.rel",
+   "depth": 0.3
+  },
+  {
+   "macro": 4,
+   "param": "l1.send1",
+   "depth": 0.5
+  },
+  {
+   "macro": 4,
+   "param": "l2.send1",
+   "depth": 0.5
+  },
+  {
+   "macro": 5,
+   "param": "l1.volume",
+   "depth": -0.15
+  },
+  {
+   "macro": 5,
+   "param": "l2.volume",
+   "depth": 0.12
+  },
+  {
+   "macro": 6,
+   "param": "l1.lfo1.cutoff",
+   "depth": 0.4
+  },
+  {
+   "macro": 6,
+   "param": "l2.lfo1.cutoff",
+   "depth": 0.4
+  },
+  {
+   "macro": 7,
+   "param": "l1.f.drive",
+   "depth": 0.4
+  },
+  {
+   "macro": 7,
+   "param": "l2.f.drive",
+   "depth": 0.4
+  },
+  {
+   "macro": 8,
+   "param": "l1.uni.detune",
+   "depth": 0.3
+  },
+  {
+   "macro": 8,
+   "param": "l2.uni.detune",
+   "depth": 0.3
+  }
+ ],
+ "macroNames": [
+  "Tone",
+  "Attack",
+  "Release",
+  "Space",
+  "Blend",
+  "Motion",
+  "Character",
+  "Width"
+ ]
+}

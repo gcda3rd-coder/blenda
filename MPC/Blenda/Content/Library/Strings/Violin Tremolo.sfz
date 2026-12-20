@@ -1,0 +1,20 @@
+// Violin Tremolo - Blenda sample instrument
+// Source: Versilian Studios Chamber Orchestra 2 Community Edition, CC0 1.0
+// Tuning: each sample tuned to pitch
+// Edited for Blenda (trimmed, looped, levelled); remains CC0.
+<control>
+default_path=Violin Tremolo/
+<global>
+ampeg_release=0.3
+
+<region> sample=055_L1_R1.flac pitch_keycenter=55 lokey=0 hikey=56 lovel=1 hivel=127 tune=-6.4 loop_mode=loop_continuous loop_start=91396 loop_end=134008
+<region> sample=057_L1_R1.flac pitch_keycenter=57 lokey=57 hikey=58 lovel=1 hivel=127 tune=-12.1 loop_mode=loop_continuous loop_start=83634 loop_end=126397
+<region> sample=059_L1_R1.flac pitch_keycenter=59 lokey=59 hikey=60 lovel=1 hivel=127 tune=-5.8 loop_mode=loop_continuous loop_start=81102 loop_end=124447
+<region> sample=062_L1_R1.flac pitch_keycenter=62 lokey=61 hikey=64 lovel=1 hivel=127 tune=-9.5 loop_mode=loop_continuous loop_start=100152 loop_end=142975
+<region> sample=066_L1_R1.flac pitch_keycenter=66 lokey=65 hikey=67 lovel=1 hivel=127 tune=4.4 loop_mode=loop_continuous loop_start=95516 loop_end=138975
+<region> sample=069_L1_R1.flac pitch_keycenter=69 lokey=68 hikey=70 lovel=1 hivel=127 tune=-3.4 loop_mode=loop_continuous loop_start=78905 loop_end=122104
+<region> sample=072_L1_R1.flac pitch_keycenter=72 lokey=71 hikey=74 lovel=1 hivel=127 loop_mode=loop_continuous loop_start=83790 loop_end=127179
+<region> sample=076_L1_R1.flac pitch_keycenter=76 lokey=75 hikey=77 lovel=1 hivel=127 loop_mode=loop_continuous loop_start=91486 loop_end=134515
+<region> sample=079_L1_R1.flac pitch_keycenter=79 lokey=78 hikey=81 lovel=1 hivel=127 loop_mode=loop_continuous loop_start=97353 loop_end=140455
+<region> sample=083_L1_R1.flac pitch_keycenter=83 lokey=82 hikey=84 lovel=1 hivel=127 loop_mode=loop_continuous loop_start=78656 loop_end=121807
+<region> sample=086_L1_R1.flac pitch_keycenter=86 lokey=85 hikey=127 lovel=1 hivel=127 loop_mode=loop_continuous loop_start=89336 loop_end=132445

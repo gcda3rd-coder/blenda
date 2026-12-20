@@ -1,0 +1,95 @@
+{
+ "name": "Octave Lead",
+ "category": "Classic Leads",
+ "author": "Blenda Factory",
+ "comment": "",
+ "tags": [
+  "octave"
+ ],
+ "phrase": "lead",
+ "params": {
+  "rev.size": 35,
+  "rev.damp": 55,
+  "rev.predelay": 8,
+  "dly.div": 6,
+  "dly.fb": 30,
+  "dly.level": -6,
+  "l1.on": 1,
+  "l1.engine": 0,
+  "l1.voices": 1,
+  "l1.polyMode": 2,
+  "l1.glide": 40,
+  "l1.o1.wave": 0,
+  "l1.f.cutoff": 2500,
+  "l1.f.res": 20,
+  "l1.f.env": 25,
+  "l1.fe.dec": 0.4,
+  "l1.fe.sus": 50,
+  "l1.a.att": 0.005,
+  "l1.a.dec": 0.6,
+  "l1.a.sus": 90,
+  "l1.a.rel": 0.25,
+  "l1.lfo1.pitch": 12,
+  "l1.lfo1.rate": 5.5,
+  "l1.lfo1.delay": 0.5,
+  "l1.send1": 20,
+  "l1.send2": 20,
+  "l1.bendRange": 2,
+  "l1.o2.wave": 0,
+  "l1.o2.semi": 12,
+  "l1.o2.level": 60,
+  "l2.on": 0,
+  "l3.on": 0,
+  "l4.on": 0,
+  "master.volume": 6.0,
+  "l1.volume": -0.66
+ },
+ "sources": {},
+ "macros": [
+  {
+   "macro": 1,
+   "param": "l1.f.cutoff",
+   "depth": 0.35
+  },
+  {
+   "macro": 2,
+   "param": "l1.a.att",
+   "depth": 0.3
+  },
+  {
+   "macro": 3,
+   "param": "l1.a.rel",
+   "depth": 0.3
+  },
+  {
+   "macro": 4,
+   "param": "l1.send1",
+   "depth": 0.5
+  },
+  {
+   "macro": 6,
+   "param": "l1.lfo1.cutoff",
+   "depth": 0.4
+  },
+  {
+   "macro": 7,
+   "param": "l1.f.drive",
+   "depth": 0.4
+  },
+  {
+   "macro": 8,
+   "param": "l1.uni.detune",
+   "depth": 0.3
+  }
+ ],
+ "macroNames": [
+  "Tone",
+  "Attack",
+  "Release",
+  "Space",
+  "Blend",
+  "Motion",
+  "Character",
+  "Width"
+ ]
+}

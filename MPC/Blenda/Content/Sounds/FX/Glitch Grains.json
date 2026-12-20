@@ -1,0 +1,90 @@
+{
+ "name": "Glitch Grains",
+ "category": "FX",
+ "author": "Blenda Factory",
+ "comment": "",
+ "tags": [
+  "glitch"
+ ],
+ "phrase": "pad",
+ "params": {
+  "rev.size": 72,
+  "rev.damp": 45,
+  "rev.predelay": 25,
+  "l1.on": 1,
+  "l1.engine": 2,
+  "l1.e1": 30.0,
+  "l1.e2": 80.0,
+  "l1.e3": 8.0,
+  "l1.e4": 75.0,
+  "l1.e5": 60.0,
+  "l1.e6": 50.0,
+  "l1.e7": 50.0,
+  "l1.e8": 50.0,
+  "l1.f.type": 0,
+  "l1.a.att": 0.01,
+  "l1.a.sus": 100,
+  "l1.a.rel": 0.5,
+  "l1.velAmp": 30,
+  "l1.voices": 12,
+  "l1.send1": 35,
+  "l1.fx1.type": 12,
+  "l1.fx1.p1": 40,
+  "l1.fx1.p2": 30,
+  "l1.fx1.p3": 50,
+  "l1.fx1.mix": 40,
+  "l2.on": 0,
+  "l3.on": 0,
+  "l4.on": 0
+ },
+ "sources": {
+  "l1": "table:Metal"
+ },
+ "macros": [
+  {
+   "macro": 1,
+   "param": "l1.f.cutoff",
+   "depth": 0.3
+  },
+  {
+   "macro": 2,
+   "param": "l1.a.att",
+   "depth": 0.3
+  },
+  {
+   "macro": 3,
+   "param": "l1.a.rel",
+   "depth": 0.3
+  },
+  {
+   "macro": 4,
+   "param": "l1.send1",
+   "depth": 0.5
+  },
+  {
+   "macro": 6,
+   "param": "l1.e6",
+   "depth": 0.3
+  },
+  {
+   "macro": 7,
+   "param": "l1.fx1.mix",
+   "depth": 0.5
+  },
+  {
+   "macro": 8,
+   "param": "l1.e7",
+   "depth": 0.4
+  }
+ ],
+ "macroNames": [
+  "Tone",
+  "Attack",
+  "Release",
+  "Space",
+  "Blend",
+  "Motion",
+  "Character",
+  "Width"
+ ]
+}

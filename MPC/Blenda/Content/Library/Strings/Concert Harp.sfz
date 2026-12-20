@@ -1,0 +1,33 @@
+// Concert Harp - Blenda sample instrument
+// Source: Versilian Community Sample Library (VCSL) by Versilian Studios, CC0 1.0
+// Tuning: each sample tuned to pitch
+// Edited for Blenda (trimmed, looped, levelled); remains CC0.
+<control>
+default_path=Concert Harp/
+<global>
+ampeg_release=0.3
+
+<region> sample=028_L1_R1.flac pitch_keycenter=28 lokey=0 hikey=31 lovel=1 hivel=63
+<region> sample=028_L2_R1.flac pitch_keycenter=28 lokey=0 hikey=31 lovel=64 hivel=127
+<region> sample=035_L1_R1.flac pitch_keycenter=35 lokey=32 hikey=38 lovel=1 hivel=63 tune=13.3
+<region> sample=035_L2_R1.flac pitch_keycenter=35 lokey=32 hikey=38 lovel=64 hivel=127 tune=7.5
+<region> sample=041_L1_R1.flac pitch_keycenter=41 lokey=39 hikey=44 lovel=1 hivel=63
+<region> sample=041_L2_R1.flac pitch_keycenter=41 lokey=39 hikey=44 lovel=64 hivel=127
+<region> sample=048_L1_R1.flac pitch_keycenter=48 lokey=45 hikey=51 lovel=1 hivel=63
+<region> sample=048_L2_R1.flac pitch_keycenter=48 lokey=45 hikey=51 lovel=64 hivel=127
+<region> sample=055_L1_R1.flac pitch_keycenter=55 lokey=52 hikey=58 lovel=1 hivel=63 tune=4.9
+<region> sample=055_L2_R1.flac pitch_keycenter=55 lokey=52 hikey=58 lovel=64 hivel=127
+<region> sample=062_L1_R1.flac pitch_keycenter=62 lokey=59 hikey=65 lovel=1 hivel=63 tune=11.4
+<region> sample=062_L2_R1.flac pitch_keycenter=62 lokey=59 hikey=65 lovel=64 hivel=127 tune=11.5
+<region> sample=069_L1_R1.flac pitch_keycenter=69 lokey=66 hikey=72 lovel=1 hivel=63 tune=10
+<region> sample=069_L2_R1.flac pitch_keycenter=69 lokey=66 hikey=72 lovel=64 hivel=127 tune=8.6
+<region> sample=076_L1_R1.flac pitch_keycenter=76 lokey=73 hikey=79 lovel=1 hivel=63 tune=11.1
+<region> sample=076_L2_R1.flac pitch_keycenter=76 lokey=73 hikey=79 lovel=64 hivel=127 tune=12.3
+<region> sample=083_L1_R1.flac pitch_keycenter=83 lokey=80 hikey=86 lovel=1 hivel=63 tune=7.4
+<region> sample=083_L2_R1.flac pitch_keycenter=83 lokey=80 hikey=86 lovel=64 hivel=127 tune=11.3
+<region> sample=089_L1_R1.flac pitch_keycenter=89 lokey=87 hikey=92 lovel=1 hivel=63 tune=11.8
+<region> sample=089_L2_R1.flac pitch_keycenter=89 lokey=87 hikey=92 lovel=64 hivel=127 tune=11.8
+<region> sample=095_L1_R1.flac pitch_keycenter=95 lokey=93 hikey=98 lovel=1 hivel=63 tune=8.8
+<region> sample=095_L2_R1.flac pitch_keycenter=95 lokey=93 hikey=98 lovel=64 hivel=127 tune=13.8
+<region> sample=101_L1_R1.flac pitch_keycenter=101 lokey=99 hikey=127 lovel=1 hivel=63 tune=26.8
+<region> sample=101_L2_R1.flac pitch_keycenter=101 lokey=99 hikey=127 lovel=64 hivel=127 tune=26.8

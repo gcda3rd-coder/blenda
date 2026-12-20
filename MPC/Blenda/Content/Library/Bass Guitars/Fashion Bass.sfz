@@ -1,0 +1,29 @@
+// Fashion Bass - Blenda sample instrument
+// Source: Fashionbass by Karoryfer Samples, CC0 1.0
+// Tuning: each sample tuned to pitch
+// Edited for Blenda (trimmed, looped, levelled); remains CC0.
+<control>
+default_path=Fashion Bass/
+<global>
+ampeg_release=0.3
+
+<region> sample=018_L1_R1.flac pitch_keycenter=18 lokey=0 hikey=21 lovel=1 hivel=63
+<region> sample=018_L2_R1.flac pitch_keycenter=18 lokey=0 hikey=21 lovel=64 hivel=127
+<region> sample=024_L1_R1.flac pitch_keycenter=24 lokey=22 hikey=26 lovel=1 hivel=63
+<region> sample=024_L2_R1.flac pitch_keycenter=24 lokey=22 hikey=26 lovel=64 hivel=127
+<region> sample=029_L1_R1.flac pitch_keycenter=29 lokey=27 hikey=32 lovel=1 hivel=63
+<region> sample=029_L2_R1.flac pitch_keycenter=29 lokey=27 hikey=32 lovel=64 hivel=127
+<region> sample=035_L1_R1.flac pitch_keycenter=35 lokey=33 hikey=38 lovel=1 hivel=63 tune=-6
+<region> sample=035_L2_R1.flac pitch_keycenter=35 lokey=33 hikey=38 lovel=64 hivel=127 tune=-36.2
+<region> sample=041_L1_R1.flac pitch_keycenter=41 lokey=39 hikey=44 lovel=1 hivel=63 tune=-23.4
+<region> sample=041_L2_R1.flac pitch_keycenter=41 lokey=39 hikey=44 lovel=64 hivel=127 tune=-23.4
+<region> sample=047_L1_R1.flac pitch_keycenter=47 lokey=45 hikey=50 lovel=1 hivel=63
+<region> sample=047_L2_R1.flac pitch_keycenter=47 lokey=45 hikey=50 lovel=64 hivel=127 tune=-17
+<region> sample=053_L1_R1.flac pitch_keycenter=53 lokey=51 hikey=56 lovel=1 hivel=63 tune=-10
+<region> sample=053_L2_R1.flac pitch_keycenter=53 lokey=51 hikey=56 lovel=64 hivel=127 tune=-10
+<region> sample=059_L1_R1.flac pitch_keycenter=59 lokey=57 hikey=62 lovel=1 hivel=63
+<region> sample=059_L2_R1.flac pitch_keycenter=59 lokey=57 hikey=62 lovel=64 hivel=127 tune=-6.1
+<region> sample=065_L1_R1.flac pitch_keycenter=65 lokey=63 hikey=67 lovel=1 hivel=63
+<region> sample=065_L2_R1.flac pitch_keycenter=65 lokey=63 hikey=67 lovel=64 hivel=127
+<region> sample=069_L1_R1.flac pitch_keycenter=69 lokey=68 hikey=127 lovel=1 hivel=63 tune=7
+<region> sample=069_L2_R1.flac pitch_keycenter=69 lokey=68 hikey=127 lovel=64 hivel=127 tune=6.2

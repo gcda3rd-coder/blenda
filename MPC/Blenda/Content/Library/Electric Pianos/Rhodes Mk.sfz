@@ -1,0 +1,25 @@
+// Rhodes Mk - Blenda sample instrument
+// Source: jRhodes3d by Jeff Learman, CC0 1.0
+// Tuning: each sample tuned to pitch
+// Edited for Blenda (trimmed, looped, levelled); remains CC0.
+<control>
+default_path=Rhodes Mk/
+<global>
+ampeg_release=0.3
+
+<region> sample=029_L1_R1.flac pitch_keycenter=29 lokey=0 hikey=34 lovel=1 hivel=63
+<region> sample=029_L2_R1.flac pitch_keycenter=29 lokey=0 hikey=34 lovel=64 hivel=127
+<region> sample=040_L1_R1.flac pitch_keycenter=40 lokey=35 hikey=45 lovel=1 hivel=63
+<region> sample=040_L2_R1.flac pitch_keycenter=40 lokey=35 hikey=45 lovel=64 hivel=127 tune=-6.1
+<region> sample=050_L1_R1.flac pitch_keycenter=50 lokey=46 hikey=54 lovel=1 hivel=63
+<region> sample=050_L2_R1.flac pitch_keycenter=50 lokey=46 hikey=54 lovel=64 hivel=127 tune=-7.7
+<region> sample=059_L1_R1.flac pitch_keycenter=59 lokey=55 hikey=62 lovel=1 hivel=63
+<region> sample=059_L2_R1.flac pitch_keycenter=59 lokey=55 hikey=62 lovel=64 hivel=127
+<region> sample=065_L1_R1.flac pitch_keycenter=65 lokey=63 hikey=70 lovel=1 hivel=63
+<region> sample=065_L2_R1.flac pitch_keycenter=65 lokey=63 hikey=70 lovel=64 hivel=127
+<region> sample=076_L1_R1.flac pitch_keycenter=76 lokey=71 hikey=81 lovel=1 hivel=63 tune=-4
+<region> sample=076_L2_R1.flac pitch_keycenter=76 lokey=71 hikey=81 lovel=64 hivel=127 tune=-4.8
+<region> sample=086_L1_R1.flac pitch_keycenter=86 lokey=82 hikey=91 lovel=1 hivel=63 tune=-3.7
+<region> sample=086_L2_R1.flac pitch_keycenter=86 lokey=82 hikey=91 lovel=64 hivel=127 tune=-4.2
+<region> sample=096_L1_R1.flac pitch_keycenter=96 lokey=92 hikey=127 lovel=1 hivel=63 tune=-4.9
+<region> sample=096_L2_R1.flac pitch_keycenter=96 lokey=92 hikey=127 lovel=64 hivel=127 tune=-6

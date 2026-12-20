@@ -1,0 +1,23 @@
+// Trombone Staccato - Blenda sample instrument
+// Source: Versilian Studios Chamber Orchestra 2 Community Edition, CC0 1.0
+// Tuning: each sample tuned to pitch
+// Edited for Blenda (trimmed, looped, levelled); remains CC0.
+<control>
+default_path=Trombone Staccato/
+<global>
+ampeg_release=0.3
+
+<region> sample=034_L1_R1.flac pitch_keycenter=34 lokey=0 hikey=37 lovel=1 hivel=63 tune=-3.8
+<region> sample=034_L2_R1.flac pitch_keycenter=34 lokey=0 hikey=37 lovel=64 hivel=127
+<region> sample=041_L1_R1.flac pitch_keycenter=41 lokey=38 hikey=43 lovel=1 hivel=63 tune=-10.2
+<region> sample=041_L2_R1.flac pitch_keycenter=41 lokey=38 hikey=43 lovel=64 hivel=127 tune=-10.2
+<region> sample=046_L1_R1.flac pitch_keycenter=46 lokey=44 hikey=49 lovel=1 hivel=63
+<region> sample=046_L2_R1.flac pitch_keycenter=46 lokey=44 hikey=49 lovel=64 hivel=127
+<region> sample=053_L1_R1.flac pitch_keycenter=53 lokey=50 hikey=55 lovel=1 hivel=63
+<region> sample=053_L2_R1.flac pitch_keycenter=53 lokey=50 hikey=55 lovel=64 hivel=127
+<region> sample=058_L1_R1.flac pitch_keycenter=58 lokey=56 hikey=60 lovel=1 hivel=63
+<region> sample=058_L2_R1.flac pitch_keycenter=58 lokey=56 hikey=60 lovel=64 hivel=127
+<region> sample=062_L1_R1.flac pitch_keycenter=62 lokey=61 hikey=63 lovel=1 hivel=63
+<region> sample=062_L2_R1.flac pitch_keycenter=62 lokey=61 hikey=63 lovel=64 hivel=127 tune=4.1
+<region> sample=065_L1_R1.flac pitch_keycenter=65 lokey=64 hikey=127 lovel=1 hivel=63
+<region> sample=065_L2_R1.flac pitch_keycenter=65 lokey=64 hikey=127 lovel=64 hivel=127

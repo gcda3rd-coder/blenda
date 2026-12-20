@@ -1,0 +1,77 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Blenda - Copyright (C) 2026 the Blenda authors (see AUTHORS).
+// Free software under the GNU Affero General Public License v3 or later; see LICENSE.
+//
+// One of the four instrument layers: its voices (poly / mono / legato, with stealing), key and velocity
+// zone, MIDI channel, performance controllers, and its own EQ and effects chain (Effects.h).
+#pragma once
+
+#include "Voice.h"
+
+#include <array>
+
+namespace blenda::engine {
+
+class LayerEffects;
+
+// Host transport at the start of a render call (for the arpeggiator's sync).
+struct Transport {
+    double ppq = 0.0;      // position in quarter notes
+    bool playing = false;
+};
+
+class Layer {
+public:
+    static constexpr int kMaxVoices = 32;
+
+    Layer();
+    ~Layer();
+    void prepare(float sampleRate, int maxBlock, int layerIndex);
+    void reset() noexcept;
+    void setSources(SourceSet* s) noexcept;
+
+    bool accepts(int channel, int note, int velocity, const LayerSnapshot& s) const noexcept;
+    void noteOn(int note, float velocity, const LayerSnapshot& s) noexcept;
+    void noteOff(int note, const LayerSnapshot& s) noexcept;
+    void allNotesOff() noexcept;
+    void killVoices() noexcept;   // silences at once (no release); effects tails keep ringing
+    void setSustain(bool on, const LayerSnapshot& s) noexcept;
+    Performance& perf() noexcept { return perf_; }
+
+    // Renders this layer (arpeggiator, voices, EQ, effects, volume and pan) into L/R (overwritten), n <= maxBlock.
+    void render(float* L, float* R, int n, const LayerSnapshot& s, double tempo, const Transport& tr = {}) noexcept;
+    int activeVoices() const noexcept;
+    int arpStepPlaying() const noexcept { return arpLastStep_; }   // for the SEQUENCE page; -1 = idle
+
+private:
+    void voiceNoteOn(int note, float velocity, const LayerSnapshot& s) noexcept;
+    void voiceNoteOff(int note, const LayerSnapshot& s) noexcept;
+    void renderVoices(float* L, float* R, int n, const LayerSnapshot& s) noexcept;
+    void arpTrigger(const LayerSnapshot& s) noexcept;
+    void arpReleasePlaying(const LayerSnapshot& s) noexcept;
+    double arpStepSamples(const LayerSnapshot& s, double tempo, int64_t stepIndex) const noexcept;
+
+    float sr_ = 48000.f;
+    int index_ = 0;
+    std::array<Voice, kMaxVoices> voices_;
+    Performance perf_;
+    uint64_t counter_ = 0;
+    // mono / legato note stack
+    std::array<int, 16> stack_ {};
+    int stackSize_ = 0;
+    float lastNote_ = 60.f;
+    LayerEffects* fx_ = nullptr;
+    // arpeggiator
+    struct Held { int note; float vel; uint32_t order; };
+    std::array<Held, 32> held_ {};
+    int heldCount_ = 0, keysDown_ = 0, arpLastStep_ = -1;
+    uint32_t heldOrder_ = 0, arpRng_ = 0x2545F491u;
+    bool arpWasOn_ = false;
+    double arpToNext_ = 0.0, arpGateLeft_ = -1.0;
+    int64_t arpStep_ = 0;
+    std::array<int, 32> arpPlaying_ {};
+    int arpPlayingCount_ = 0;
+    dsp::Smoother gainL_, gainR_;
+};
+
+} // namespace blenda::engine

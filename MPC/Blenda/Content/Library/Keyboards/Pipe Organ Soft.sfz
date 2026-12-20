@@ -1,0 +1,20 @@
+// Pipe Organ Soft - Blenda sample instrument
+// Source: Versilian Studios Chamber Orchestra 2 Community Edition, CC0 1.0
+// Tuning: each sample tuned to pitch
+// Edited for Blenda (trimmed, looped, levelled); remains CC0.
+<control>
+default_path=Pipe Organ Soft/
+<global>
+ampeg_release=0.3
+
+<region> sample=036_L1_R1.flac pitch_keycenter=36 lokey=0 hikey=39 lovel=1 hivel=127 loop_mode=loop_continuous loop_start=89982 loop_end=131812
+<region> sample=042_L1_R1.flac pitch_keycenter=42 lokey=40 hikey=45 lovel=1 hivel=127 tune=-17.3 loop_mode=loop_continuous loop_start=90107 loop_end=132139
+<region> sample=048_L1_R1.flac pitch_keycenter=48 lokey=46 hikey=51 lovel=1 hivel=127 tune=-6.9 loop_mode=loop_continuous loop_start=85208 loop_end=128506
+<region> sample=054_L1_R1.flac pitch_keycenter=54 lokey=52 hikey=56 lovel=1 hivel=127 tune=-6.9 loop_mode=loop_continuous loop_start=81338 loop_end=124927
+<region> sample=058_L1_R1.flac pitch_keycenter=58 lokey=57 hikey=60 lovel=1 hivel=127 tune=-9.4 loop_mode=loop_continuous loop_start=85400 loop_end=128440
+<region> sample=063_L1_R1.flac pitch_keycenter=63 lokey=61 hikey=66 lovel=1 hivel=127 loop_mode=loop_continuous loop_start=96705 loop_end=139593
+<region> sample=069_L1_R1.flac pitch_keycenter=69 lokey=67 hikey=72 lovel=1 hivel=127 tune=4.1 loop_mode=loop_continuous loop_start=98316 loop_end=141733
+<region> sample=075_L1_R1.flac pitch_keycenter=75 lokey=73 hikey=78 lovel=1 hivel=127 tune=3.1 loop_mode=loop_continuous loop_start=74317 loop_end=117591
+<region> sample=081_L1_R1.flac pitch_keycenter=81 lokey=79 hikey=84 lovel=1 hivel=127 loop_mode=loop_continuous loop_start=80286 loop_end=123540
+<region> sample=087_L1_R1.flac pitch_keycenter=87 lokey=85 hikey=90 lovel=1 hivel=127 tune=6.8 loop_mode=loop_continuous loop_start=96318 loop_end=139438
+<region> sample=093_L1_R1.flac pitch_keycenter=93 lokey=91 hikey=127 lovel=1 hivel=127 loop_mode=loop_continuous loop_start=82291 loop_end=125545

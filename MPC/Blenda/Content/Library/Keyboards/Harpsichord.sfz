@@ -1,0 +1,28 @@
+// Harpsichord - Blenda sample instrument
+// Source: Versilian Community Sample Library (VCSL) by Versilian Studios, CC0 1.0
+// Tuning: each sample tuned to pitch
+// Edited for Blenda (trimmed, looped, levelled); remains CC0.
+<control>
+default_path=Harpsichord/
+<global>
+ampeg_release=0.3
+
+<region> sample=030_L1_R1.flac pitch_keycenter=30 lokey=0 hikey=32 lovel=1 hivel=127
+<region> sample=034_L1_R1.flac pitch_keycenter=34 lokey=33 hikey=36 lovel=1 hivel=127 tune=-5
+<region> sample=038_L1_R1.flac pitch_keycenter=38 lokey=37 hikey=40 lovel=1 hivel=127
+<region> sample=042_L1_R1.flac pitch_keycenter=42 lokey=41 hikey=44 lovel=1 hivel=127 tune=5.4
+<region> sample=046_L1_R1.flac pitch_keycenter=46 lokey=45 hikey=47 lovel=1 hivel=127
+<region> sample=049_L1_R1.flac pitch_keycenter=49 lokey=48 hikey=50 lovel=1 hivel=127 tune=-7.2
+<region> sample=052_L1_R1.flac pitch_keycenter=52 lokey=51 hikey=54 lovel=1 hivel=127 tune=-3.1
+<region> sample=056_L1_R1.flac pitch_keycenter=56 lokey=55 hikey=58 lovel=1 hivel=127 tune=-12.9
+<region> sample=060_L1_R1.flac pitch_keycenter=60 lokey=59 hikey=61 lovel=1 hivel=127 tune=-6.1
+<region> sample=062_L1_R1.flac pitch_keycenter=62 lokey=62 hikey=64 lovel=1 hivel=127 tune=-8.6
+<region> sample=066_L1_R1.flac pitch_keycenter=66 lokey=65 hikey=67 lovel=1 hivel=127 tune=-7.6
+<region> sample=069_L1_R1.flac pitch_keycenter=69 lokey=68 hikey=70 lovel=1 hivel=127 tune=-3.4
+<region> sample=072_L1_R1.flac pitch_keycenter=72 lokey=71 hikey=73 lovel=1 hivel=127 tune=-3.8
+<region> sample=074_L1_R1.flac pitch_keycenter=74 lokey=74 hikey=76 lovel=1 hivel=127 tune=-3.7
+<region> sample=078_L1_R1.flac pitch_keycenter=78 lokey=77 hikey=80 lovel=1 hivel=127 tune=-4.1
+<region> sample=082_L1_R1.flac pitch_keycenter=82 lokey=81 hikey=84 lovel=1 hivel=127 tune=-3.4
+<region> sample=086_L1_R1.flac pitch_keycenter=86 lokey=85 hikey=88 lovel=1 hivel=127 tune=-3.5
+<region> sample=090_L1_R1.flac pitch_keycenter=90 lokey=89 hikey=92 lovel=1 hivel=127
+<region> sample=094_L1_R1.flac pitch_keycenter=94 lokey=93 hikey=127 lovel=1 hivel=127 tune=-4.5

@@ -1,0 +1,153 @@
+{
+ "name": "Tremolo Strings",
+ "category": "Strings",
+ "author": "Blenda Factory",
+ "comment": "",
+ "tags": [
+  "tremolo",
+  "tension"
+ ],
+ "phrase": "pad",
+ "params": {
+  "rev.size": 72,
+  "rev.damp": 45,
+  "rev.predelay": 25,
+  "l1.on": 1,
+  "l1.engine": 1,
+  "l1.e1": 0.0,
+  "l1.e2": 50.0,
+  "l1.e3": 50.0,
+  "l1.e4": 100.0,
+  "l1.e5": 0.0,
+  "l1.e6": 100.0,
+  "l1.e7": 50.0,
+  "l1.e8": 100.0,
+  "l1.f.type": 0,
+  "l1.a.att": 0.12,
+  "l1.a.dec": 1.0,
+  "l1.a.sus": 100,
+  "l1.a.rel": 0.9,
+  "l1.velAmp": 85,
+  "l1.send1": 35,
+  "l1.voices": 32,
+  "l2.on": 1,
+  "l2.engine": 1,
+  "l2.e1": 0.0,
+  "l2.e2": 50.0,
+  "l2.e3": 50.0,
+  "l2.e4": 100.0,
+  "l2.e5": 0.0,
+  "l2.e6": 100.0,
+  "l2.e7": 50.0,
+  "l2.e8": 100.0,
+  "l2.f.type": 0,
+  "l2.a.att": 0.12,
+  "l2.a.dec": 1.0,
+  "l2.a.sus": 100,
+  "l2.a.rel": 0.9,
+  "l2.velAmp": 85,
+  "l2.send1": 35,
+  "l2.voices": 32,
+  "l2.volume": -12,
+  "l2.keyHi": 60,
+  "l3.on": 0,
+  "l4.on": 0,
+  "master.volume": 5.79
+ },
+ "sources": {
+  "l1": "Violin Tremolo",
+  "l2": "Cello Section"
+ },
+ "macros": [
+  {
+   "macro": 1,
+   "param": "l1.e2",
+   "depth": 0.35
+  },
+  {
+   "macro": 1,
+   "param": "l2.e2",
+   "depth": 0.35
+  },
+  {
+   "macro": 2,
+   "param": "l1.a.att",
+   "depth": 0.3
+  },
+  {
+   "macro": 2,
+   "param": "l2.a.att",
+   "depth": 0.3
+  },
+  {
+   "macro": 3,
+   "param": "l1.a.rel",
+   "depth": 0.3
+  },
+  {
+   "macro": 3,
+   "param": "l2.a.rel",
+   "depth": 0.3
+  },
+  {
+   "macro": 4,
+   "param": "l1.send1",
+   "depth": 0.5
+  },
+  {
+   "macro": 4,
+   "param": "l2.send1",
+   "depth": 0.5
+  },
+  {
+   "macro": 5,
+   "param": "l1.volume",
+   "depth": -0.15
+  },
+  {
+   "macro": 5,
+   "param": "l2.volume",
+   "depth": 0.12
+  },
+  {
+   "macro": 6,
+   "param": "l1.lfo1.amp",
+   "depth": 0.35
+  },
+  {
+   "macro": 6,
+   "param": "l2.lfo1.amp",
+   "depth": 0.35
+  },
+  {
+   "macro": 7,
+   "param": "l1.send2",
+   "depth": 0.4
+  },
+  {
+   "macro": 7,
+   "param": "l2.send2",
+   "depth": 0.4
+  },
+  {
+   "macro": 8,
+   "param": "l1.e3",
+   "depth": 0.3
+  },
+  {
+   "macro": 8,
+   "param": "l2.e3",
+   "depth": 0.3
+  }
+ ],
+ "macroNames": [
+  "Tone",
+  "Attack",
+  "Release",
+  "Space",
+  "Blend",
+  "Motion",
+  "Character",
+  "Width"
+ ]
+}

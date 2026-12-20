@@ -1,0 +1,25 @@
+// Rusty Brushes - Blenda drum kit (General MIDI note layout)
+// Source: Big Rusty Drums by Karoryfer Samples, CC0 1.0
+// Edited for Blenda (mic mixes, trimmed, levelled); remains CC0.
+<control>
+default_path=Rusty Brushes/
+<global>
+ampeg_release=0.5
+
+<region> sample=036_L1_R1.flac key=36 lovel=1 hivel=63
+<region> sample=036_L2_R1.flac key=36 lovel=64 hivel=127
+<region> sample=038_L1_R1.flac key=38 lovel=1 hivel=63
+<region> sample=038_L2_R1.flac key=38 lovel=64 hivel=127
+<region> sample=040_L1_R1.flac key=40 lovel=1 hivel=127
+<region> sample=041_L1_R1.flac key=41 lovel=1 hivel=63
+<region> sample=041_L2_R1.flac key=41 lovel=64 hivel=127
+<region> sample=042_L1_R1.flac key=42 lovel=1 hivel=63
+<region> sample=042_L2_R1.flac key=42 lovel=64 hivel=127
+<region> sample=045_L1_R1.flac key=45 lovel=1 hivel=63
+<region> sample=045_L2_R1.flac key=45 lovel=64 hivel=127
+<region> sample=046_L1_R1.flac key=46 lovel=1 hivel=63
+<region> sample=046_L2_R1.flac key=46 lovel=64 hivel=127
+<region> sample=049_L1_R1.flac key=49 lovel=1 hivel=63
+<region> sample=049_L2_R1.flac key=49 lovel=64 hivel=127
+<region> sample=051_L1_R1.flac key=51 lovel=1 hivel=63
+<region> sample=051_L2_R1.flac key=51 lovel=64 hivel=127

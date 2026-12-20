@@ -1,0 +1,23 @@
+// Cello Section - Blenda sample instrument
+// Source: Versilian Studios Chamber Orchestra 2 Community Edition, CC0 1.0
+// Tuning: each sample tuned to pitch
+// Edited for Blenda (trimmed, looped, levelled); remains CC0.
+<control>
+default_path=Cello Section/
+<global>
+ampeg_release=0.3
+
+<region> sample=036_L1_R1.flac pitch_keycenter=36 lokey=0 hikey=39 lovel=1 hivel=63 loop_mode=loop_continuous loop_start=124779 loop_end=166609
+<region> sample=036_L2_R1.flac pitch_keycenter=36 lokey=0 hikey=39 lovel=64 hivel=127 loop_mode=loop_continuous loop_start=119468 loop_end=162766
+<region> sample=043_L1_R1.flac pitch_keycenter=43 lokey=40 hikey=46 lovel=1 hivel=63 loop_mode=loop_continuous loop_start=105087 loop_end=147699
+<region> sample=043_L2_R1.flac pitch_keycenter=43 lokey=40 hikey=46 lovel=64 hivel=127 loop_mode=loop_continuous loop_start=101185 loop_end=143307
+<region> sample=050_L1_R1.flac pitch_keycenter=50 lokey=47 hikey=53 lovel=1 hivel=63 tune=-5.3 loop_mode=loop_continuous loop_start=124398 loop_end=166894
+<region> sample=050_L2_R1.flac pitch_keycenter=50 lokey=47 hikey=53 lovel=64 hivel=127 loop_mode=loop_continuous loop_start=98313 loop_end=141136
+<region> sample=057_L1_R1.flac pitch_keycenter=57 lokey=54 hikey=60 lovel=1 hivel=63 loop_mode=loop_continuous loop_start=102502 loop_end=145483
+<region> sample=057_L2_R1.flac pitch_keycenter=57 lokey=54 hikey=60 lovel=64 hivel=127 tune=4.3 loop_mode=loop_continuous loop_start=106608 loop_end=149371
+<region> sample=064_L1_R1.flac pitch_keycenter=64 lokey=61 hikey=67 lovel=1 hivel=63 loop_mode=loop_continuous loop_start=97516 loop_end=141055
+<region> sample=064_L2_R1.flac pitch_keycenter=64 lokey=61 hikey=67 lovel=64 hivel=127 loop_mode=loop_continuous loop_start=96513 loop_end=139615
+<region> sample=071_L1_R1.flac pitch_keycenter=71 lokey=68 hikey=74 lovel=1 hivel=63 loop_mode=loop_continuous loop_start=113550 loop_end=156895
+<region> sample=071_L2_R1.flac pitch_keycenter=71 lokey=68 hikey=74 lovel=64 hivel=127 tune=6.3 loop_mode=loop_continuous loop_start=97426 loop_end=140383
+<region> sample=077_L1_R1.flac pitch_keycenter=77 lokey=75 hikey=127 lovel=1 hivel=63 loop_mode=loop_continuous loop_start=103708 loop_end=146796
+<region> sample=077_L2_R1.flac pitch_keycenter=77 lokey=75 hikey=127 lovel=64 hivel=127 loop_mode=loop_continuous loop_start=103708 loop_end=146796

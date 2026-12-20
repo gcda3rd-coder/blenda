@@ -1,0 +1,86 @@
+{
+ "name": "Mmm Choir",
+ "category": "Choirs",
+ "author": "Blenda Factory",
+ "comment": "",
+ "tags": [
+  "hum"
+ ],
+ "phrase": "pad",
+ "params": {
+  "rev.size": 72,
+  "rev.damp": 45,
+  "rev.predelay": 25,
+  "l1.on": 1,
+  "l1.engine": 7,
+  "l1.e1": 100.0,
+  "l1.e2": 5.0,
+  "l1.e3": 60.0,
+  "l1.e4": 40.0,
+  "l1.e5": 40.0,
+  "l1.e6": 67.0,
+  "l1.e7": 10.0,
+  "l1.e8": 20.0,
+  "l1.f.type": 2,
+  "l1.a.att": 0.25,
+  "l1.a.sus": 100,
+  "l1.a.rel": 1.0,
+  "l1.velAmp": 40,
+  "l1.voices": 16,
+  "l1.send1": 35,
+  "l1.f.cutoff": 900,
+  "l1.f.env": 0,
+  "l2.on": 0,
+  "l3.on": 0,
+  "l4.on": 0,
+  "master.volume": -6.9
+ },
+ "sources": {},
+ "macros": [
+  {
+   "macro": 1,
+   "param": "l1.f.cutoff",
+   "depth": 0.35
+  },
+  {
+   "macro": 2,
+   "param": "l1.a.att",
+   "depth": 0.3
+  },
+  {
+   "macro": 3,
+   "param": "l1.a.rel",
+   "depth": 0.3
+  },
+  {
+   "macro": 4,
+   "param": "l1.send1",
+   "depth": 0.5
+  },
+  {
+   "macro": 6,
+   "param": "l1.lfo1.cutoff",
+   "depth": 0.4
+  },
+  {
+   "macro": 7,
+   "param": "l1.f.drive",
+   "depth": 0.4
+  },
+  {
+   "macro": 8,
+   "param": "l1.e4",
+   "depth": 0.4
+  }
+ ],
+ "macroNames": [
+  "Tone",
+  "Attack",
+  "Release",
+  "Space",
+  "Blend",
+  "Motion",
+  "Character",
+  "Width"
+ ]
+}

@@ -1,0 +1,31 @@
+// Trumpet Staccato - Blenda sample instrument
+// Source: Versilian Studios Chamber Orchestra 2 Community Edition, CC0 1.0
+// Tuning: each sample tuned to pitch
+// Edited for Blenda (trimmed, looped, levelled); remains CC0.
+<control>
+default_path=Trumpet Staccato/
+<global>
+ampeg_release=0.3
+
+<region> sample=053_L1_R1.flac pitch_keycenter=53 lokey=0 hikey=55 lovel=1 hivel=63 tune=-10.1
+<region> sample=053_L2_R1.flac pitch_keycenter=53 lokey=0 hikey=55 lovel=64 hivel=127 tune=-10.1
+<region> sample=057_L1_R1.flac pitch_keycenter=57 lokey=56 hikey=58 lovel=1 hivel=63 tune=16.5
+<region> sample=057_L2_R1.flac pitch_keycenter=57 lokey=56 hikey=58 lovel=64 hivel=127
+<region> sample=060_L1_R1.flac pitch_keycenter=60 lokey=59 hikey=61 lovel=1 hivel=63
+<region> sample=060_L2_R1.flac pitch_keycenter=60 lokey=59 hikey=61 lovel=64 hivel=127 tune=-11.8
+<region> sample=063_L1_R1.flac pitch_keycenter=63 lokey=62 hikey=64 lovel=1 hivel=63 tune=18.1
+<region> sample=063_L2_R1.flac pitch_keycenter=63 lokey=62 hikey=64 lovel=64 hivel=127 tune=-4.7
+<region> sample=065_L1_R1.flac pitch_keycenter=65 lokey=65 hikey=66 lovel=1 hivel=63 tune=-5.2
+<region> sample=065_L2_R1.flac pitch_keycenter=65 lokey=65 hikey=66 lovel=64 hivel=127 tune=-5.2
+<region> sample=067_L1_R1.flac pitch_keycenter=67 lokey=67 hikey=68 lovel=1 hivel=63
+<region> sample=067_L2_R1.flac pitch_keycenter=67 lokey=67 hikey=68 lovel=64 hivel=127 tune=-8.1
+<region> sample=070_L1_R1.flac pitch_keycenter=70 lokey=69 hikey=72 lovel=1 hivel=63
+<region> sample=070_L2_R1.flac pitch_keycenter=70 lokey=69 hikey=72 lovel=64 hivel=127
+<region> sample=074_L1_R1.flac pitch_keycenter=74 lokey=73 hikey=75 lovel=1 hivel=63
+<region> sample=074_L2_R1.flac pitch_keycenter=74 lokey=73 hikey=75 lovel=64 hivel=127 tune=-10.8
+<region> sample=077_L1_R1.flac pitch_keycenter=77 lokey=76 hikey=79 lovel=1 hivel=63 tune=-7.5
+<region> sample=077_L2_R1.flac pitch_keycenter=77 lokey=76 hikey=79 lovel=64 hivel=127 tune=-7.5
+<region> sample=081_L1_R1.flac pitch_keycenter=81 lokey=80 hikey=82 lovel=1 hivel=63
+<region> sample=081_L2_R1.flac pitch_keycenter=81 lokey=80 hikey=82 lovel=64 hivel=127 tune=-14
+<region> sample=084_L1_R1.flac pitch_keycenter=84 lokey=83 hikey=127 lovel=1 hivel=63
+<region> sample=084_L2_R1.flac pitch_keycenter=84 lokey=83 hikey=127 lovel=64 hivel=127 tune=-8.4

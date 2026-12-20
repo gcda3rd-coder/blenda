@@ -249,6 +249,14 @@ void Layer::allNotesOff() noexcept {
     arpLastStep_ = -1;
 }
 
+void Layer::killVoices() noexcept {
+    for (auto& v : voices_) v.kill();
+    stackSize_ = heldCount_ = keysDown_ = arpPlayingCount_ = 0;
+    arpGateLeft_ = -1.0;
+    arpLastStep_ = -1;
+    perf_.sustain = false;
+}
+
 int Layer::activeVoices() const noexcept {
     int n = 0;
     for (const auto& v : voices_) n += v.active() ? 1 : 0;

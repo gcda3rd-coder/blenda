@@ -234,6 +234,19 @@ bool SampleBank::load(int instrument, std::string* error) {
     return true;
 }
 
+bool SampleBank::beginUnload(int instrument) noexcept {
+    if (!ready(instrument) || instruments_[size_t(instrument)]->path.empty()) return false;   // built in code: keep
+    instruments_[size_t(instrument)]->ready.store(false, std::memory_order_release);
+    return true;
+}
+
+void SampleBank::finishUnload(int instrument) {
+    std::lock_guard<std::mutex> lock(loadMutex_);
+    SampleInstrument& inst = *instruments_[size_t(instrument)];
+    if (inst.ready.load(std::memory_order_acquire)) return;   // reloaded meanwhile
+    std::vector<SampleZone>().swap(inst.zones);
+}
+
 int SampleBank::loadSfz(const std::string& path, const std::string& name, const std::string& category, std::string* error) {
     const int i = addInstrument(name, category);
     instruments_[size_t(i)]->path = path;

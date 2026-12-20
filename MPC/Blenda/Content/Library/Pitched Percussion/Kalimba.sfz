@@ -1,0 +1,20 @@
+// Kalimba - Blenda sample instrument
+// Source: Versilian Community Sample Library (VCSL) by Versilian Studios, CC0 1.0
+// Tuning: each sample tuned to pitch
+// Edited for Blenda (trimmed, looped, levelled); remains CC0.
+<control>
+default_path=Kalimba/
+<global>
+ampeg_release=0.3
+
+<region> sample=059_L1_R1.flac pitch_keycenter=59 lokey=0 hikey=60 lovel=1 hivel=127 tune=-3.6
+<region> sample=061_L1_R1.flac pitch_keycenter=61 lokey=61 hikey=62 lovel=1 hivel=127 tune=-40.9
+<region> sample=063_L1_R1.flac pitch_keycenter=63 lokey=63 hikey=64 lovel=1 hivel=127 tune=5
+<region> sample=066_L1_R1.flac pitch_keycenter=66 lokey=65 hikey=67 lovel=1 hivel=127 tune=-37.3
+<region> sample=068_L1_R1.flac pitch_keycenter=68 lokey=68 hikey=69 lovel=1 hivel=127 tune=-34.3
+<region> sample=071_L1_R1.flac pitch_keycenter=71 lokey=70 hikey=72 lovel=1 hivel=127 tune=-7.8
+<region> sample=073_L1_R1.flac pitch_keycenter=73 lokey=73 hikey=74 lovel=1 hivel=127 tune=-6.4
+<region> sample=075_L1_R1.flac pitch_keycenter=75 lokey=75 hikey=76 lovel=1 hivel=127
+<region> sample=078_L1_R1.flac pitch_keycenter=78 lokey=77 hikey=79 lovel=1 hivel=127 tune=-42.9
+<region> sample=081_L1_R1.flac pitch_keycenter=81 lokey=80 hikey=82 lovel=1 hivel=127
+<region> sample=083_L1_R1.flac pitch_keycenter=83 lokey=83 hikey=127 lovel=1 hivel=127

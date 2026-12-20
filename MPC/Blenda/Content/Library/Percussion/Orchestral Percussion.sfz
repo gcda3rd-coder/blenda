@@ -1,0 +1,29 @@
+// Orchestral Percussion - Blenda drum kit (General MIDI note layout)
+// Source: Versilian Community Sample Library (VCSL) by Versilian Studios, CC0 1.0
+// Edited for Blenda (mic mixes, trimmed, levelled); remains CC0.
+<control>
+default_path=Orchestral Percussion/
+<global>
+ampeg_release=0.5
+
+<region> sample=036_L1_R1.flac key=36 lovel=1 hivel=63
+<region> sample=036_L2_R1.flac key=36 lovel=64 hivel=127
+<region> sample=038_L1_R1.flac key=38 lovel=1 hivel=63
+<region> sample=038_L2_R1.flac key=38 lovel=64 hivel=127
+<region> sample=040_L1_R1.flac key=40 lovel=1 hivel=63
+<region> sample=040_L2_R1.flac key=40 lovel=64 hivel=127
+<region> sample=041_L1_R1.flac key=41 lovel=1 hivel=63
+<region> sample=041_L2_R1.flac key=41 lovel=64 hivel=127
+<region> sample=043_L1_R1.flac key=43 lovel=1 hivel=63
+<region> sample=043_L2_R1.flac key=43 lovel=64 hivel=127
+<region> sample=045_L1_R1.flac key=45 lovel=1 hivel=63
+<region> sample=045_L2_R1.flac key=45 lovel=64 hivel=127
+<region> sample=047_L1_R1.flac key=47 lovel=1 hivel=63
+<region> sample=047_L2_R1.flac key=47 lovel=64 hivel=127
+<region> sample=049_L1_R1.flac key=49 lovel=1 hivel=63
+<region> sample=049_L2_R1.flac key=49 lovel=64 hivel=127
+<region> sample=052_L1_R1.flac key=52 lovel=1 hivel=63
+<region> sample=052_L2_R1.flac key=52 lovel=64 hivel=127
+<region> sample=077_L1_R1.flac key=77 lovel=1 hivel=63
+<region> sample=077_L2_R1.flac key=77 lovel=64 hivel=127
+<region> sample=082_L1_R1.flac key=82 lovel=1 hivel=127

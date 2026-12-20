@@ -1,0 +1,23 @@
+// Cello Pizzicato - Blenda sample instrument
+// Source: Versilian Studios Chamber Orchestra 2 Community Edition, CC0 1.0
+// Tuning: each sample tuned to pitch
+// Edited for Blenda (trimmed, looped, levelled); remains CC0.
+<control>
+default_path=Cello Pizzicato/
+<global>
+ampeg_release=0.3
+
+<region> sample=036_L1_R1.flac pitch_keycenter=36 lokey=0 hikey=39 lovel=1 hivel=63 tune=-3
+<region> sample=036_L2_R1.flac pitch_keycenter=36 lokey=0 hikey=39 lovel=64 hivel=127
+<region> sample=043_L1_R1.flac pitch_keycenter=43 lokey=40 hikey=46 lovel=1 hivel=63 tune=6.2
+<region> sample=043_L2_R1.flac pitch_keycenter=43 lokey=40 hikey=46 lovel=64 hivel=127 tune=-4.8
+<region> sample=050_L1_R1.flac pitch_keycenter=50 lokey=47 hikey=53 lovel=1 hivel=63 tune=-18.9
+<region> sample=050_L2_R1.flac pitch_keycenter=50 lokey=47 hikey=53 lovel=64 hivel=127
+<region> sample=057_L1_R1.flac pitch_keycenter=57 lokey=54 hikey=60 lovel=1 hivel=63 tune=-5.1
+<region> sample=057_L2_R1.flac pitch_keycenter=57 lokey=54 hikey=60 lovel=64 hivel=127
+<region> sample=064_L1_R1.flac pitch_keycenter=64 lokey=61 hikey=67 lovel=1 hivel=63
+<region> sample=064_L2_R1.flac pitch_keycenter=64 lokey=61 hikey=67 lovel=64 hivel=127
+<region> sample=071_L1_R1.flac pitch_keycenter=71 lokey=68 hikey=74 lovel=1 hivel=63
+<region> sample=071_L2_R1.flac pitch_keycenter=71 lokey=68 hikey=74 lovel=64 hivel=127 tune=3.6
+<region> sample=077_L1_R1.flac pitch_keycenter=77 lokey=75 hikey=127 lovel=1 hivel=63
+<region> sample=077_L2_R1.flac pitch_keycenter=77 lokey=75 hikey=127 lovel=64 hivel=127

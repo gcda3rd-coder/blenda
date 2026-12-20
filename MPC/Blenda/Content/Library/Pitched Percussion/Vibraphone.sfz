@@ -1,0 +1,31 @@
+// Vibraphone - Blenda sample instrument
+// Source: Versilian Community Sample Library (VCSL) by Versilian Studios, CC0 1.0
+// Tuning: as recorded (bell-like overtones)
+// Edited for Blenda (trimmed, looped, levelled); remains CC0.
+<control>
+default_path=Vibraphone/
+<global>
+ampeg_release=0.3
+
+<region> sample=053_L1_R1.flac pitch_keycenter=53 lokey=0 hikey=55 lovel=1 hivel=63
+<region> sample=053_L2_R1.flac pitch_keycenter=53 lokey=0 hikey=55 lovel=64 hivel=127
+<region> sample=057_L1_R1.flac pitch_keycenter=57 lokey=56 hikey=58 lovel=1 hivel=63
+<region> sample=057_L2_R1.flac pitch_keycenter=57 lokey=56 hikey=58 lovel=64 hivel=127
+<region> sample=060_L1_R1.flac pitch_keycenter=60 lokey=59 hikey=62 lovel=1 hivel=63
+<region> sample=060_L2_R1.flac pitch_keycenter=60 lokey=59 hikey=62 lovel=64 hivel=127
+<region> sample=064_L1_R1.flac pitch_keycenter=64 lokey=63 hikey=65 lovel=1 hivel=63
+<region> sample=064_L2_R1.flac pitch_keycenter=64 lokey=63 hikey=65 lovel=64 hivel=127
+<region> sample=067_L1_R1.flac pitch_keycenter=67 lokey=66 hikey=69 lovel=1 hivel=63
+<region> sample=067_L2_R1.flac pitch_keycenter=67 lokey=66 hikey=69 lovel=64 hivel=127
+<region> sample=071_L1_R1.flac pitch_keycenter=71 lokey=70 hikey=72 lovel=1 hivel=63
+<region> sample=071_L2_R1.flac pitch_keycenter=71 lokey=70 hikey=72 lovel=64 hivel=127
+<region> sample=074_L1_R1.flac pitch_keycenter=74 lokey=73 hikey=75 lovel=1 hivel=63
+<region> sample=074_L2_R1.flac pitch_keycenter=74 lokey=73 hikey=75 lovel=64 hivel=127
+<region> sample=077_L1_R1.flac pitch_keycenter=77 lokey=76 hikey=79 lovel=1 hivel=63
+<region> sample=077_L2_R1.flac pitch_keycenter=77 lokey=76 hikey=79 lovel=64 hivel=127
+<region> sample=081_L1_R1.flac pitch_keycenter=81 lokey=80 hikey=82 lovel=1 hivel=63
+<region> sample=081_L2_R1.flac pitch_keycenter=81 lokey=80 hikey=82 lovel=64 hivel=127
+<region> sample=084_L1_R1.flac pitch_keycenter=84 lokey=83 hikey=86 lovel=1 hivel=63
+<region> sample=084_L2_R1.flac pitch_keycenter=84 lokey=83 hikey=86 lovel=64 hivel=127
+<region> sample=088_L1_R1.flac pitch_keycenter=88 lokey=87 hikey=127 lovel=1 hivel=63
+<region> sample=088_L2_R1.flac pitch_keycenter=88 lokey=87 hikey=127 lovel=64 hivel=127

@@ -1,0 +1,23 @@
+// Solo Contrabass - Blenda sample instrument
+// Source: Versilian Studios Chamber Orchestra 2 Community Edition, CC0 1.0
+// Tuning: each sample tuned to pitch
+// Edited for Blenda (trimmed, looped, levelled); remains CC0.
+<control>
+default_path=Solo Contrabass/
+<global>
+ampeg_release=0.3
+
+<region> sample=028_L1_R1.flac pitch_keycenter=28 lokey=0 hikey=29 lovel=1 hivel=63 loop_mode=loop_continuous loop_start=102632 loop_end=143404
+<region> sample=028_L2_R1.flac pitch_keycenter=28 lokey=0 hikey=29 lovel=64 hivel=127 loop_mode=loop_continuous loop_start=125330 loop_end=166102
+<region> sample=031_L1_R1.flac pitch_keycenter=31 lokey=30 hikey=33 lovel=1 hivel=63 loop_mode=loop_continuous loop_start=106557 loop_end=147699
+<region> sample=031_L2_R1.flac pitch_keycenter=31 lokey=30 hikey=33 lovel=64 hivel=127 loop_mode=loop_continuous loop_start=116313 loop_end=158435
+<region> sample=036_L1_R1.flac pitch_keycenter=36 lokey=34 hikey=38 lovel=1 hivel=63 loop_mode=loop_continuous loop_start=98061 loop_end=139891
+<region> sample=036_L2_R1.flac pitch_keycenter=36 lokey=34 hikey=38 lovel=64 hivel=127 loop_mode=loop_continuous loop_start=98610 loop_end=140440
+<region> sample=040_L1_R1.flac pitch_keycenter=40 lokey=39 hikey=42 lovel=1 hivel=63 tune=3.6 loop_mode=loop_continuous loop_start=103868 loop_end=145805
+<region> sample=040_L2_R1.flac pitch_keycenter=40 lokey=39 hikey=42 lovel=64 hivel=127 loop_mode=loop_continuous loop_start=95013 loop_end=139280
+<region> sample=044_L1_R1.flac pitch_keycenter=44 lokey=43 hikey=46 lovel=1 hivel=63 tune=37 loop_mode=loop_continuous loop_start=116161 loop_end=159155
+<region> sample=044_L2_R1.flac pitch_keycenter=44 lokey=43 hikey=46 lovel=64 hivel=127 tune=3.8 loop_mode=loop_continuous loop_start=124443 loop_end=166975
+<region> sample=049_L1_R1.flac pitch_keycenter=49 lokey=47 hikey=52 lovel=1 hivel=63 tune=8.2 loop_mode=loop_continuous loop_start=124118 loop_end=166717
+<region> sample=049_L2_R1.flac pitch_keycenter=49 lokey=47 hikey=52 lovel=64 hivel=127 loop_mode=loop_continuous loop_start=124376 loop_end=166975
+<region> sample=056_L1_R1.flac pitch_keycenter=56 lokey=53 hikey=127 lovel=1 hivel=63 tune=-3.2 loop_mode=loop_continuous loop_start=116175 loop_end=158938
+<region> sample=056_L2_R1.flac pitch_keycenter=56 lokey=53 hikey=127 lovel=64 hivel=127 loop_mode=loop_continuous loop_start=113256 loop_end=156943

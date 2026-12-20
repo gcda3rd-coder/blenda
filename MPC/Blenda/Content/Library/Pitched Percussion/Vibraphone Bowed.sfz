@@ -1,0 +1,15 @@
+// Vibraphone Bowed - Blenda sample instrument
+// Source: Versilian Community Sample Library (VCSL) by Versilian Studios, CC0 1.0
+// Tuning: as recorded (bell-like overtones)
+// Edited for Blenda (trimmed, looped, levelled); remains CC0.
+<control>
+default_path=Vibraphone Bowed/
+<global>
+ampeg_release=0.3
+
+<region> sample=057_L1_R1.flac pitch_keycenter=57 lokey=0 hikey=60 lovel=1 hivel=127
+<region> sample=064_L1_R1.flac pitch_keycenter=64 lokey=61 hikey=65 lovel=1 hivel=127
+<region> sample=067_L1_R1.flac pitch_keycenter=67 lokey=66 hikey=70 lovel=1 hivel=127
+<region> sample=074_L1_R1.flac pitch_keycenter=74 lokey=71 hikey=77 lovel=1 hivel=127
+<region> sample=081_L1_R1.flac pitch_keycenter=81 lokey=78 hikey=84 lovel=1 hivel=127
+<region> sample=088_L1_R1.flac pitch_keycenter=88 lokey=85 hikey=127 lovel=1 hivel=127

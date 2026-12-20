@@ -1,0 +1,51 @@
+// Bass Blue - Blenda sample instrument
+// Source: Black And Blue Basses by Karoryfer Samples, CC0 1.0
+// Tuning: each sample tuned to pitch
+// Edited for Blenda (trimmed, looped, levelled); remains CC0.
+<control>
+default_path=Bass Blue/
+<global>
+ampeg_release=0.3
+
+<region> sample=023_L1_R1.flac pitch_keycenter=23 lokey=0 hikey=24 lovel=1 hivel=63
+<region> sample=023_L2_R1.flac pitch_keycenter=23 lokey=0 hikey=24 lovel=64 hivel=127
+<region> sample=025_L1_R1.flac pitch_keycenter=25 lokey=25 hikey=26 lovel=1 hivel=63
+<region> sample=025_L2_R1.flac pitch_keycenter=25 lokey=25 hikey=26 lovel=64 hivel=127
+<region> sample=027_L1_R1.flac pitch_keycenter=27 lokey=27 hikey=28 lovel=1 hivel=63
+<region> sample=027_L2_R1.flac pitch_keycenter=27 lokey=27 hikey=28 lovel=64 hivel=127
+<region> sample=029_L1_R1.flac pitch_keycenter=29 lokey=29 hikey=30 lovel=1 hivel=63
+<region> sample=029_L2_R1.flac pitch_keycenter=29 lokey=29 hikey=30 lovel=64 hivel=127
+<region> sample=031_L1_R1.flac pitch_keycenter=31 lokey=31 hikey=32 lovel=1 hivel=63
+<region> sample=031_L2_R1.flac pitch_keycenter=31 lokey=31 hikey=32 lovel=64 hivel=127
+<region> sample=033_L1_R1.flac pitch_keycenter=33 lokey=33 hikey=34 lovel=1 hivel=63 tune=-5.6
+<region> sample=033_L2_R1.flac pitch_keycenter=33 lokey=33 hikey=34 lovel=64 hivel=127 tune=-8.8
+<region> sample=035_L1_R1.flac pitch_keycenter=35 lokey=35 hikey=36 lovel=1 hivel=63
+<region> sample=035_L2_R1.flac pitch_keycenter=35 lokey=35 hikey=36 lovel=64 hivel=127
+<region> sample=037_L1_R1.flac pitch_keycenter=37 lokey=37 hikey=38 lovel=1 hivel=63
+<region> sample=037_L2_R1.flac pitch_keycenter=37 lokey=37 hikey=38 lovel=64 hivel=127
+<region> sample=039_L1_R1.flac pitch_keycenter=39 lokey=39 hikey=40 lovel=1 hivel=63
+<region> sample=039_L2_R1.flac pitch_keycenter=39 lokey=39 hikey=40 lovel=64 hivel=127
+<region> sample=041_L1_R1.flac pitch_keycenter=41 lokey=41 hikey=42 lovel=1 hivel=63 tune=-3.1
+<region> sample=041_L2_R1.flac pitch_keycenter=41 lokey=41 hikey=42 lovel=64 hivel=127 tune=-3.1
+<region> sample=043_L1_R1.flac pitch_keycenter=43 lokey=43 hikey=44 lovel=1 hivel=63
+<region> sample=043_L2_R1.flac pitch_keycenter=43 lokey=43 hikey=44 lovel=64 hivel=127 tune=-3.6
+<region> sample=045_L1_R1.flac pitch_keycenter=45 lokey=45 hikey=46 lovel=1 hivel=63 tune=3.3
+<region> sample=045_L2_R1.flac pitch_keycenter=45 lokey=45 hikey=46 lovel=64 hivel=127
+<region> sample=047_L1_R1.flac pitch_keycenter=47 lokey=47 hikey=48 lovel=1 hivel=63 tune=10.2
+<region> sample=047_L2_R1.flac pitch_keycenter=47 lokey=47 hikey=48 lovel=64 hivel=127 tune=4
+<region> sample=049_L1_R1.flac pitch_keycenter=49 lokey=49 hikey=50 lovel=1 hivel=63 tune=7.5
+<region> sample=049_L2_R1.flac pitch_keycenter=49 lokey=49 hikey=50 lovel=64 hivel=127 tune=5.4
+<region> sample=051_L1_R1.flac pitch_keycenter=51 lokey=51 hikey=52 lovel=1 hivel=63 tune=11.1
+<region> sample=051_L2_R1.flac pitch_keycenter=51 lokey=51 hikey=52 lovel=64 hivel=127 tune=11
+<region> sample=053_L1_R1.flac pitch_keycenter=53 lokey=53 hikey=54 lovel=1 hivel=63 tune=13.5
+<region> sample=053_L2_R1.flac pitch_keycenter=53 lokey=53 hikey=54 lovel=64 hivel=127 tune=13.5
+<region> sample=055_L1_R1.flac pitch_keycenter=55 lokey=55 hikey=56 lovel=1 hivel=63 tune=3
+<region> sample=055_L2_R1.flac pitch_keycenter=55 lokey=55 hikey=56 lovel=64 hivel=127 tune=3.6
+<region> sample=057_L1_R1.flac pitch_keycenter=57 lokey=57 hikey=58 lovel=1 hivel=63 tune=7.2
+<region> sample=057_L2_R1.flac pitch_keycenter=57 lokey=57 hikey=58 lovel=64 hivel=127 tune=5.2
+<region> sample=059_L1_R1.flac pitch_keycenter=59 lokey=59 hikey=60 lovel=1 hivel=63 tune=10.3
+<region> sample=059_L2_R1.flac pitch_keycenter=59 lokey=59 hikey=60 lovel=64 hivel=127 tune=11.8
+<region> sample=061_L1_R1.flac pitch_keycenter=61 lokey=61 hikey=62 lovel=1 hivel=63 tune=14
+<region> sample=061_L2_R1.flac pitch_keycenter=61 lokey=61 hikey=62 lovel=64 hivel=127 tune=15.2
+<region> sample=063_L1_R1.flac pitch_keycenter=63 lokey=63 hikey=127 lovel=1 hivel=63 tune=17.3
+<region> sample=063_L2_R1.flac pitch_keycenter=63 lokey=63 hikey=127 lovel=64 hivel=127 tune=15.1

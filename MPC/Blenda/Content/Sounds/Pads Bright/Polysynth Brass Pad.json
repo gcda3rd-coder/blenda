@@ -1,0 +1,87 @@
+{
+ "name": "Polysynth Brass Pad",
+ "category": "Pads Bright",
+ "author": "Blenda Factory",
+ "comment": "",
+ "tags": [
+  "80s"
+ ],
+ "phrase": "pad",
+ "params": {
+  "rev.size": 72,
+  "rev.damp": 45,
+  "rev.predelay": 25,
+  "l1.on": 1,
+  "l1.engine": 0,
+  "l1.voices": 16,
+  "l1.fx1.type": 1,
+  "l1.fx1.p1": 45,
+  "l1.fx1.p2": 35,
+  "l1.fx1.p3": 50,
+  "l1.fx1.mix": 40,
+  "l1.o1.wave": 0,
+  "l1.o2.wave": 0,
+  "l1.o2.fine": 10,
+  "l1.o2.level": 90,
+  "l1.f.cutoff": 1800,
+  "l1.f.env": 45,
+  "l1.fe.att": 0.15,
+  "l1.fe.dec": 0.8,
+  "l1.fe.sus": 50,
+  "l1.a.att": 0.12,
+  "l1.a.rel": 1.0,
+  "l1.unison": 2,
+  "l2.on": 0,
+  "l3.on": 0,
+  "l4.on": 0,
+  "master.volume": 3.97
+ },
+ "sources": {},
+ "macros": [
+  {
+   "macro": 1,
+   "param": "l1.f.cutoff",
+   "depth": 0.35
+  },
+  {
+   "macro": 2,
+   "param": "l1.a.att",
+   "depth": 0.3
+  },
+  {
+   "macro": 3,
+   "param": "l1.a.rel",
+   "depth": 0.3
+  },
+  {
+   "macro": 4,
+   "param": "l1.send1",
+   "depth": 0.5
+  },
+  {
+   "macro": 6,
+   "param": "l1.lfo1.cutoff",
+   "depth": 0.4
+  },
+  {
+   "macro": 7,
+   "param": "l1.fx1.mix",
+   "depth": 0.5
+  },
+  {
+   "macro": 8,
+   "param": "l1.uni.detune",
+   "depth": 0.3
+  }
+ ],
+ "macroNames": [
+  "Tone",
+  "Attack",
+  "Release",
+  "Space",
+  "Blend",
+  "Motion",
+  "Character",
+  "Width"
+ ]
+}

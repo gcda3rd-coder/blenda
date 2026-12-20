@@ -36,6 +36,7 @@ public:
     ~Synth();
     void prepare(double sampleRate, int maxBlock);
     void reset() noexcept;
+    void stopAllVoices() noexcept { for (auto& l : layers_) l.killVoices(); }   // cheap: voices only (audio thread)
 
     params::Store& params() noexcept { return store_; }
     const params::Store& params() const noexcept { return store_; }

@@ -1,0 +1,27 @@
+// Oboe - Blenda sample instrument
+// Source: Versilian Studios Chamber Orchestra 2 Community Edition, CC0 1.0
+// Tuning: each sample tuned to pitch
+// Edited for Blenda (trimmed, looped, levelled); remains CC0.
+<control>
+default_path=Oboe/
+<global>
+ampeg_release=0.3
+
+<region> sample=058_L1_R1.flac pitch_keycenter=58 lokey=0 hikey=60 lovel=1 hivel=63 loop_mode=loop_continuous loop_start=80092 loop_end=123544
+<region> sample=058_L2_R1.flac pitch_keycenter=58 lokey=0 hikey=60 lovel=64 hivel=127 loop_mode=loop_continuous loop_start=100141 loop_end=142975
+<region> sample=062_L1_R1.flac pitch_keycenter=62 lokey=61 hikey=63 lovel=1 hivel=63 loop_mode=loop_continuous loop_start=98938 loop_end=142415
+<region> sample=062_L2_R1.flac pitch_keycenter=62 lokey=61 hikey=63 lovel=64 hivel=127 loop_mode=loop_continuous loop_start=77672 loop_end=120495
+<region> sample=065_L1_R1.flac pitch_keycenter=65 lokey=64 hikey=67 lovel=1 hivel=63 tune=7.2 loop_mode=loop_continuous loop_start=99681 loop_end=142975
+<region> sample=065_L2_R1.flac pitch_keycenter=65 lokey=64 hikey=67 lovel=64 hivel=127 tune=7.2 loop_mode=loop_continuous loop_start=99681 loop_end=142975
+<region> sample=070_L1_R1.flac pitch_keycenter=70 lokey=68 hikey=72 lovel=1 hivel=63 tune=6.3 loop_mode=loop_continuous loop_start=96073 loop_end=139525
+<region> sample=070_L2_R1.flac pitch_keycenter=70 lokey=68 hikey=72 lovel=64 hivel=127 loop_mode=loop_continuous loop_start=93923 loop_end=137375
+<region> sample=074_L1_R1.flac pitch_keycenter=74 lokey=73 hikey=75 lovel=1 hivel=63 loop_mode=loop_continuous loop_start=73466 loop_end=116535
+<region> sample=074_L2_R1.flac pitch_keycenter=74 lokey=73 hikey=75 lovel=64 hivel=127 loop_mode=loop_continuous loop_start=99785 loop_end=142935
+<region> sample=077_L1_R1.flac pitch_keycenter=77 lokey=76 hikey=79 lovel=1 hivel=63 loop_mode=loop_continuous loop_start=75286 loop_end=118580
+<region> sample=077_L2_R1.flac pitch_keycenter=77 lokey=76 hikey=79 lovel=64 hivel=127 loop_mode=loop_continuous loop_start=75286 loop_end=118580
+<region> sample=082_L1_R1.flac pitch_keycenter=82 lokey=80 hikey=84 lovel=1 hivel=63 tune=-6.1 loop_mode=loop_continuous loop_start=93925 loop_end=137119
+<region> sample=082_L2_R1.flac pitch_keycenter=82 lokey=80 hikey=84 lovel=64 hivel=127 loop_mode=loop_continuous loop_start=99820 loop_end=142963
+<region> sample=086_L1_R1.flac pitch_keycenter=86 lokey=85 hikey=87 lovel=1 hivel=63 loop_mode=loop_continuous loop_start=73445 loop_end=116595
+<region> sample=086_L2_R1.flac pitch_keycenter=86 lokey=85 hikey=87 lovel=64 hivel=127 tune=-3.6 loop_mode=loop_continuous loop_start=71932 loop_end=115205
+<region> sample=089_L1_R1.flac pitch_keycenter=89 lokey=88 hikey=127 lovel=1 hivel=63 tune=-9.1 loop_mode=loop_continuous loop_start=82284 loop_end=125407
+<region> sample=089_L2_R1.flac pitch_keycenter=89 lokey=88 hikey=127 lovel=64 hivel=127 tune=-9.1 loop_mode=loop_continuous loop_start=82284 loop_end=125407

@@ -1,0 +1,47 @@
+// Rusty Kit - Blenda drum kit (General MIDI note layout)
+// Source: Big Rusty Drums by Karoryfer Samples, CC0 1.0; Versilian Community Sample Library (VCSL) by Versilian Studios, CC0 1.0
+// Edited for Blenda (mic mixes, trimmed, levelled); remains CC0.
+<control>
+default_path=Rusty Kit/
+<global>
+ampeg_release=0.5
+
+<region> sample=035_L1_R1.flac key=35 lovel=1 hivel=63
+<region> sample=035_L2_R1.flac key=35 lovel=64 hivel=127
+<region> sample=036_L1_R1.flac key=36 lovel=1 hivel=63
+<region> sample=036_L2_R1.flac key=36 lovel=64 hivel=127
+<region> sample=037_L1_R1.flac key=37 lovel=1 hivel=63
+<region> sample=037_L2_R1.flac key=37 lovel=64 hivel=127
+<region> sample=038_L1_R1.flac key=38 lovel=1 hivel=63
+<region> sample=038_L2_R1.flac key=38 lovel=64 hivel=127
+<region> sample=039_L1_R1.flac key=39 lovel=1 hivel=127
+<region> sample=040_L1_R1.flac key=40 lovel=1 hivel=63
+<region> sample=040_L2_R1.flac key=40 lovel=64 hivel=127
+<region> sample=041_L1_R1.flac key=41 lovel=1 hivel=63
+<region> sample=041_L2_R1.flac key=41 lovel=64 hivel=127
+<region> sample=042_L1_R1.flac key=42 lovel=1 hivel=63
+<region> sample=042_L2_R1.flac key=42 lovel=64 hivel=127
+<region> sample=043_L1_R1.flac key=43 lovel=1 hivel=63
+<region> sample=043_L2_R1.flac key=43 lovel=64 hivel=127
+<region> sample=044_L1_R1.flac key=44 lovel=1 hivel=63
+<region> sample=044_L2_R1.flac key=44 lovel=64 hivel=127
+<region> sample=045_L1_R1.flac key=45 lovel=1 hivel=63
+<region> sample=045_L2_R1.flac key=45 lovel=64 hivel=127
+<region> sample=046_L1_R1.flac key=46 lovel=1 hivel=63
+<region> sample=046_L2_R1.flac key=46 lovel=64 hivel=127
+<region> sample=047_L1_R1.flac key=47 lovel=1 hivel=63
+<region> sample=047_L2_R1.flac key=47 lovel=64 hivel=127
+<region> sample=049_L1_R1.flac key=49 lovel=1 hivel=63
+<region> sample=049_L2_R1.flac key=49 lovel=64 hivel=127
+<region> sample=051_L1_R1.flac key=51 lovel=1 hivel=63
+<region> sample=051_L2_R1.flac key=51 lovel=64 hivel=127
+<region> sample=052_L1_R1.flac key=52 lovel=1 hivel=63
+<region> sample=052_L2_R1.flac key=52 lovel=64 hivel=127
+<region> sample=053_L1_R1.flac key=53 lovel=1 hivel=63
+<region> sample=053_L2_R1.flac key=53 lovel=64 hivel=127
+<region> sample=055_L1_R1.flac key=55 lovel=1 hivel=63
+<region> sample=055_L2_R1.flac key=55 lovel=64 hivel=127
+<region> sample=057_L1_R1.flac key=57 lovel=1 hivel=63
+<region> sample=057_L2_R1.flac key=57 lovel=64 hivel=127
+<region> sample=059_L1_R1.flac key=59 lovel=1 hivel=63
+<region> sample=059_L2_R1.flac key=59 lovel=64 hivel=127

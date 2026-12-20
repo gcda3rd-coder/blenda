@@ -1,0 +1,27 @@
+// Tubular Bells - Blenda sample instrument
+// Source: Versilian Community Sample Library (VCSL) by Versilian Studios, CC0 1.0
+// Tuning: as recorded (bell-like overtones)
+// Edited for Blenda (trimmed, looped, levelled); remains CC0.
+<control>
+default_path=Tubular Bells/
+<global>
+ampeg_release=0.3
+
+<region> sample=060_L1_R1.flac pitch_keycenter=60 lokey=0 hikey=61 lovel=1 hivel=63
+<region> sample=060_L2_R1.flac pitch_keycenter=60 lokey=0 hikey=61 lovel=64 hivel=127
+<region> sample=062_L1_R1.flac pitch_keycenter=62 lokey=62 hikey=63 lovel=1 hivel=63
+<region> sample=062_L2_R1.flac pitch_keycenter=62 lokey=62 hikey=63 lovel=64 hivel=127
+<region> sample=064_L1_R1.flac pitch_keycenter=64 lokey=64 hikey=65 lovel=1 hivel=63
+<region> sample=064_L2_R1.flac pitch_keycenter=64 lokey=64 hikey=65 lovel=64 hivel=127
+<region> sample=066_L1_R1.flac pitch_keycenter=66 lokey=66 hikey=67 lovel=1 hivel=63
+<region> sample=066_L2_R1.flac pitch_keycenter=66 lokey=66 hikey=67 lovel=64 hivel=127
+<region> sample=068_L1_R1.flac pitch_keycenter=68 lokey=68 hikey=69 lovel=1 hivel=63
+<region> sample=068_L2_R1.flac pitch_keycenter=68 lokey=68 hikey=69 lovel=64 hivel=127
+<region> sample=070_L1_R1.flac pitch_keycenter=70 lokey=70 hikey=71 lovel=1 hivel=63
+<region> sample=070_L2_R1.flac pitch_keycenter=70 lokey=70 hikey=71 lovel=64 hivel=127
+<region> sample=072_L1_R1.flac pitch_keycenter=72 lokey=72 hikey=73 lovel=1 hivel=63
+<region> sample=072_L2_R1.flac pitch_keycenter=72 lokey=72 hikey=73 lovel=64 hivel=127
+<region> sample=074_L1_R1.flac pitch_keycenter=74 lokey=74 hikey=75 lovel=1 hivel=63
+<region> sample=074_L2_R1.flac pitch_keycenter=74 lokey=74 hikey=75 lovel=64 hivel=127
+<region> sample=076_L1_R1.flac pitch_keycenter=76 lokey=76 hikey=127 lovel=1 hivel=63
+<region> sample=076_L2_R1.flac pitch_keycenter=76 lokey=76 hikey=127 lovel=64 hivel=127

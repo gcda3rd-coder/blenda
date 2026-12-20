@@ -1,0 +1,31 @@
+// Clarinet - Blenda sample instrument
+// Source: Versilian Studios Chamber Orchestra 2 Community Edition, CC0 1.0
+// Tuning: each sample tuned to pitch
+// Edited for Blenda (trimmed, looped, levelled); remains CC0.
+<control>
+default_path=Clarinet/
+<global>
+ampeg_release=0.3
+
+<region> sample=050_L1_R1.flac pitch_keycenter=50 lokey=0 hikey=51 lovel=1 hivel=63 tune=-5.6 loop_mode=loop_continuous loop_start=98529 loop_end=141679
+<region> sample=050_L2_R1.flac pitch_keycenter=50 lokey=0 hikey=51 lovel=64 hivel=127 tune=-5.1 loop_mode=loop_continuous loop_start=100479 loop_end=142975
+<region> sample=053_L1_R1.flac pitch_keycenter=53 lokey=52 hikey=55 lovel=1 hivel=63 loop_mode=loop_continuous loop_start=71592 loop_end=115299
+<region> sample=053_L2_R1.flac pitch_keycenter=53 lokey=52 hikey=55 lovel=64 hivel=127 loop_mode=loop_continuous loop_start=71592 loop_end=115299
+<region> sample=058_L1_R1.flac pitch_keycenter=58 lokey=56 hikey=60 lovel=1 hivel=63 loop_mode=loop_continuous loop_start=99270 loop_end=142516
+<region> sample=058_L2_R1.flac pitch_keycenter=58 lokey=56 hikey=60 lovel=64 hivel=127 loop_mode=loop_continuous loop_start=72646 loop_end=116098
+<region> sample=062_L1_R1.flac pitch_keycenter=62 lokey=61 hikey=63 lovel=1 hivel=63 loop_mode=loop_continuous loop_start=96618 loop_end=140095
+<region> sample=062_L2_R1.flac pitch_keycenter=62 lokey=61 hikey=63 lovel=64 hivel=127 loop_mode=loop_continuous loop_start=72021 loop_end=115335
+<region> sample=065_L1_R1.flac pitch_keycenter=65 lokey=64 hikey=67 lovel=1 hivel=63 loop_mode=loop_continuous loop_start=72139 loop_end=115571
+<region> sample=065_L2_R1.flac pitch_keycenter=65 lokey=64 hikey=67 lovel=64 hivel=127 loop_mode=loop_continuous loop_start=72139 loop_end=115571
+<region> sample=070_L1_R1.flac pitch_keycenter=70 lokey=68 hikey=72 lovel=1 hivel=63 loop_mode=loop_continuous loop_start=99935 loop_end=142975
+<region> sample=070_L2_R1.flac pitch_keycenter=70 lokey=68 hikey=72 lovel=64 hivel=127 loop_mode=loop_continuous loop_start=99410 loop_end=142450
+<region> sample=074_L1_R1.flac pitch_keycenter=74 lokey=73 hikey=75 lovel=1 hivel=63 loop_mode=loop_continuous loop_start=99805 loop_end=142955
+<region> sample=074_L2_R1.flac pitch_keycenter=74 lokey=73 hikey=75 lovel=64 hivel=127 loop_mode=loop_continuous loop_start=72186 loop_end=115255
+<region> sample=077_L1_R1.flac pitch_keycenter=77 lokey=76 hikey=79 lovel=1 hivel=63 tune=-3.4 loop_mode=loop_continuous loop_start=85265 loop_end=128491
+<region> sample=077_L2_R1.flac pitch_keycenter=77 lokey=76 hikey=79 lovel=64 hivel=127 tune=-3.4 loop_mode=loop_continuous loop_start=85265 loop_end=128491
+<region> sample=082_L1_R1.flac pitch_keycenter=82 lokey=80 hikey=84 lovel=1 hivel=63 loop_mode=loop_continuous loop_start=99884 loop_end=142975
+<region> sample=082_L2_R1.flac pitch_keycenter=82 lokey=80 hikey=84 lovel=64 hivel=127 tune=-6 loop_mode=loop_continuous loop_start=71973 loop_end=115219
+<region> sample=086_L1_R1.flac pitch_keycenter=86 lokey=85 hikey=88 lovel=1 hivel=63 loop_mode=loop_continuous loop_start=97306 loop_end=140415
+<region> sample=086_L2_R1.flac pitch_keycenter=86 lokey=85 hikey=88 lovel=64 hivel=127 loop_mode=loop_continuous loop_start=95376 loop_end=138485
+<region> sample=090_L1_R1.flac pitch_keycenter=90 lokey=89 hikey=127 lovel=1 hivel=63 loop_mode=loop_continuous loop_start=79326 loop_end=122591
+<region> sample=090_L2_R1.flac pitch_keycenter=90 lokey=89 hikey=127 lovel=64 hivel=127 loop_mode=loop_continuous loop_start=88255 loop_end=131487

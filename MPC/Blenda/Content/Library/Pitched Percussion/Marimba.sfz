@@ -1,0 +1,29 @@
+// Marimba - Blenda sample instrument
+// Source: Versilian Community Sample Library (VCSL) by Versilian Studios, CC0 1.0
+// Tuning: each sample tuned to pitch
+// Edited for Blenda (trimmed, looped, levelled); remains CC0.
+<control>
+default_path=Marimba/
+<global>
+ampeg_release=0.3
+
+<region> sample=041_L1_R1.flac pitch_keycenter=41 lokey=0 hikey=44 lovel=1 hivel=63 tune=-12.7
+<region> sample=041_L2_R1.flac pitch_keycenter=41 lokey=0 hikey=44 lovel=64 hivel=127 tune=-12.7
+<region> sample=048_L1_R1.flac pitch_keycenter=48 lokey=45 hikey=51 lovel=1 hivel=63 tune=5.6
+<region> sample=048_L2_R1.flac pitch_keycenter=48 lokey=45 hikey=51 lovel=64 hivel=127 tune=-13.3
+<region> sample=055_L1_R1.flac pitch_keycenter=55 lokey=52 hikey=57 lovel=1 hivel=63 tune=3.9
+<region> sample=055_L2_R1.flac pitch_keycenter=55 lokey=52 hikey=57 lovel=64 hivel=127 tune=-9.5
+<region> sample=059_L1_R1.flac pitch_keycenter=59 lokey=58 hikey=62 lovel=1 hivel=63 tune=-3.8
+<region> sample=059_L2_R1.flac pitch_keycenter=59 lokey=58 hikey=62 lovel=64 hivel=127 tune=-3.5
+<region> sample=065_L1_R1.flac pitch_keycenter=65 lokey=63 hikey=68 lovel=1 hivel=63
+<region> sample=065_L2_R1.flac pitch_keycenter=65 lokey=63 hikey=68 lovel=64 hivel=127
+<region> sample=072_L1_R1.flac pitch_keycenter=72 lokey=69 hikey=75 lovel=1 hivel=63 tune=-5
+<region> sample=072_L2_R1.flac pitch_keycenter=72 lokey=69 hikey=75 lovel=64 hivel=127 tune=-5
+<region> sample=079_L1_R1.flac pitch_keycenter=79 lokey=76 hikey=81 lovel=1 hivel=63
+<region> sample=079_L2_R1.flac pitch_keycenter=79 lokey=76 hikey=81 lovel=64 hivel=127
+<region> sample=083_L1_R1.flac pitch_keycenter=83 lokey=82 hikey=86 lovel=1 hivel=63
+<region> sample=083_L2_R1.flac pitch_keycenter=83 lokey=82 hikey=86 lovel=64 hivel=127
+<region> sample=089_L1_R1.flac pitch_keycenter=89 lokey=87 hikey=92 lovel=1 hivel=63
+<region> sample=089_L2_R1.flac pitch_keycenter=89 lokey=87 hikey=92 lovel=64 hivel=127
+<region> sample=096_L1_R1.flac pitch_keycenter=96 lokey=93 hikey=127 lovel=1 hivel=63
+<region> sample=096_L2_R1.flac pitch_keycenter=96 lokey=93 hikey=127 lovel=64 hivel=127 tune=-6.5

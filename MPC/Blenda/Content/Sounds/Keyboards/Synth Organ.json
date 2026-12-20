@@ -1,0 +1,83 @@
+{
+ "name": "Synth Organ",
+ "category": "Keyboards",
+ "author": "Blenda Factory",
+ "comment": "",
+ "tags": [
+  "synth"
+ ],
+ "phrase": "keys",
+ "params": {
+  "rev.size": 35,
+  "rev.damp": 55,
+  "rev.predelay": 8,
+  "l1.on": 1,
+  "l1.engine": 0,
+  "l1.voices": 16,
+  "l1.fx1.type": 9,
+  "l1.fx1.p1": 20,
+  "l1.fx1.p2": 50,
+  "l1.fx1.p3": 60,
+  "l1.fx1.mix": 100,
+  "l1.o1.wave": 1,
+  "l1.o2.wave": 1,
+  "l1.o2.semi": 12,
+  "l1.o2.level": 60,
+  "l1.f.cutoff": 3500,
+  "l1.f.env": 0,
+  "l1.a.att": 0.005,
+  "l1.a.rel": 0.08,
+  "l2.on": 0,
+  "l3.on": 0,
+  "l4.on": 0,
+  "master.volume": 3.11
+ },
+ "sources": {},
+ "macros": [
+  {
+   "macro": 1,
+   "param": "l1.f.cutoff",
+   "depth": 0.35
+  },
+  {
+   "macro": 2,
+   "param": "l1.a.att",
+   "depth": 0.3
+  },
+  {
+   "macro": 3,
+   "param": "l1.a.rel",
+   "depth": 0.3
+  },
+  {
+   "macro": 4,
+   "param": "l1.send1",
+   "depth": 0.5
+  },
+  {
+   "macro": 6,
+   "param": "l1.lfo1.cutoff",
+   "depth": 0.4
+  },
+  {
+   "macro": 7,
+   "param": "l1.fx1.mix",
+   "depth": 0.5
+  },
+  {
+   "macro": 8,
+   "param": "l1.uni.detune",
+   "depth": 0.3
+  }
+ ],
+ "macroNames": [
+  "Tone",
+  "Attack",
+  "Release",
+  "Space",
+  "Blend",
+  "Motion",
+  "Character",
+  "Width"
+ ]
+}

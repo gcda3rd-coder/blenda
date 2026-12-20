@@ -1,0 +1,23 @@
+// Yamaha Upright - Blenda sample instrument
+// Source: Versilian Community Sample Library (VCSL) by Versilian Studios, CC0 1.0
+// Tuning: each sample tuned to pitch
+// Edited for Blenda (trimmed, looped, levelled); remains CC0.
+<control>
+default_path=Yamaha Upright/
+<global>
+ampeg_release=0.3
+
+<region> sample=024_L1_R1.flac pitch_keycenter=24 lokey=0 hikey=30 lovel=1 hivel=63
+<region> sample=024_L2_R1.flac pitch_keycenter=24 lokey=0 hikey=30 lovel=64 hivel=127
+<region> sample=036_L1_R1.flac pitch_keycenter=36 lokey=31 hikey=42 lovel=1 hivel=63 tune=4.6
+<region> sample=036_L2_R1.flac pitch_keycenter=36 lokey=31 hikey=42 lovel=64 hivel=127
+<region> sample=048_L1_R1.flac pitch_keycenter=48 lokey=43 hikey=54 lovel=1 hivel=63
+<region> sample=048_L2_R1.flac pitch_keycenter=48 lokey=43 hikey=54 lovel=64 hivel=127
+<region> sample=060_L1_R1.flac pitch_keycenter=60 lokey=55 hikey=66 lovel=1 hivel=63
+<region> sample=060_L2_R1.flac pitch_keycenter=60 lokey=55 hikey=66 lovel=64 hivel=127
+<region> sample=072_L1_R1.flac pitch_keycenter=72 lokey=67 hikey=78 lovel=1 hivel=63
+<region> sample=072_L2_R1.flac pitch_keycenter=72 lokey=67 hikey=78 lovel=64 hivel=127 tune=-4.8
+<region> sample=084_L1_R1.flac pitch_keycenter=84 lokey=79 hikey=90 lovel=1 hivel=63
+<region> sample=084_L2_R1.flac pitch_keycenter=84 lokey=79 hikey=90 lovel=64 hivel=127
+<region> sample=096_L1_R1.flac pitch_keycenter=96 lokey=91 hikey=127 lovel=1 hivel=63
+<region> sample=096_L2_R1.flac pitch_keycenter=96 lokey=91 hikey=127 lovel=64 hivel=127 tune=-3.9

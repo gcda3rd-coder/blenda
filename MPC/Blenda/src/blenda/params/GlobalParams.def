@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Blenda - Copyright (C) 2026 the Blenda authors (see AUTHORS).
+// Free software under the GNU Affero General Public License v3 or later; see LICENSE.
+//
+// Global parameters. Same rules as LayerParams.def.
+G(MasterVol,   "master.volume", "Master",     -60, 6, 0,     Lin,    Db,   nullptr)
+G(Macro1,      "macro1",        "Macro 1",    0, 100, 0,     Lin,    Pct,  nullptr)
+G(Macro2,      "macro2",        "Macro 2",    0, 100, 0,     Lin,    Pct,  nullptr)
+G(Macro3,      "macro3",        "Macro 3",    0, 100, 0,     Lin,    Pct,  nullptr)
+G(Macro4,      "macro4",        "Macro 4",    0, 100, 0,     Lin,    Pct,  nullptr)
+G(Macro5,      "macro5",        "Macro 5",    0, 100, 0,     Lin,    Pct,  nullptr)
+G(Macro6,      "macro6",        "Macro 6",    0, 100, 0,     Lin,    Pct,  nullptr)
+G(Macro7,      "macro7",        "Macro 7",    0, 100, 0,     Lin,    Pct,  nullptr)
+G(Macro8,      "macro8",        "Macro 8",    0, 100, 0,     Lin,    Pct,  nullptr)
+G(RevSize,     "rev.size",      "Reverb Size", 0, 100, 55,   Lin,    Pct,  nullptr)
+G(RevDamp,     "rev.damp",      "Reverb Damp", 0, 100, 45,   Lin,    Pct,  nullptr)
+G(RevPredelay, "rev.predelay",  "Pre-Delay",  0, 200, 15,    Lin,    Ms,   nullptr)
+G(RevLevel,    "rev.level",     "Reverb Level", -60, 6, 0,   Lin,    Db,   nullptr)
+G(DlySync,     "dly.sync",      "Delay Sync", 0, 1, 1,       Choice, None, kSync)
+G(DlyDiv,      "dly.div",       "Delay Time", 0, 11, 6,      Choice, None, kDelayDiv)
+G(DlyMs,       "dly.ms",        "Delay ms",   10, 2000, 375, Log,    Ms,   nullptr)
+G(DlyFeedback, "dly.fb",        "Feedback",   0, 95, 35,     Lin,    Pct,  nullptr)
+G(DlyTone,     "dly.tone",      "Delay Tone", 0, 100, 60,    Lin,    Pct,  nullptr)
+G(DlyLevel,    "dly.level",     "Delay Level", -60, 6, 0,    Lin,    Db,   nullptr)
+G(Tempo,       "tempo",         "Tempo",      40, 240, 120,  Lin,    None, nullptr)   // when the host gives none

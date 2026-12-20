@@ -1,0 +1,3505 @@
+{
+ "presets": [
+  {
+   "folder": "Pianos",
+   "name": "Concert Steinway",
+   "values": {
+    "sound": "Concert Steinway"
+   },
+   "number": 0
+  },
+  {
+   "folder": "Pianos",
+   "name": "Ambient Grand",
+   "values": {
+    "sound": "Ambient Grand"
+   }
+  },
+  {
+   "folder": "Pianos",
+   "name": "Bright Pop Grand",
+   "values": {
+    "sound": "Bright Pop Grand"
+   }
+  },
+  {
+   "folder": "Pianos",
+   "name": "Dark Cinematic Piano",
+   "values": {
+    "sound": "Dark Cinematic Piano"
+   }
+  },
+  {
+   "folder": "Pianos",
+   "name": "Felt Piano",
+   "values": {
+    "sound": "Felt Piano"
+   }
+  },
+  {
+   "folder": "Pianos",
+   "name": "Grand and Bells",
+   "values": {
+    "sound": "Grand and Bells"
+   }
+  },
+  {
+   "folder": "Pianos",
+   "name": "Honky Tonk",
+   "values": {
+    "sound": "Honky Tonk"
+   }
+  },
+  {
+   "folder": "Pianos",
+   "name": "Kawai Studio Grand",
+   "values": {
+    "sound": "Kawai Studio Grand"
+   }
+  },
+  {
+   "folder": "Pianos",
+   "name": "Lo Fi Keys",
+   "values": {
+    "sound": "Lo-Fi Keys"
+   }
+  },
+  {
+   "folder": "Pianos",
+   "name": "Octave Grand",
+   "values": {
+    "sound": "Octave Grand"
+   }
+  },
+  {
+   "folder": "Pianos",
+   "name": "Old Upright",
+   "values": {
+    "sound": "Old Upright"
+   }
+  },
+  {
+   "folder": "Pianos",
+   "name": "Piano Pad Layer",
+   "values": {
+    "sound": "Piano Pad Layer"
+   }
+  },
+  {
+   "folder": "Pianos",
+   "name": "Piano and Strings",
+   "values": {
+    "sound": "Piano and Strings"
+   }
+  },
+  {
+   "folder": "Pianos",
+   "name": "Prepared Piano",
+   "values": {
+    "sound": "Prepared Piano"
+   }
+  },
+  {
+   "folder": "Pianos",
+   "name": "Rock Piano",
+   "values": {
+    "sound": "Rock Piano"
+   }
+  },
+  {
+   "folder": "Pianos",
+   "name": "Soft Lullaby",
+   "values": {
+    "sound": "Soft Lullaby"
+   }
+  },
+  {
+   "folder": "Pianos",
+   "name": "Split Bass and Grand",
+   "values": {
+    "sound": "Split Bass and Grand"
+   }
+  },
+  {
+   "folder": "Pianos",
+   "name": "Stage Grand",
+   "values": {
+    "sound": "Stage Grand"
+   }
+  },
+  {
+   "folder": "Pianos",
+   "name": "Upright Parlour",
+   "values": {
+    "sound": "Upright Parlour"
+   }
+  },
+  {
+   "folder": "Pianos",
+   "name": "Warm Ballad Grand",
+   "values": {
+    "sound": "Warm Ballad Grand"
+   }
+  },
+  {
+   "folder": "Electric Pianos",
+   "name": "Bell EP",
+   "values": {
+    "sound": "Bell EP"
+   }
+  },
+  {
+   "folder": "Electric Pianos",
+   "name": "Classic Rhodes",
+   "values": {
+    "sound": "Classic Rhodes"
+   }
+  },
+  {
+   "folder": "Electric Pianos",
+   "name": "Dirty Rhodes",
+   "values": {
+    "sound": "Dirty Rhodes"
+   }
+  },
+  {
+   "folder": "Electric Pianos",
+   "name": "Dream EP",
+   "values": {
+    "sound": "Dream EP"
+   }
+  },
+  {
+   "folder": "Electric Pianos",
+   "name": "FM Piano Classic",
+   "values": {
+    "sound": "FM Piano Classic"
+   }
+  },
+  {
+   "folder": "Electric Pianos",
+   "name": "Funk Clav EP",
+   "values": {
+    "sound": "Funk Clav EP"
+   }
+  },
+  {
+   "folder": "Electric Pianos",
+   "name": "Glass EP",
+   "values": {
+    "sound": "Glass EP"
+   }
+  },
+  {
+   "folder": "Electric Pianos",
+   "name": "Hard Bark EP",
+   "values": {
+    "sound": "Hard Bark EP"
+   }
+  },
+  {
+   "folder": "Electric Pianos",
+   "name": "Lo Fi EP",
+   "values": {
+    "sound": "Lo-Fi EP"
+   }
+  },
+  {
+   "folder": "Electric Pianos",
+   "name": "Mellow Rhodes",
+   "values": {
+    "sound": "Mellow Rhodes"
+   }
+  },
+  {
+   "folder": "Electric Pianos",
+   "name": "Neo Soul Keys",
+   "values": {
+    "sound": "Neo Soul Keys"
+   }
+  },
+  {
+   "folder": "Electric Pianos",
+   "name": "Octave Tines",
+   "values": {
+    "sound": "Octave Tines"
+   }
+  },
+  {
+   "folder": "Electric Pianos",
+   "name": "Rhodes Chorus",
+   "values": {
+    "sound": "Rhodes Chorus"
+   }
+  },
+  {
+   "folder": "Electric Pianos",
+   "name": "Rhodes Phaser",
+   "values": {
+    "sound": "Rhodes Phaser"
+   }
+  },
+  {
+   "folder": "Electric Pianos",
+   "name": "Rhodes and Pad",
+   "values": {
+    "sound": "Rhodes and Pad"
+   }
+  },
+  {
+   "folder": "Electric Pianos",
+   "name": "Stage 73",
+   "values": {
+    "sound": "Stage 73"
+   }
+  },
+  {
+   "folder": "Electric Pianos",
+   "name": "Suitcase Stereo",
+   "values": {
+    "sound": "Suitcase Stereo"
+   }
+  },
+  {
+   "folder": "Electric Pianos",
+   "name": "Tine EP",
+   "values": {
+    "sound": "Tine EP"
+   }
+  },
+  {
+   "folder": "Electric Pianos",
+   "name": "Toy EP",
+   "values": {
+    "sound": "Toy EP"
+   }
+  },
+  {
+   "folder": "Electric Pianos",
+   "name": "Wurly Style",
+   "values": {
+    "sound": "Wurly Style"
+   }
+  },
+  {
+   "folder": "Keyboards",
+   "name": "Accordion",
+   "values": {
+    "sound": "Accordion"
+   }
+  },
+  {
+   "folder": "Keyboards",
+   "name": "Church Pipe Organ",
+   "values": {
+    "sound": "Church Pipe Organ"
+   }
+  },
+  {
+   "folder": "Keyboards",
+   "name": "Clavisynth",
+   "values": {
+    "sound": "Clavisynth"
+   }
+  },
+  {
+   "folder": "Keyboards",
+   "name": "Full Drawbars",
+   "values": {
+    "sound": "Full Drawbars"
+   }
+  },
+  {
+   "folder": "Keyboards",
+   "name": "Funky Clav",
+   "values": {
+    "sound": "Funky Clav"
+   }
+  },
+  {
+   "folder": "Keyboards",
+   "name": "Gospel Organ",
+   "values": {
+    "sound": "Gospel Organ"
+   }
+  },
+  {
+   "folder": "Keyboards",
+   "name": "Grand Pipes",
+   "values": {
+    "sound": "Grand Pipes"
+   }
+  },
+  {
+   "folder": "Keyboards",
+   "name": "Harpsichord 8 and 4",
+   "values": {
+    "sound": "Harpsichord 8 and 4"
+   }
+  },
+  {
+   "folder": "Keyboards",
+   "name": "Harpsichord",
+   "values": {
+    "sound": "Harpsichord"
+   }
+  },
+  {
+   "folder": "Keyboards",
+   "name": "Jazz Organ",
+   "values": {
+    "sound": "Jazz Organ"
+   }
+  },
+  {
+   "folder": "Keyboards",
+   "name": "Leslie Lead Organ",
+   "values": {
+    "sound": "Leslie Lead Organ"
+   }
+  },
+  {
+   "folder": "Keyboards",
+   "name": "Organ and Choir",
+   "values": {
+    "sound": "Organ and Choir"
+   }
+  },
+  {
+   "folder": "Keyboards",
+   "name": "Percussive B Style",
+   "values": {
+    "sound": "Percussive B Style"
+   }
+  },
+  {
+   "folder": "Keyboards",
+   "name": "Reed Organ",
+   "values": {
+    "sound": "Reed Organ"
+   }
+  },
+  {
+   "folder": "Keyboards",
+   "name": "Rock Organ",
+   "values": {
+    "sound": "Rock Organ"
+   }
+  },
+  {
+   "folder": "Keyboards",
+   "name": "Soft Ballad Organ",
+   "values": {
+    "sound": "Soft Ballad Organ"
+   }
+  },
+  {
+   "folder": "Keyboards",
+   "name": "Soft Pipe Organ",
+   "values": {
+    "sound": "Soft Pipe Organ"
+   }
+  },
+  {
+   "folder": "Keyboards",
+   "name": "Synth Organ",
+   "values": {
+    "sound": "Synth Organ"
+   }
+  },
+  {
+   "folder": "Keyboards",
+   "name": "Theatre Organ",
+   "values": {
+    "sound": "Theatre Organ"
+   }
+  },
+  {
+   "folder": "Keyboards",
+   "name": "Toy Organ",
+   "values": {
+    "sound": "Toy Organ"
+   }
+  },
+  {
+   "folder": "Strings",
+   "name": "Bowed Granular Strings",
+   "values": {
+    "sound": "Bowed Granular Strings"
+   }
+  },
+  {
+   "folder": "Strings",
+   "name": "Cellos",
+   "values": {
+    "sound": "Cellos"
+   }
+  },
+  {
+   "folder": "Strings",
+   "name": "Chamber Strings",
+   "values": {
+    "sound": "Chamber Strings"
+   }
+  },
+  {
+   "folder": "Strings",
+   "name": "Concert Harp",
+   "values": {
+    "sound": "Concert Harp"
+   }
+  },
+  {
+   "folder": "Strings",
+   "name": "Epic Unison",
+   "values": {
+    "sound": "Epic Unison"
+   }
+  },
+  {
+   "folder": "Strings",
+   "name": "Full String Section",
+   "values": {
+    "sound": "Full String Section"
+   }
+  },
+  {
+   "folder": "Strings",
+   "name": "Harp and Strings",
+   "values": {
+    "sound": "Harp and Strings"
+   }
+  },
+  {
+   "folder": "Strings",
+   "name": "Hybrid Strings",
+   "values": {
+    "sound": "Hybrid Strings"
+   }
+  },
+  {
+   "folder": "Strings",
+   "name": "Low Strings",
+   "values": {
+    "sound": "Low Strings"
+   }
+  },
+  {
+   "folder": "Strings",
+   "name": "Octave Strings",
+   "values": {
+    "sound": "Octave Strings"
+   }
+  },
+  {
+   "folder": "Strings",
+   "name": "Pizzicato Section",
+   "values": {
+    "sound": "Pizzicato Section"
+   }
+  },
+  {
+   "folder": "Strings",
+   "name": "Slow Swell Strings",
+   "values": {
+    "sound": "Slow Swell Strings"
+   }
+  },
+  {
+   "folder": "Strings",
+   "name": "Solo Contrabass",
+   "values": {
+    "sound": "Solo Contrabass"
+   }
+  },
+  {
+   "folder": "Strings",
+   "name": "Solo Violin",
+   "values": {
+    "sound": "Solo Violin"
+   }
+  },
+  {
+   "folder": "Strings",
+   "name": "Spiccato Violins",
+   "values": {
+    "sound": "Spiccato Violins"
+   }
+  },
+  {
+   "folder": "Strings",
+   "name": "String Machine",
+   "values": {
+    "sound": "String Machine"
+   }
+  },
+  {
+   "folder": "Strings",
+   "name": "Synth Strings",
+   "values": {
+    "sound": "Synth Strings"
+   }
+  },
+  {
+   "folder": "Strings",
+   "name": "Tremolo Strings",
+   "values": {
+    "sound": "Tremolo Strings"
+   }
+  },
+  {
+   "folder": "Strings",
+   "name": "Violas",
+   "values": {
+    "sound": "Violas"
+   }
+  },
+  {
+   "folder": "Strings",
+   "name": "Violins",
+   "values": {
+    "sound": "Violins"
+   }
+  },
+  {
+   "folder": "Pitched Percussion",
+   "name": "Balafon",
+   "values": {
+    "sound": "Balafon"
+   }
+  },
+  {
+   "folder": "Pitched Percussion",
+   "name": "Bowed Vibes",
+   "values": {
+    "sound": "Bowed Vibes"
+   }
+  },
+  {
+   "folder": "Pitched Percussion",
+   "name": "Concert Marimba",
+   "values": {
+    "sound": "Concert Marimba"
+   }
+  },
+  {
+   "folder": "Pitched Percussion",
+   "name": "Dream Marimba",
+   "values": {
+    "sound": "Dream Marimba"
+   }
+  },
+  {
+   "folder": "Pitched Percussion",
+   "name": "Glass Marimba",
+   "values": {
+    "sound": "Glass Marimba"
+   }
+  },
+  {
+   "folder": "Pitched Percussion",
+   "name": "Glockenspiel",
+   "values": {
+    "sound": "Glockenspiel"
+   }
+  },
+  {
+   "folder": "Pitched Percussion",
+   "name": "Hard Mallet Xylo",
+   "values": {
+    "sound": "Hard Mallet Xylo"
+   }
+  },
+  {
+   "folder": "Pitched Percussion",
+   "name": "Kalimba",
+   "values": {
+    "sound": "Kalimba"
+   }
+  },
+  {
+   "folder": "Pitched Percussion",
+   "name": "Mallet Ensemble",
+   "values": {
+    "sound": "Mallet Ensemble"
+   }
+  },
+  {
+   "folder": "Pitched Percussion",
+   "name": "Marimba and Vibes",
+   "values": {
+    "sound": "Marimba and Vibes"
+   }
+  },
+  {
+   "folder": "Pitched Percussion",
+   "name": "Mbira Pulse",
+   "values": {
+    "sound": "Mbira Pulse"
+   }
+  },
+  {
+   "folder": "Pitched Percussion",
+   "name": "Modelled Marimba",
+   "values": {
+    "sound": "Modelled Marimba"
+   }
+  },
+  {
+   "folder": "Pitched Percussion",
+   "name": "Modelled Vibes",
+   "values": {
+    "sound": "Modelled Vibes"
+   }
+  },
+  {
+   "folder": "Pitched Percussion",
+   "name": "Soft Marimba",
+   "values": {
+    "sound": "Soft Marimba"
+   }
+  },
+  {
+   "folder": "Pitched Percussion",
+   "name": "Steel Pan",
+   "values": {
+    "sound": "Steel Pan"
+   }
+  },
+  {
+   "folder": "Pitched Percussion",
+   "name": "Toy Xylophone",
+   "values": {
+    "sound": "Toy Xylophone"
+   }
+  },
+  {
+   "folder": "Pitched Percussion",
+   "name": "Vibes Motor",
+   "values": {
+    "sound": "Vibes Motor"
+   }
+  },
+  {
+   "folder": "Pitched Percussion",
+   "name": "Vibraphone",
+   "values": {
+    "sound": "Vibraphone"
+   }
+  },
+  {
+   "folder": "Pitched Percussion",
+   "name": "Wooden Kalimba",
+   "values": {
+    "sound": "Wooden Kalimba"
+   }
+  },
+  {
+   "folder": "Pitched Percussion",
+   "name": "Xylophone",
+   "values": {
+    "sound": "Xylophone"
+   }
+  },
+  {
+   "folder": "Bells",
+   "name": "Bell Pad",
+   "values": {
+    "sound": "Bell Pad"
+   }
+  },
+  {
+   "folder": "Bells",
+   "name": "Bell Tree Shimmer",
+   "values": {
+    "sound": "Bell Tree Shimmer"
+   }
+  },
+  {
+   "folder": "Bells",
+   "name": "Carillon",
+   "values": {
+    "sound": "Carillon"
+   }
+  },
+  {
+   "folder": "Bells",
+   "name": "Cathedral Bell Choir",
+   "values": {
+    "sound": "Cathedral Bell Choir"
+   }
+  },
+  {
+   "folder": "Bells",
+   "name": "Celesta",
+   "values": {
+    "sound": "Celesta"
+   }
+  },
+  {
+   "folder": "Bells",
+   "name": "Chimes and Glock",
+   "values": {
+    "sound": "Chimes and Glock"
+   }
+  },
+  {
+   "folder": "Bells",
+   "name": "Church Bells",
+   "values": {
+    "sound": "Church Bells"
+   }
+  },
+  {
+   "folder": "Bells",
+   "name": "Crystal Glasses",
+   "values": {
+    "sound": "Crystal Glasses"
+   }
+  },
+  {
+   "folder": "Bells",
+   "name": "Dark Bell",
+   "values": {
+    "sound": "Dark Bell"
+   }
+  },
+  {
+   "folder": "Bells",
+   "name": "Digital Bell Pad",
+   "values": {
+    "sound": "Digital Bell Pad"
+   }
+  },
+  {
+   "folder": "Bells",
+   "name": "FM Bells",
+   "values": {
+    "sound": "FM Bells"
+   }
+  },
+  {
+   "folder": "Bells",
+   "name": "Gamelan",
+   "values": {
+    "sound": "Gamelan"
+   }
+  },
+  {
+   "folder": "Bells",
+   "name": "Glass Bells",
+   "values": {
+    "sound": "Glass Bells"
+   }
+  },
+  {
+   "folder": "Bells",
+   "name": "Granular Bells",
+   "values": {
+    "sound": "Granular Bells"
+   }
+  },
+  {
+   "folder": "Bells",
+   "name": "Hand Chimes",
+   "values": {
+    "sound": "Hand Chimes"
+   }
+  },
+  {
+   "folder": "Bells",
+   "name": "Music Box",
+   "values": {
+    "sound": "Music Box"
+   }
+  },
+  {
+   "folder": "Bells",
+   "name": "Small Bells",
+   "values": {
+    "sound": "Small Bells"
+   }
+  },
+  {
+   "folder": "Bells",
+   "name": "Temple Bells",
+   "values": {
+    "sound": "Temple Bells"
+   }
+  },
+  {
+   "folder": "Bells",
+   "name": "Tubular Bells",
+   "values": {
+    "sound": "Tubular Bells"
+   }
+  },
+  {
+   "folder": "Bells",
+   "name": "Tubular Modelled",
+   "values": {
+    "sound": "Tubular Modelled"
+   }
+  },
+  {
+   "folder": "Pads Slow",
+   "name": "Analog Strings Slow",
+   "values": {
+    "sound": "Analog Strings Slow"
+   }
+  },
+  {
+   "folder": "Pads Slow",
+   "name": "Bowed Air",
+   "values": {
+    "sound": "Bowed Air"
+   }
+  },
+  {
+   "folder": "Pads Slow",
+   "name": "Breath Pad",
+   "values": {
+    "sound": "Breath Pad"
+   }
+  },
+  {
+   "folder": "Pads Slow",
+   "name": "Choir Swell",
+   "values": {
+    "sound": "Choir Swell"
+   }
+  },
+  {
+   "folder": "Pads Slow",
+   "name": "Cinematic Bed",
+   "values": {
+    "sound": "Cinematic Bed"
+   }
+  },
+  {
+   "folder": "Pads Slow",
+   "name": "Dawn",
+   "values": {
+    "sound": "Dawn"
+   }
+  },
+  {
+   "folder": "Pads Slow",
+   "name": "Deep Space",
+   "values": {
+    "sound": "Deep Space"
+   }
+  },
+  {
+   "folder": "Pads Slow",
+   "name": "Ethereal Voices",
+   "values": {
+    "sound": "Ethereal Voices"
+   }
+  },
+  {
+   "folder": "Pads Slow",
+   "name": "Evening Pad",
+   "values": {
+    "sound": "Evening Pad"
+   }
+  },
+  {
+   "folder": "Pads Slow",
+   "name": "Glacier",
+   "values": {
+    "sound": "Glacier"
+   }
+  },
+  {
+   "folder": "Pads Slow",
+   "name": "Haze",
+   "values": {
+    "sound": "Haze"
+   }
+  },
+  {
+   "folder": "Pads Slow",
+   "name": "Long Strings Pad",
+   "values": {
+    "sound": "Long Strings Pad"
+   }
+  },
+  {
+   "folder": "Pads Slow",
+   "name": "Orchestral Swell",
+   "values": {
+    "sound": "Orchestral Swell"
+   }
+  },
+  {
+   "folder": "Pads Slow",
+   "name": "Piano Freeze",
+   "values": {
+    "sound": "Piano Freeze"
+   }
+  },
+  {
+   "folder": "Pads Slow",
+   "name": "Pipe Swell",
+   "values": {
+    "sound": "Pipe Swell"
+   }
+  },
+  {
+   "folder": "Pads Slow",
+   "name": "Slow Organ Pad",
+   "values": {
+    "sound": "Slow Organ Pad"
+   }
+  },
+  {
+   "folder": "Pads Slow",
+   "name": "Slow Rise",
+   "values": {
+    "sound": "Slow Rise"
+   }
+  },
+  {
+   "folder": "Pads Slow",
+   "name": "Slow Sine Stack",
+   "values": {
+    "sound": "Slow Sine Stack"
+   }
+  },
+  {
+   "folder": "Pads Slow",
+   "name": "Soft Brass Pad",
+   "values": {
+    "sound": "Soft Brass Pad"
+   }
+  },
+  {
+   "folder": "Pads Slow",
+   "name": "Woodwind Pad",
+   "values": {
+    "sound": "Woodwind Pad"
+   }
+  },
+  {
+   "folder": "Pads Bright",
+   "name": "Air Pad",
+   "values": {
+    "sound": "Air Pad"
+   }
+  },
+  {
+   "folder": "Pads Bright",
+   "name": "Bell Synth Pad",
+   "values": {
+    "sound": "Bell Synth Pad"
+   }
+  },
+  {
+   "folder": "Pads Bright",
+   "name": "Bright Organ Pad",
+   "values": {
+    "sound": "Bright Organ Pad"
+   }
+  },
+  {
+   "folder": "Pads Bright",
+   "name": "Bright Strings",
+   "values": {
+    "sound": "Bright Strings"
+   }
+  },
+  {
+   "folder": "Pads Bright",
+   "name": "Crystal Pad",
+   "values": {
+    "sound": "Crystal Pad"
+   }
+  },
+  {
+   "folder": "Pads Bright",
+   "name": "Digital Pad",
+   "values": {
+    "sound": "Digital Pad"
+   }
+  },
+  {
+   "folder": "Pads Bright",
+   "name": "Euphoria",
+   "values": {
+    "sound": "Euphoria"
+   }
+  },
+  {
+   "folder": "Pads Bright",
+   "name": "Glass Choir",
+   "values": {
+    "sound": "Glass Choir"
+   }
+  },
+  {
+   "folder": "Pads Bright",
+   "name": "Halo",
+   "values": {
+    "sound": "Halo"
+   }
+  },
+  {
+   "folder": "Pads Bright",
+   "name": "Heaven Choir",
+   "values": {
+    "sound": "Heaven Choir"
+   }
+  },
+  {
+   "folder": "Pads Bright",
+   "name": "Hoover Pad",
+   "values": {
+    "sound": "Hoover Pad"
+   }
+  },
+  {
+   "folder": "Pads Bright",
+   "name": "Light Strings Synth",
+   "values": {
+    "sound": "Light Strings Synth"
+   }
+  },
+  {
+   "folder": "Pads Bright",
+   "name": "Polysynth Brass Pad",
+   "values": {
+    "sound": "Polysynth Brass Pad"
+   }
+  },
+  {
+   "folder": "Pads Bright",
+   "name": "Pop Pad",
+   "values": {
+    "sound": "Pop Pad"
+   }
+  },
+  {
+   "folder": "Pads Bright",
+   "name": "Shimmer",
+   "values": {
+    "sound": "Shimmer"
+   }
+  },
+  {
+   "folder": "Pads Bright",
+   "name": "Silver Pad",
+   "values": {
+    "sound": "Silver Pad"
+   }
+  },
+  {
+   "folder": "Pads Bright",
+   "name": "Spectral Pad",
+   "values": {
+    "sound": "Spectral Pad"
+   }
+  },
+  {
+   "folder": "Pads Bright",
+   "name": "Sunbeam",
+   "values": {
+    "sound": "Sunbeam"
+   }
+  },
+  {
+   "folder": "Pads Bright",
+   "name": "Supersaw Pad",
+   "values": {
+    "sound": "Supersaw Pad"
+   }
+  },
+  {
+   "folder": "Pads Bright",
+   "name": "Wide Unison",
+   "values": {
+    "sound": "Wide Unison"
+   }
+  },
+  {
+   "folder": "Pads Warm",
+   "name": "Amber",
+   "values": {
+    "sound": "Amber"
+   }
+  },
+  {
+   "folder": "Pads Warm",
+   "name": "Analog Warmth",
+   "values": {
+    "sound": "Analog Warmth"
+   }
+  },
+  {
+   "folder": "Pads Warm",
+   "name": "Cello Pad",
+   "values": {
+    "sound": "Cello Pad"
+   }
+  },
+  {
+   "folder": "Pads Warm",
+   "name": "Cozy Strings Synth",
+   "values": {
+    "sound": "Cozy Strings Synth"
+   }
+  },
+  {
+   "folder": "Pads Warm",
+   "name": "Felt Pad",
+   "values": {
+    "sound": "Felt Pad"
+   }
+  },
+  {
+   "folder": "Pads Warm",
+   "name": "Fireplace",
+   "values": {
+    "sound": "Fireplace"
+   }
+  },
+  {
+   "folder": "Pads Warm",
+   "name": "Honey",
+   "values": {
+    "sound": "Honey"
+   }
+  },
+  {
+   "folder": "Pads Warm",
+   "name": "Hug",
+   "values": {
+    "sound": "Hug"
+   }
+  },
+  {
+   "folder": "Pads Warm",
+   "name": "Hymn",
+   "values": {
+    "sound": "Hymn"
+   }
+  },
+  {
+   "folder": "Pads Warm",
+   "name": "Low Glow",
+   "values": {
+    "sound": "Low Glow"
+   }
+  },
+  {
+   "folder": "Pads Warm",
+   "name": "Mellotron Style",
+   "values": {
+    "sound": "Mellotron Style"
+   }
+  },
+  {
+   "folder": "Pads Warm",
+   "name": "Mellow Brass Pad",
+   "values": {
+    "sound": "Mellow Brass Pad"
+   }
+  },
+  {
+   "folder": "Pads Warm",
+   "name": "Organ Warmth",
+   "values": {
+    "sound": "Organ Warmth"
+   }
+  },
+  {
+   "folder": "Pads Warm",
+   "name": "Soft Choir Pad",
+   "values": {
+    "sound": "Soft Choir Pad"
+   }
+  },
+  {
+   "folder": "Pads Warm",
+   "name": "Sunset",
+   "values": {
+    "sound": "Sunset"
+   }
+  },
+  {
+   "folder": "Pads Warm",
+   "name": "Tape Pad",
+   "values": {
+    "sound": "Tape Pad"
+   }
+  },
+  {
+   "folder": "Pads Warm",
+   "name": "Velvet Strings",
+   "values": {
+    "sound": "Velvet Strings"
+   }
+  },
+  {
+   "folder": "Pads Warm",
+   "name": "Warm Blanket",
+   "values": {
+    "sound": "Warm Blanket"
+   }
+  },
+  {
+   "folder": "Pads Warm",
+   "name": "Woodwind Warmth",
+   "values": {
+    "sound": "Woodwind Warmth"
+   }
+  },
+  {
+   "folder": "Pads Warm",
+   "name": "Wool",
+   "values": {
+    "sound": "Wool"
+   }
+  },
+  {
+   "folder": "Pads Moving",
+   "name": "Auto Pan Keys Pad",
+   "values": {
+    "sound": "Auto Pan Keys Pad"
+   }
+  },
+  {
+   "folder": "Pads Moving",
+   "name": "Bitcrushed Motion",
+   "values": {
+    "sound": "Bitcrushed Motion"
+   }
+  },
+  {
+   "folder": "Pads Moving",
+   "name": "Breathing Pad",
+   "values": {
+    "sound": "Breathing Pad"
+   }
+  },
+  {
+   "folder": "Pads Moving",
+   "name": "Filter Sweep Pad",
+   "values": {
+    "sound": "Filter Sweep Pad"
+   }
+  },
+  {
+   "folder": "Pads Moving",
+   "name": "Flanged Strings",
+   "values": {
+    "sound": "Flanged Strings"
+   }
+  },
+  {
+   "folder": "Pads Moving",
+   "name": "Gated Pad",
+   "values": {
+    "sound": "Gated Pad"
+   }
+  },
+  {
+   "folder": "Pads Moving",
+   "name": "Grain Storm",
+   "values": {
+    "sound": "Grain Storm"
+   }
+  },
+  {
+   "folder": "Pads Moving",
+   "name": "Metal Drift",
+   "values": {
+    "sound": "Metal Drift"
+   }
+  },
+  {
+   "folder": "Pads Moving",
+   "name": "Orbit",
+   "values": {
+    "sound": "Orbit"
+   }
+  },
+  {
+   "folder": "Pads Moving",
+   "name": "PWM Choir",
+   "values": {
+    "sound": "PWM Choir"
+   }
+  },
+  {
+   "folder": "Pads Moving",
+   "name": "Phase Drift",
+   "values": {
+    "sound": "Phase Drift"
+   }
+  },
+  {
+   "folder": "Pads Moving",
+   "name": "Pulse Sweep Texture",
+   "values": {
+    "sound": "Pulse Sweep Texture"
+   }
+  },
+  {
+   "folder": "Pads Moving",
+   "name": "Pulsing Pad",
+   "values": {
+    "sound": "Pulsing Pad"
+   }
+  },
+  {
+   "folder": "Pads Moving",
+   "name": "Sample and Hold Pad",
+   "values": {
+    "sound": "Sample and Hold Pad"
+   }
+  },
+  {
+   "folder": "Pads Moving",
+   "name": "Scanning Strings",
+   "values": {
+    "sound": "Scanning Strings"
+   }
+  },
+  {
+   "folder": "Pads Moving",
+   "name": "Shifting Formants",
+   "values": {
+    "sound": "Shifting Formants"
+   }
+  },
+  {
+   "folder": "Pads Moving",
+   "name": "Stereo Rotation",
+   "values": {
+    "sound": "Stereo Rotation"
+   }
+  },
+  {
+   "folder": "Pads Moving",
+   "name": "Tidal",
+   "values": {
+    "sound": "Tidal"
+   }
+  },
+  {
+   "folder": "Pads Moving",
+   "name": "Wandering Vowels",
+   "values": {
+    "sound": "Wandering Vowels"
+   }
+  },
+  {
+   "folder": "Pads Moving",
+   "name": "Wavering Organ",
+   "values": {
+    "sound": "Wavering Organ"
+   }
+  },
+  {
+   "folder": "Plucks",
+   "name": "Analog Pluck",
+   "values": {
+    "sound": "Analog Pluck"
+   }
+  },
+  {
+   "folder": "Plucks",
+   "name": "Banjo Style",
+   "values": {
+    "sound": "Banjo Style"
+   }
+  },
+  {
+   "folder": "Plucks",
+   "name": "Bell Pluck",
+   "values": {
+    "sound": "Bell Pluck"
+   }
+  },
+  {
+   "folder": "Plucks",
+   "name": "Dulcimer Style",
+   "values": {
+    "sound": "Dulcimer Style"
+   }
+  },
+  {
+   "folder": "Plucks",
+   "name": "Echo Pluck",
+   "values": {
+    "sound": "Echo Pluck"
+   }
+  },
+  {
+   "folder": "Plucks",
+   "name": "FM Pluck",
+   "values": {
+    "sound": "FM Pluck"
+   }
+  },
+  {
+   "folder": "Plucks",
+   "name": "Glass Pluck",
+   "values": {
+    "sound": "Glass Pluck"
+   }
+  },
+  {
+   "folder": "Plucks",
+   "name": "Harp Pluck",
+   "values": {
+    "sound": "Harp Pluck"
+   }
+  },
+  {
+   "folder": "Plucks",
+   "name": "Harp and Bells",
+   "values": {
+    "sound": "Harp and Bells"
+   }
+  },
+  {
+   "folder": "Plucks",
+   "name": "Kalimba Pluck",
+   "values": {
+    "sound": "Kalimba Pluck"
+   }
+  },
+  {
+   "folder": "Plucks",
+   "name": "Koto Style",
+   "values": {
+    "sound": "Koto Style"
+   }
+  },
+  {
+   "folder": "Plucks",
+   "name": "Lo Fi Pluck",
+   "values": {
+    "sound": "Lo-Fi Pluck"
+   }
+  },
+  {
+   "folder": "Plucks",
+   "name": "Marimba Pluck",
+   "values": {
+    "sound": "Marimba Pluck"
+   }
+  },
+  {
+   "folder": "Plucks",
+   "name": "Muted Pluck",
+   "values": {
+    "sound": "Muted Pluck"
+   }
+  },
+  {
+   "folder": "Plucks",
+   "name": "Nylon Pluck",
+   "values": {
+    "sound": "Nylon Pluck"
+   }
+  },
+  {
+   "folder": "Plucks",
+   "name": "Pizz Pluck",
+   "values": {
+    "sound": "Pizz Pluck"
+   }
+  },
+  {
+   "folder": "Plucks",
+   "name": "Square Pluck",
+   "values": {
+    "sound": "Square Pluck"
+   }
+  },
+  {
+   "folder": "Plucks",
+   "name": "Steel Pluck",
+   "values": {
+    "sound": "Steel Pluck"
+   }
+  },
+  {
+   "folder": "Plucks",
+   "name": "Supersaw Pluck",
+   "values": {
+    "sound": "Supersaw Pluck"
+   }
+  },
+  {
+   "folder": "Plucks",
+   "name": "Synth Harp",
+   "values": {
+    "sound": "Synth Harp"
+   }
+  },
+  {
+   "folder": "Synth Bass Sub",
+   "name": "808 Glide",
+   "values": {
+    "sound": "808 Glide"
+   }
+  },
+  {
+   "folder": "Synth Bass Sub",
+   "name": "808 Style",
+   "values": {
+    "sound": "808 Style"
+   }
+  },
+  {
+   "folder": "Synth Bass Sub",
+   "name": "Analog Sub",
+   "values": {
+    "sound": "Analog Sub"
+   }
+  },
+  {
+   "folder": "Synth Bass Sub",
+   "name": "Deep House Sub",
+   "values": {
+    "sound": "Deep House Sub"
+   }
+  },
+  {
+   "folder": "Synth Bass Sub",
+   "name": "Dub Sub",
+   "values": {
+    "sound": "Dub Sub"
+   }
+  },
+  {
+   "folder": "Synth Bass Sub",
+   "name": "Felt Sub",
+   "values": {
+    "sound": "Felt Sub"
+   }
+  },
+  {
+   "folder": "Synth Bass Sub",
+   "name": "Garage Sub",
+   "values": {
+    "sound": "Garage Sub"
+   }
+  },
+  {
+   "folder": "Synth Bass Sub",
+   "name": "Mega Sub",
+   "values": {
+    "sound": "Mega Sub"
+   }
+  },
+  {
+   "folder": "Synth Bass Sub",
+   "name": "Pure Sub",
+   "values": {
+    "sound": "Pure Sub"
+   }
+  },
+  {
+   "folder": "Synth Bass Sub",
+   "name": "Round Sub",
+   "values": {
+    "sound": "Round Sub"
+   }
+  },
+  {
+   "folder": "Synth Bass Sub",
+   "name": "Saturated Sub",
+   "values": {
+    "sound": "Saturated Sub"
+   }
+  },
+  {
+   "folder": "Synth Bass Sub",
+   "name": "Sine Plus Fifth",
+   "values": {
+    "sound": "Sine Plus Fifth"
+   }
+  },
+  {
+   "folder": "Synth Bass Sub",
+   "name": "Sub Kick Bass",
+   "values": {
+    "sound": "Sub Kick Bass"
+   }
+  },
+  {
+   "folder": "Synth Bass Sub",
+   "name": "Sub Octaves",
+   "values": {
+    "sound": "Sub Octaves"
+   }
+  },
+  {
+   "folder": "Synth Bass Sub",
+   "name": "Sub Pluck",
+   "values": {
+    "sound": "Sub Pluck"
+   }
+  },
+  {
+   "folder": "Synth Bass Sub",
+   "name": "Sub Pulse",
+   "values": {
+    "sound": "Sub Pulse"
+   }
+  },
+  {
+   "folder": "Synth Bass Sub",
+   "name": "Sub Triangle",
+   "values": {
+    "sound": "Sub Triangle"
+   }
+  },
+  {
+   "folder": "Synth Bass Sub",
+   "name": "Sub with Click",
+   "values": {
+    "sound": "Sub with Click"
+   }
+  },
+  {
+   "folder": "Synth Bass Sub",
+   "name": "Trap Sub Long",
+   "values": {
+    "sound": "Trap Sub Long"
+   }
+  },
+  {
+   "folder": "Synth Bass Sub",
+   "name": "Wobble Sub",
+   "values": {
+    "sound": "Wobble Sub"
+   }
+  },
+  {
+   "folder": "Synth Bass Drone",
+   "name": "Bagpipe Style",
+   "values": {
+    "sound": "Bagpipe Style"
+   }
+  },
+  {
+   "folder": "Synth Bass Drone",
+   "name": "Bowed Bass Drone",
+   "values": {
+    "sound": "Bowed Bass Drone"
+   }
+  },
+  {
+   "folder": "Synth Bass Drone",
+   "name": "Cello Drone",
+   "values": {
+    "sound": "Cello Drone"
+   }
+  },
+  {
+   "folder": "Synth Bass Drone",
+   "name": "Dark Drone",
+   "values": {
+    "sound": "Dark Drone"
+   }
+  },
+  {
+   "folder": "Synth Bass Drone",
+   "name": "Dark Matter",
+   "values": {
+    "sound": "Dark Matter"
+   }
+  },
+  {
+   "folder": "Synth Bass Drone",
+   "name": "Deep Horns Drone",
+   "values": {
+    "sound": "Deep Horns Drone"
+   }
+  },
+  {
+   "folder": "Synth Bass Drone",
+   "name": "Didgeridoo Style",
+   "values": {
+    "sound": "Didgeridoo Style"
+   }
+  },
+  {
+   "folder": "Synth Bass Drone",
+   "name": "Earth Hum",
+   "values": {
+    "sound": "Earth Hum"
+   }
+  },
+  {
+   "folder": "Synth Bass Drone",
+   "name": "Engine Room",
+   "values": {
+    "sound": "Engine Room"
+   }
+  },
+  {
+   "folder": "Synth Bass Drone",
+   "name": "Granular Rumble",
+   "values": {
+    "sound": "Granular Rumble"
+   }
+  },
+  {
+   "folder": "Synth Bass Drone",
+   "name": "Metal Drone",
+   "values": {
+    "sound": "Metal Drone"
+   }
+  },
+  {
+   "folder": "Synth Bass Drone",
+   "name": "Monk Drone",
+   "values": {
+    "sound": "Monk Drone"
+   }
+  },
+  {
+   "folder": "Synth Bass Drone",
+   "name": "Moving Low Pad",
+   "values": {
+    "sound": "Moving Low Pad"
+   }
+  },
+  {
+   "folder": "Synth Bass Drone",
+   "name": "Organ Drone",
+   "values": {
+    "sound": "Organ Drone"
+   }
+  },
+  {
+   "folder": "Synth Bass Drone",
+   "name": "Pipe Drone",
+   "values": {
+    "sound": "Pipe Drone"
+   }
+  },
+  {
+   "folder": "Synth Bass Drone",
+   "name": "Space Rumble",
+   "values": {
+    "sound": "Space Rumble"
+   }
+  },
+  {
+   "folder": "Synth Bass Drone",
+   "name": "Swelling Fifths",
+   "values": {
+    "sound": "Swelling Fifths"
+   }
+  },
+  {
+   "folder": "Synth Bass Drone",
+   "name": "Tanpura Style",
+   "values": {
+    "sound": "Tanpura Style"
+   }
+  },
+  {
+   "folder": "Synth Bass Drone",
+   "name": "Tape Drone",
+   "values": {
+    "sound": "Tape Drone"
+   }
+  },
+  {
+   "folder": "Synth Bass Drone",
+   "name": "Throat Drone",
+   "values": {
+    "sound": "Throat Drone"
+   }
+  },
+  {
+   "folder": "Synth Bass",
+   "name": "Acid Line",
+   "values": {
+    "sound": "Acid Line"
+   }
+  },
+  {
+   "folder": "Synth Bass",
+   "name": "Analog Fat Bass",
+   "values": {
+    "sound": "Analog Fat Bass"
+   }
+  },
+  {
+   "folder": "Synth Bass",
+   "name": "Classic Moog Style",
+   "values": {
+    "sound": "Classic Moog Style"
+   }
+  },
+  {
+   "folder": "Synth Bass",
+   "name": "Disco Octave Bass",
+   "values": {
+    "sound": "Disco Octave Bass"
+   }
+  },
+  {
+   "folder": "Synth Bass",
+   "name": "Electro Bass",
+   "values": {
+    "sound": "Electro Bass"
+   }
+  },
+  {
+   "folder": "Synth Bass",
+   "name": "FM Bass",
+   "values": {
+    "sound": "FM Bass"
+   }
+  },
+  {
+   "folder": "Synth Bass",
+   "name": "Funky Pulse Bass",
+   "values": {
+    "sound": "Funky Pulse Bass"
+   }
+  },
+  {
+   "folder": "Synth Bass",
+   "name": "Growl Bass",
+   "values": {
+    "sound": "Growl Bass"
+   }
+  },
+  {
+   "folder": "Synth Bass",
+   "name": "Hoover Bass",
+   "values": {
+    "sound": "Hoover Bass"
+   }
+  },
+  {
+   "folder": "Synth Bass",
+   "name": "Pluck Bass",
+   "values": {
+    "sound": "Pluck Bass"
+   }
+  },
+  {
+   "folder": "Synth Bass",
+   "name": "Reese Bass",
+   "values": {
+    "sound": "Reese Bass"
+   }
+  },
+  {
+   "folder": "Synth Bass",
+   "name": "Rubber Bass",
+   "values": {
+    "sound": "Rubber Bass"
+   }
+  },
+  {
+   "folder": "Synth Bass",
+   "name": "Slap Synth Bass",
+   "values": {
+    "sound": "Slap Synth Bass"
+   }
+  },
+  {
+   "folder": "Synth Bass",
+   "name": "Square Acid",
+   "values": {
+    "sound": "Square Acid"
+   }
+  },
+  {
+   "folder": "Synth Bass",
+   "name": "Sync Bass",
+   "values": {
+    "sound": "Sync Bass"
+   }
+  },
+  {
+   "folder": "Synth Bass",
+   "name": "Synth Pop Bass",
+   "values": {
+    "sound": "Synth Pop Bass"
+   }
+  },
+  {
+   "folder": "Synth Bass",
+   "name": "Talking Bass",
+   "values": {
+    "sound": "Talking Bass"
+   }
+  },
+  {
+   "folder": "Synth Bass",
+   "name": "Trance Rolling Bass",
+   "values": {
+    "sound": "Trance Rolling Bass"
+   }
+  },
+  {
+   "folder": "Synth Bass",
+   "name": "Wobble Bass",
+   "values": {
+    "sound": "Wobble Bass"
+   }
+  },
+  {
+   "folder": "Synth Bass",
+   "name": "Wood Synth Bass",
+   "values": {
+    "sound": "Wood Synth Bass"
+   }
+  },
+  {
+   "folder": "Classic Leads",
+   "name": "Brass Lead",
+   "values": {
+    "sound": "Brass Lead"
+   }
+  },
+  {
+   "folder": "Classic Leads",
+   "name": "Chiptune Lead",
+   "values": {
+    "sound": "Chiptune Lead"
+   }
+  },
+  {
+   "folder": "Classic Leads",
+   "name": "Fifth Lead",
+   "values": {
+    "sound": "Fifth Lead"
+   }
+  },
+  {
+   "folder": "Classic Leads",
+   "name": "Funk Lead",
+   "values": {
+    "sound": "Funk Lead"
+   }
+  },
+  {
+   "folder": "Classic Leads",
+   "name": "Lucky Lead",
+   "values": {
+    "sound": "Lucky Lead"
+   }
+  },
+  {
+   "folder": "Classic Leads",
+   "name": "Mini Lead",
+   "values": {
+    "sound": "Mini Lead"
+   }
+  },
+  {
+   "folder": "Classic Leads",
+   "name": "Octave Lead",
+   "values": {
+    "sound": "Octave Lead"
+   }
+  },
+  {
+   "folder": "Classic Leads",
+   "name": "Portamento Lead",
+   "values": {
+    "sound": "Portamento Lead"
+   }
+  },
+  {
+   "folder": "Classic Leads",
+   "name": "Prophet Style Lead",
+   "values": {
+    "sound": "Prophet Style Lead"
+   }
+  },
+  {
+   "folder": "Classic Leads",
+   "name": "Pulse Lead",
+   "values": {
+    "sound": "Pulse Lead"
+   }
+  },
+  {
+   "folder": "Classic Leads",
+   "name": "Resonant Lead",
+   "values": {
+    "sound": "Resonant Lead"
+   }
+  },
+  {
+   "folder": "Classic Leads",
+   "name": "Soft Saw Lead",
+   "values": {
+    "sound": "Soft Saw Lead"
+   }
+  },
+  {
+   "folder": "Classic Leads",
+   "name": "Square Lead",
+   "values": {
+    "sound": "Square Lead"
+   }
+  },
+  {
+   "folder": "Classic Leads",
+   "name": "Sync Lead",
+   "values": {
+    "sound": "Sync Lead"
+   }
+  },
+  {
+   "folder": "Classic Leads",
+   "name": "Synth Horn Lead",
+   "values": {
+    "sound": "Synth Horn Lead"
+   }
+  },
+  {
+   "folder": "Classic Leads",
+   "name": "Talkbox Style",
+   "values": {
+    "sound": "Talkbox Style"
+   }
+  },
+  {
+   "folder": "Classic Leads",
+   "name": "Tri Lead",
+   "values": {
+    "sound": "Tri Lead"
+   }
+  },
+  {
+   "folder": "Classic Leads",
+   "name": "Unison Classic",
+   "values": {
+    "sound": "Unison Classic"
+   }
+  },
+  {
+   "folder": "Classic Leads",
+   "name": "Vintage Mono",
+   "values": {
+    "sound": "Vintage Mono"
+   }
+  },
+  {
+   "folder": "Classic Leads",
+   "name": "Whistle Lead",
+   "values": {
+    "sound": "Whistle Lead"
+   }
+  },
+  {
+   "folder": "Hard Leads",
+   "name": "Acid Scream",
+   "values": {
+    "sound": "Acid Scream"
+   }
+  },
+  {
+   "folder": "Hard Leads",
+   "name": "Big Room Lead",
+   "values": {
+    "sound": "Big Room Lead"
+   }
+  },
+  {
+   "folder": "Hard Leads",
+   "name": "Bitcrushed Lead",
+   "values": {
+    "sound": "Bitcrushed Lead"
+   }
+  },
+  {
+   "folder": "Hard Leads",
+   "name": "Chainsaw",
+   "values": {
+    "sound": "Chainsaw"
+   }
+  },
+  {
+   "folder": "Hard Leads",
+   "name": "Distorted Square",
+   "values": {
+    "sound": "Distorted Square"
+   }
+  },
+  {
+   "folder": "Hard Leads",
+   "name": "Fuzz Bass Lead",
+   "values": {
+    "sound": "Fuzz Bass Lead"
+   }
+  },
+  {
+   "folder": "Hard Leads",
+   "name": "Growl Lead",
+   "values": {
+    "sound": "Growl Lead"
+   }
+  },
+  {
+   "folder": "Hard Leads",
+   "name": "Guitar Synth Lead",
+   "values": {
+    "sound": "Guitar Synth Lead"
+   }
+  },
+  {
+   "folder": "Hard Leads",
+   "name": "Hard FM Lead",
+   "values": {
+    "sound": "Hard FM Lead"
+   }
+  },
+  {
+   "folder": "Hard Leads",
+   "name": "Hard Pulse Arp",
+   "values": {
+    "sound": "Hard Pulse Arp"
+   }
+  },
+  {
+   "folder": "Hard Leads",
+   "name": "Hard Sync Scream",
+   "values": {
+    "sound": "Hard Sync Scream"
+   }
+  },
+  {
+   "folder": "Hard Leads",
+   "name": "Hardstyle Lead",
+   "values": {
+    "sound": "Hardstyle Lead"
+   }
+  },
+  {
+   "folder": "Hard Leads",
+   "name": "Laser Lead",
+   "values": {
+    "sound": "Laser Lead"
+   }
+  },
+  {
+   "folder": "Hard Leads",
+   "name": "Metal Lead",
+   "values": {
+    "sound": "Metal Lead"
+   }
+  },
+  {
+   "folder": "Hard Leads",
+   "name": "Overdrive Organ Lead",
+   "values": {
+    "sound": "Overdrive Organ Lead"
+   }
+  },
+  {
+   "folder": "Hard Leads",
+   "name": "Rave Stab Lead",
+   "values": {
+    "sound": "Rave Stab Lead"
+   }
+  },
+  {
+   "folder": "Hard Leads",
+   "name": "Screamer",
+   "values": {
+    "sound": "Screamer"
+   }
+  },
+  {
+   "folder": "Hard Leads",
+   "name": "Sirens",
+   "values": {
+    "sound": "Sirens"
+   }
+  },
+  {
+   "folder": "Hard Leads",
+   "name": "Supersaw Lead",
+   "values": {
+    "sound": "Supersaw Lead"
+   }
+  },
+  {
+   "folder": "Hard Leads",
+   "name": "Wide Hard Lead",
+   "values": {
+    "sound": "Wide Hard Lead"
+   }
+  },
+  {
+   "folder": "Soft Leads",
+   "name": "Bassoon",
+   "values": {
+    "sound": "Bassoon"
+   }
+  },
+  {
+   "folder": "Soft Leads",
+   "name": "Breathy Pan Flute",
+   "values": {
+    "sound": "Breathy Pan Flute"
+   }
+  },
+  {
+   "folder": "Soft Leads",
+   "name": "Chiff Organ Lead",
+   "values": {
+    "sound": "Chiff Organ Lead"
+   }
+  },
+  {
+   "folder": "Soft Leads",
+   "name": "Clarinet",
+   "values": {
+    "sound": "Clarinet"
+   }
+  },
+  {
+   "folder": "Soft Leads",
+   "name": "Concert Flute",
+   "values": {
+    "sound": "Concert Flute"
+   }
+  },
+  {
+   "folder": "Soft Leads",
+   "name": "Dream Lead",
+   "values": {
+    "sound": "Dream Lead"
+   }
+  },
+  {
+   "folder": "Soft Leads",
+   "name": "Flute and Sine",
+   "values": {
+    "sound": "Flute and Sine"
+   }
+  },
+  {
+   "folder": "Soft Leads",
+   "name": "Glass Lead",
+   "values": {
+    "sound": "Glass Lead"
+   }
+  },
+  {
+   "folder": "Soft Leads",
+   "name": "Muted Trumpet Lead",
+   "values": {
+    "sound": "Muted Trumpet Lead"
+   }
+  },
+  {
+   "folder": "Soft Leads",
+   "name": "Oboe",
+   "values": {
+    "sound": "Oboe"
+   }
+  },
+  {
+   "folder": "Soft Leads",
+   "name": "Ocarina Style",
+   "values": {
+    "sound": "Ocarina Style"
+   }
+  },
+  {
+   "folder": "Soft Leads",
+   "name": "Recorder Style",
+   "values": {
+    "sound": "Recorder Style"
+   }
+  },
+  {
+   "folder": "Soft Leads",
+   "name": "Sine Lead",
+   "values": {
+    "sound": "Sine Lead"
+   }
+  },
+  {
+   "folder": "Soft Leads",
+   "name": "Soft Horn Lead",
+   "values": {
+    "sound": "Soft Horn Lead"
+   }
+  },
+  {
+   "folder": "Soft Leads",
+   "name": "Soft Saw",
+   "values": {
+    "sound": "Soft Saw"
+   }
+  },
+  {
+   "folder": "Soft Leads",
+   "name": "Soft Square",
+   "values": {
+    "sound": "Soft Square"
+   }
+  },
+  {
+   "folder": "Soft Leads",
+   "name": "Theremin Style",
+   "values": {
+    "sound": "Theremin Style"
+   }
+  },
+  {
+   "folder": "Soft Leads",
+   "name": "Violin Lead",
+   "values": {
+    "sound": "Violin Lead"
+   }
+  },
+  {
+   "folder": "Soft Leads",
+   "name": "Vocal Lead",
+   "values": {
+    "sound": "Vocal Lead"
+   }
+  },
+  {
+   "folder": "Soft Leads",
+   "name": "Whisper Lead",
+   "values": {
+    "sound": "Whisper Lead"
+   }
+  },
+  {
+   "folder": "Oscillators",
+   "name": "Cross Mod Osc",
+   "values": {
+    "sound": "Cross Mod Osc"
+   }
+  },
+  {
+   "folder": "Oscillators",
+   "name": "Drawbar Sine",
+   "values": {
+    "sound": "Drawbar Sine"
+   }
+  },
+  {
+   "folder": "Oscillators",
+   "name": "FM Bright Pair",
+   "values": {
+    "sound": "FM Bright Pair"
+   }
+  },
+  {
+   "folder": "Oscillators",
+   "name": "FM Sine Pair",
+   "values": {
+    "sound": "FM Sine Pair"
+   }
+  },
+  {
+   "folder": "Oscillators",
+   "name": "Formant Osc",
+   "values": {
+    "sound": "Formant Osc"
+   }
+  },
+  {
+   "folder": "Oscillators",
+   "name": "Grain Cloud Osc",
+   "values": {
+    "sound": "Grain Cloud Osc"
+   }
+  },
+  {
+   "folder": "Oscillators",
+   "name": "Hard Sync Osc",
+   "values": {
+    "sound": "Hard Sync Osc"
+   }
+  },
+  {
+   "folder": "Oscillators",
+   "name": "Init Pulse 25",
+   "values": {
+    "sound": "Init Pulse 25"
+   }
+  },
+  {
+   "folder": "Oscillators",
+   "name": "Init Saw",
+   "values": {
+    "sound": "Init Saw"
+   }
+  },
+  {
+   "folder": "Oscillators",
+   "name": "Init Sine",
+   "values": {
+    "sound": "Init Sine"
+   }
+  },
+  {
+   "folder": "Oscillators",
+   "name": "Init Square",
+   "values": {
+    "sound": "Init Square"
+   }
+  },
+  {
+   "folder": "Oscillators",
+   "name": "Init Triangle",
+   "values": {
+    "sound": "Init Triangle"
+   }
+  },
+  {
+   "folder": "Oscillators",
+   "name": "Karplus String Osc",
+   "values": {
+    "sound": "Karplus String Osc"
+   }
+  },
+  {
+   "folder": "Oscillators",
+   "name": "Modal Bar Osc",
+   "values": {
+    "sound": "Modal Bar Osc"
+   }
+  },
+  {
+   "folder": "Oscillators",
+   "name": "Noise Source",
+   "values": {
+    "sound": "Noise Source"
+   }
+  },
+  {
+   "folder": "Oscillators",
+   "name": "Octave Squares",
+   "values": {
+    "sound": "Octave Squares"
+   }
+  },
+  {
+   "folder": "Oscillators",
+   "name": "PWM Sweep",
+   "values": {
+    "sound": "PWM Sweep"
+   }
+  },
+  {
+   "folder": "Oscillators",
+   "name": "Saw Plus Sub",
+   "values": {
+    "sound": "Saw Plus Sub"
+   }
+  },
+  {
+   "folder": "Oscillators",
+   "name": "Supersaw Osc",
+   "values": {
+    "sound": "Supersaw Osc"
+   }
+  },
+  {
+   "folder": "Oscillators",
+   "name": "Two Saws Detuned",
+   "values": {
+    "sound": "Two Saws Detuned"
+   }
+  },
+  {
+   "folder": "AC Guitars",
+   "name": "Acoustic Bright",
+   "values": {
+    "sound": "Acoustic Bright"
+   }
+  },
+  {
+   "folder": "AC Guitars",
+   "name": "Acoustic Pad Guitar",
+   "values": {
+    "sound": "Acoustic Pad Guitar"
+   }
+  },
+  {
+   "folder": "AC Guitars",
+   "name": "Acoustic Steel",
+   "values": {
+    "sound": "Acoustic Steel"
+   }
+  },
+  {
+   "folder": "AC Guitars",
+   "name": "Acoustic Warm",
+   "values": {
+    "sound": "Acoustic Warm"
+   }
+  },
+  {
+   "folder": "AC Guitars",
+   "name": "Acoustic and Strings",
+   "values": {
+    "sound": "Acoustic and Strings"
+   }
+  },
+  {
+   "folder": "AC Guitars",
+   "name": "Ambient Acoustic",
+   "values": {
+    "sound": "Ambient Acoustic"
+   }
+  },
+  {
+   "folder": "AC Guitars",
+   "name": "Bouzouki Style",
+   "values": {
+    "sound": "Bouzouki Style"
+   }
+  },
+  {
+   "folder": "AC Guitars",
+   "name": "Campfire",
+   "values": {
+    "sound": "Campfire"
+   }
+  },
+  {
+   "folder": "AC Guitars",
+   "name": "Classical Nylon",
+   "values": {
+    "sound": "Classical Nylon"
+   }
+  },
+  {
+   "folder": "AC Guitars",
+   "name": "Fingerstyle",
+   "values": {
+    "sound": "Fingerstyle"
+   }
+  },
+  {
+   "folder": "AC Guitars",
+   "name": "Folk Strummer",
+   "values": {
+    "sound": "Folk Strummer"
+   }
+  },
+  {
+   "folder": "AC Guitars",
+   "name": "Harp Guitar",
+   "values": {
+    "sound": "Harp Guitar"
+   }
+  },
+  {
+   "folder": "AC Guitars",
+   "name": "Lo Fi Acoustic",
+   "values": {
+    "sound": "Lo-Fi Acoustic"
+   }
+  },
+  {
+   "folder": "AC Guitars",
+   "name": "Mandolin Style",
+   "values": {
+    "sound": "Mandolin Style"
+   }
+  },
+  {
+   "folder": "AC Guitars",
+   "name": "Nylon Guitar",
+   "values": {
+    "sound": "Nylon Guitar"
+   }
+  },
+  {
+   "folder": "AC Guitars",
+   "name": "Sitar Style",
+   "values": {
+    "sound": "Sitar Style"
+   }
+  },
+  {
+   "folder": "AC Guitars",
+   "name": "Steel String Modelled",
+   "values": {
+    "sound": "Steel String Modelled"
+   }
+  },
+  {
+   "folder": "AC Guitars",
+   "name": "Twelve String",
+   "values": {
+    "sound": "Twelve String"
+   }
+  },
+  {
+   "folder": "AC Guitars",
+   "name": "Ukulele Style",
+   "values": {
+    "sound": "Ukulele Style"
+   }
+  },
+  {
+   "folder": "AC Guitars",
+   "name": "Wide Doubled Acoustic",
+   "values": {
+    "sound": "Wide Doubled Acoustic"
+   }
+  },
+  {
+   "folder": "EL Guitars",
+   "name": "Ambient Swell",
+   "values": {
+    "sound": "Ambient Swell"
+   }
+  },
+  {
+   "folder": "EL Guitars",
+   "name": "Clean Chorus",
+   "values": {
+    "sound": "Clean Chorus"
+   }
+  },
+  {
+   "folder": "EL Guitars",
+   "name": "Clean Electric",
+   "values": {
+    "sound": "Clean Electric"
+   }
+  },
+  {
+   "folder": "EL Guitars",
+   "name": "Clean and Pad",
+   "values": {
+    "sound": "Clean and Pad"
+   }
+  },
+  {
+   "folder": "EL Guitars",
+   "name": "Crunch",
+   "values": {
+    "sound": "Crunch"
+   }
+  },
+  {
+   "folder": "EL Guitars",
+   "name": "Doubled Electric",
+   "values": {
+    "sound": "Doubled Electric"
+   }
+  },
+  {
+   "folder": "EL Guitars",
+   "name": "Echo Picking",
+   "values": {
+    "sound": "Echo Picking"
+   }
+  },
+  {
+   "folder": "EL Guitars",
+   "name": "Funk Rhythm",
+   "values": {
+    "sound": "Funk Rhythm"
+   }
+  },
+  {
+   "folder": "EL Guitars",
+   "name": "Jazz Box",
+   "values": {
+    "sound": "Jazz Box"
+   }
+  },
+  {
+   "folder": "EL Guitars",
+   "name": "Lead Distortion",
+   "values": {
+    "sound": "Lead Distortion"
+   }
+  },
+  {
+   "folder": "EL Guitars",
+   "name": "Lo Fi Guitar",
+   "values": {
+    "sound": "Lo-Fi Guitar"
+   }
+  },
+  {
+   "folder": "EL Guitars",
+   "name": "Modelled Clean",
+   "values": {
+    "sound": "Modelled Clean"
+   }
+  },
+  {
+   "folder": "EL Guitars",
+   "name": "Modelled Fuzz",
+   "values": {
+    "sound": "Modelled Fuzz"
+   }
+  },
+  {
+   "folder": "EL Guitars",
+   "name": "Muted Pluck Guitar",
+   "values": {
+    "sound": "Muted Pluck Guitar"
+   }
+  },
+  {
+   "folder": "EL Guitars",
+   "name": "Overdrive Rhythm",
+   "values": {
+    "sound": "Overdrive Rhythm"
+   }
+  },
+  {
+   "folder": "EL Guitars",
+   "name": "Phaser Guitar",
+   "values": {
+    "sound": "Phaser Guitar"
+   }
+  },
+  {
+   "folder": "EL Guitars",
+   "name": "Power Chords",
+   "values": {
+    "sound": "Power Chords"
+   }
+  },
+  {
+   "folder": "EL Guitars",
+   "name": "Rotary Guitar",
+   "values": {
+    "sound": "Rotary Guitar"
+   }
+  },
+  {
+   "folder": "EL Guitars",
+   "name": "Surf Tremolo",
+   "values": {
+    "sound": "Surf Tremolo"
+   }
+  },
+  {
+   "folder": "EL Guitars",
+   "name": "Wah Style",
+   "values": {
+    "sound": "Wah Style"
+   }
+  },
+  {
+   "folder": "Bass Guitars",
+   "name": "Bass and Sub",
+   "values": {
+    "sound": "Bass and Sub"
+   }
+  },
+  {
+   "folder": "Bass Guitars",
+   "name": "Bright Bass",
+   "values": {
+    "sound": "Bright Bass"
+   }
+  },
+  {
+   "folder": "Bass Guitars",
+   "name": "Chorus Bass",
+   "values": {
+    "sound": "Chorus Bass"
+   }
+  },
+  {
+   "folder": "Bass Guitars",
+   "name": "Deep Five String",
+   "values": {
+    "sound": "Deep Five String"
+   }
+  },
+  {
+   "folder": "Bass Guitars",
+   "name": "Drive Bass",
+   "values": {
+    "sound": "Drive Bass"
+   }
+  },
+  {
+   "folder": "Bass Guitars",
+   "name": "Envelope Filter Bass",
+   "values": {
+    "sound": "Envelope Filter Bass"
+   }
+  },
+  {
+   "folder": "Bass Guitars",
+   "name": "Fashion Bass",
+   "values": {
+    "sound": "Fashion Bass"
+   }
+  },
+  {
+   "folder": "Bass Guitars",
+   "name": "Finger Bass Warm",
+   "values": {
+    "sound": "Finger Bass Warm"
+   }
+  },
+  {
+   "folder": "Bass Guitars",
+   "name": "Finger Bass",
+   "values": {
+    "sound": "Finger Bass"
+   }
+  },
+  {
+   "folder": "Bass Guitars",
+   "name": "Fretless Style",
+   "values": {
+    "sound": "Fretless Style"
+   }
+  },
+  {
+   "folder": "Bass Guitars",
+   "name": "Fuzz Bass",
+   "values": {
+    "sound": "Fuzz Bass"
+   }
+  },
+  {
+   "folder": "Bass Guitars",
+   "name": "Growly Bass",
+   "values": {
+    "sound": "Growly Bass"
+   }
+  },
+  {
+   "folder": "Bass Guitars",
+   "name": "Modelled Bass",
+   "values": {
+    "sound": "Modelled Bass"
+   }
+  },
+  {
+   "folder": "Bass Guitars",
+   "name": "Motown Style",
+   "values": {
+    "sound": "Motown Style"
+   }
+  },
+  {
+   "folder": "Bass Guitars",
+   "name": "Muted Bass",
+   "values": {
+    "sound": "Muted Bass"
+   }
+  },
+  {
+   "folder": "Bass Guitars",
+   "name": "Octave Bass",
+   "values": {
+    "sound": "Octave Bass"
+   }
+  },
+  {
+   "folder": "Bass Guitars",
+   "name": "Pick Bass",
+   "values": {
+    "sound": "Pick Bass"
+   }
+  },
+  {
+   "folder": "Bass Guitars",
+   "name": "Pizz Upright",
+   "values": {
+    "sound": "Pizz Upright"
+   }
+  },
+  {
+   "folder": "Bass Guitars",
+   "name": "Slap Style",
+   "values": {
+    "sound": "Slap Style"
+   }
+  },
+  {
+   "folder": "Bass Guitars",
+   "name": "Upright Bass",
+   "values": {
+    "sound": "Upright Bass"
+   }
+  },
+  {
+   "folder": "Choirs",
+   "name": "Alto Section",
+   "values": {
+    "sound": "Alto Section"
+   }
+  },
+  {
+   "folder": "Choirs",
+   "name": "Angel Voices",
+   "values": {
+    "sound": "Angel Voices"
+   }
+  },
+  {
+   "folder": "Choirs",
+   "name": "Bass Section",
+   "values": {
+    "sound": "Bass Section"
+   }
+  },
+  {
+   "folder": "Choirs",
+   "name": "Breathy Voices",
+   "values": {
+    "sound": "Breathy Voices"
+   }
+  },
+  {
+   "folder": "Choirs",
+   "name": "Cathedral Choir",
+   "values": {
+    "sound": "Cathedral Choir"
+   }
+  },
+  {
+   "folder": "Choirs",
+   "name": "Chamber Choir",
+   "values": {
+    "sound": "Chamber Choir"
+   }
+  },
+  {
+   "folder": "Choirs",
+   "name": "Choir Aahs",
+   "values": {
+    "sound": "Choir Aahs"
+   }
+  },
+  {
+   "folder": "Choirs",
+   "name": "Choir Oohs",
+   "values": {
+    "sound": "Choir Oohs"
+   }
+  },
+  {
+   "folder": "Choirs",
+   "name": "Choir Pad Long",
+   "values": {
+    "sound": "Choir Pad Long"
+   }
+  },
+  {
+   "folder": "Choirs",
+   "name": "Choir and Strings",
+   "values": {
+    "sound": "Choir and Strings"
+   }
+  },
+  {
+   "folder": "Choirs",
+   "name": "Epic Choir",
+   "values": {
+    "sound": "Epic Choir"
+   }
+  },
+  {
+   "folder": "Choirs",
+   "name": "Gospel Choir",
+   "values": {
+    "sound": "Gospel Choir"
+   }
+  },
+  {
+   "folder": "Choirs",
+   "name": "Mmm Choir",
+   "values": {
+    "sound": "Mmm Choir"
+   }
+  },
+  {
+   "folder": "Choirs",
+   "name": "Monk Chant",
+   "values": {
+    "sound": "Monk Chant"
+   }
+  },
+  {
+   "folder": "Choirs",
+   "name": "Soprano Section",
+   "values": {
+    "sound": "Soprano Section"
+   }
+  },
+  {
+   "folder": "Choirs",
+   "name": "Synth Choir",
+   "values": {
+    "sound": "Synth Choir"
+   }
+  },
+  {
+   "folder": "Choirs",
+   "name": "Tenor Section",
+   "values": {
+    "sound": "Tenor Section"
+   }
+  },
+  {
+   "folder": "Choirs",
+   "name": "Vocoder Style",
+   "values": {
+    "sound": "Vocoder Style"
+   }
+  },
+  {
+   "folder": "Choirs",
+   "name": "Vowel Morph Choir",
+   "values": {
+    "sound": "Vowel Morph Choir"
+   }
+  },
+  {
+   "folder": "Choirs",
+   "name": "Whisper Choir",
+   "values": {
+    "sound": "Whisper Choir"
+   }
+  },
+  {
+   "folder": "Brass",
+   "name": "Analog Horn Pad",
+   "values": {
+    "sound": "Analog Horn Pad"
+   }
+  },
+  {
+   "folder": "Brass",
+   "name": "Brass Fanfare",
+   "values": {
+    "sound": "Brass Fanfare"
+   }
+  },
+  {
+   "folder": "Brass",
+   "name": "Brass Section",
+   "values": {
+    "sound": "Brass Section"
+   }
+  },
+  {
+   "folder": "Brass",
+   "name": "Brass Stabs",
+   "values": {
+    "sound": "Brass Stabs"
+   }
+  },
+  {
+   "folder": "Brass",
+   "name": "Brass and Strings",
+   "values": {
+    "sound": "Brass and Strings"
+   }
+  },
+  {
+   "folder": "Brass",
+   "name": "Epic Horns",
+   "values": {
+    "sound": "Epic Horns"
+   }
+  },
+  {
+   "folder": "Brass",
+   "name": "FM Brass",
+   "values": {
+    "sound": "FM Brass"
+   }
+  },
+  {
+   "folder": "Brass",
+   "name": "French Horns",
+   "values": {
+    "sound": "French Horns"
+   }
+  },
+  {
+   "folder": "Brass",
+   "name": "Funk Horns",
+   "values": {
+    "sound": "Funk Horns"
+   }
+  },
+  {
+   "folder": "Brass",
+   "name": "Horn Swell",
+   "values": {
+    "sound": "Horn Swell"
+   }
+  },
+  {
+   "folder": "Brass",
+   "name": "Hybrid Brass",
+   "values": {
+    "sound": "Hybrid Brass"
+   }
+  },
+  {
+   "folder": "Brass",
+   "name": "Jump Brass",
+   "values": {
+    "sound": "Jump Brass"
+   }
+  },
+  {
+   "folder": "Brass",
+   "name": "Low Brass",
+   "values": {
+    "sound": "Low Brass"
+   }
+  },
+  {
+   "folder": "Brass",
+   "name": "Muted Brass",
+   "values": {
+    "sound": "Muted Brass"
+   }
+  },
+  {
+   "folder": "Brass",
+   "name": "Soft Horns",
+   "values": {
+    "sound": "Soft Horns"
+   }
+  },
+  {
+   "folder": "Brass",
+   "name": "Solo Trumpet",
+   "values": {
+    "sound": "Solo Trumpet"
+   }
+  },
+  {
+   "folder": "Brass",
+   "name": "Synth Brass",
+   "values": {
+    "sound": "Synth Brass"
+   }
+  },
+  {
+   "folder": "Brass",
+   "name": "Trombones",
+   "values": {
+    "sound": "Trombones"
+   }
+  },
+  {
+   "folder": "Brass",
+   "name": "Trumpet Staccato",
+   "values": {
+    "sound": "Trumpet Staccato"
+   }
+  },
+  {
+   "folder": "Brass",
+   "name": "Tuba",
+   "values": {
+    "sound": "Tuba"
+   }
+  },
+  {
+   "folder": "FX",
+   "name": "Alien Voices",
+   "values": {
+    "sound": "Alien Voices"
+   }
+  },
+  {
+   "folder": "FX",
+   "name": "Bubble",
+   "values": {
+    "sound": "Bubble"
+   }
+  },
+  {
+   "folder": "FX",
+   "name": "Down Sweep",
+   "values": {
+    "sound": "Down Sweep"
+   }
+  },
+  {
+   "folder": "FX",
+   "name": "Glitch Grains",
+   "values": {
+    "sound": "Glitch Grains"
+   }
+  },
+  {
+   "folder": "FX",
+   "name": "Granular Rain",
+   "values": {
+    "sound": "Granular Rain"
+   }
+  },
+  {
+   "folder": "FX",
+   "name": "Haunted",
+   "values": {
+    "sound": "Haunted"
+   }
+  },
+  {
+   "folder": "FX",
+   "name": "Heartbeat",
+   "values": {
+    "sound": "Heartbeat"
+   }
+  },
+  {
+   "folder": "FX",
+   "name": "Impact Boom",
+   "values": {
+    "sound": "Impact Boom"
+   }
+  },
+  {
+   "folder": "FX",
+   "name": "Laser Zap",
+   "values": {
+    "sound": "Laser Zap"
+   }
+  },
+  {
+   "folder": "FX",
+   "name": "Metallic Hits",
+   "values": {
+    "sound": "Metallic Hits"
+   }
+  },
+  {
+   "folder": "FX",
+   "name": "Ocean Waves",
+   "values": {
+    "sound": "Ocean Waves"
+   }
+  },
+  {
+   "folder": "FX",
+   "name": "Radio Static",
+   "values": {
+    "sound": "Radio Static"
+   }
+  },
+  {
+   "folder": "FX",
+   "name": "Reverse Cymbal Style",
+   "values": {
+    "sound": "Reverse Cymbal Style"
+   }
+  },
+  {
+   "folder": "FX",
+   "name": "Reverse Swell",
+   "values": {
+    "sound": "Reverse Swell"
+   }
+  },
+  {
+   "folder": "FX",
+   "name": "Riser",
+   "values": {
+    "sound": "Riser"
+   }
+  },
+  {
+   "folder": "FX",
+   "name": "Robot Talk",
+   "values": {
+    "sound": "Robot Talk"
+   }
+  },
+  {
+   "folder": "FX",
+   "name": "Siren FX",
+   "values": {
+    "sound": "Siren FX"
+   }
+  },
+  {
+   "folder": "FX",
+   "name": "Space Drone FX",
+   "values": {
+    "sound": "Space Drone FX"
+   }
+  },
+  {
+   "folder": "FX",
+   "name": "Tension Strings FX",
+   "values": {
+    "sound": "Tension Strings FX"
+   }
+  },
+  {
+   "folder": "FX",
+   "name": "Wind",
+   "values": {
+    "sound": "Wind"
+   }
+  },
+  {
+   "folder": "Percussion",
+   "name": "Big Room Kit",
+   "values": {
+    "sound": "Big Room Kit"
+   }
+  },
+  {
+   "folder": "Percussion",
+   "name": "Brush Kit",
+   "values": {
+    "sound": "Brush Kit"
+   }
+  },
+  {
+   "folder": "Percussion",
+   "name": "Cinematic Hits",
+   "values": {
+    "sound": "Cinematic Hits"
+   }
+  },
+  {
+   "folder": "Percussion",
+   "name": "Compressed Kit",
+   "values": {
+    "sound": "Compressed Kit"
+   }
+  },
+  {
+   "folder": "Percussion",
+   "name": "Drive Kit",
+   "values": {
+    "sound": "Drive Kit"
+   }
+  },
+  {
+   "folder": "Percussion",
+   "name": "Kit and Percussion",
+   "values": {
+    "sound": "Kit and Percussion"
+   }
+  },
+  {
+   "folder": "Percussion",
+   "name": "Latin Percussion Room",
+   "values": {
+    "sound": "Latin Percussion Room"
+   }
+  },
+  {
+   "folder": "Percussion",
+   "name": "Lo Fi Kit",
+   "values": {
+    "sound": "Lo-Fi Kit"
+   }
+  },
+  {
+   "folder": "Percussion",
+   "name": "Metal Percussion",
+   "values": {
+    "sound": "Metal Percussion"
+   }
+  },
+  {
+   "folder": "Percussion",
+   "name": "Modelled Hand Drums",
+   "values": {
+    "sound": "Modelled Hand Drums"
+   }
+  },
+  {
+   "folder": "Percussion",
+   "name": "Orchestral Percussion",
+   "values": {
+    "sound": "Orchestral Percussion"
+   }
+  },
+  {
+   "folder": "Percussion",
+   "name": "Parallel Smash Kit",
+   "values": {
+    "sound": "Parallel Smash Kit"
+   }
+  },
+  {
+   "folder": "Percussion",
+   "name": "Rusty Kit Room",
+   "values": {
+    "sound": "Rusty Kit Room"
+   }
+  },
+  {
+   "folder": "Percussion",
+   "name": "Rusty Kit",
+   "values": {
+    "sound": "Rusty Kit"
+   }
+  },
+  {
+   "folder": "Percussion",
+   "name": "Shaker Groove",
+   "values": {
+    "sound": "Shaker Groove"
+   }
+  },
+  {
+   "folder": "Percussion",
+   "name": "Synth Drums",
+   "values": {
+    "sound": "Synth Drums"
+   }
+  },
+  {
+   "folder": "Percussion",
+   "name": "Telephone Kit",
+   "values": {
+    "sound": "Telephone Kit"
+   }
+  },
+  {
+   "folder": "Percussion",
+   "name": "Tight Dry Kit",
+   "values": {
+    "sound": "Tight Dry Kit"
+   }
+  },
+  {
+   "folder": "Percussion",
+   "name": "Timpani and Gong",
+   "values": {
+    "sound": "Timpani and Gong"
+   }
+  },
+  {
+   "folder": "Percussion",
+   "name": "World Percussion",
+   "values": {
+    "sound": "World Percussion"
+   }
+  }
+ ]
+}

@@ -50,6 +50,11 @@ public:
     int scanLibrary(const std::string& dir);
     // Loads one scanned instrument's audio (blocking; call from a loader thread). True if ready.
     bool load(int instrument, std::string* error = nullptr);
+    // Unloading, in two steps (frees memory on small devices). beginUnload makes the instrument invisible to
+    // new notes; the caller must then make sure no voice can still be reading it (stop the voices and let the
+    // audio thread finish a block) before finishUnload releases the audio.
+    bool beginUnload(int instrument) noexcept;
+    void finishUnload(int instrument);
     // Loads an .sfz file as a new instrument (blocking).
     int loadSfz(const std::string& path, const std::string& name, const std::string& category, std::string* error = nullptr);
 

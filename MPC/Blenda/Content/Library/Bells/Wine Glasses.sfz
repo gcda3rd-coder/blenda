@@ -1,0 +1,13 @@
+// Wine Glasses - Blenda sample instrument
+// Source: Versilian Community Sample Library (VCSL) by Versilian Studios, CC0 1.0
+// Tuning: each sample tuned to pitch
+// Edited for Blenda (trimmed, looped, levelled); remains CC0.
+<control>
+default_path=Wine Glasses/
+<global>
+ampeg_release=0.3
+
+<region> sample=075_L1_R1.flac pitch_keycenter=75 lokey=0 hikey=76 lovel=1 hivel=127 tune=-25.9 loop_mode=loop_continuous loop_start=78329 loop_end=121372
+<region> sample=078_L1_R1.flac pitch_keycenter=78 lokey=77 hikey=80 lovel=1 hivel=127 tune=12.1 loop_mode=loop_continuous loop_start=78324 loop_end=121394
+<region> sample=082_L1_R1.flac pitch_keycenter=82 lokey=81 hikey=84 lovel=1 hivel=127 loop_mode=loop_continuous loop_start=22942 loop_end=66239
+<region> sample=086_L1_R1.flac pitch_keycenter=86 lokey=85 hikey=127 lovel=1 hivel=127 tune=-8.1

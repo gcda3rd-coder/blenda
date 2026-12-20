@@ -1,0 +1,144 @@
+{
+ "name": "Sunset",
+ "category": "Pads Warm",
+ "author": "Blenda Factory",
+ "comment": "",
+ "tags": [
+  "evolving"
+ ],
+ "phrase": "pad",
+ "params": {
+  "rev.size": 72,
+  "rev.damp": 45,
+  "rev.predelay": 25,
+  "l1.on": 1,
+  "l1.engine": 0,
+  "l1.voices": 16,
+  "l1.o1.wave": 0,
+  "l1.o2.wave": 0,
+  "l1.o2.level": 70,
+  "l1.o2.fine": 7,
+  "l1.unison": 4,
+  "l1.uni.detune": 20,
+  "l1.f.type": 1,
+  "l1.f.cutoff": 900,
+  "l1.f.res": 15,
+  "l1.f.env": 30,
+  "l1.fe.att": 2,
+  "l1.fe.dec": 4,
+  "l1.fe.sus": 30,
+  "l1.a.att": 0.6,
+  "l1.a.dec": 2,
+  "l1.a.sus": 90,
+  "l1.a.rel": 1.8,
+  "l1.send1": 40,
+  "l2.on": 1,
+  "l2.engine": 4,
+  "l2.e1": 18.75,
+  "l2.e2": 30.0,
+  "l2.e3": 50.0,
+  "l2.e4": 50.0,
+  "l2.e5": 50.0,
+  "l2.e6": 22.0,
+  "l2.e7": 40.0,
+  "l2.e8": 10.0,
+  "l2.f.type": 0,
+  "l2.a.att": 0.001,
+  "l2.a.sus": 100,
+  "l2.a.rel": 2.5,
+  "l2.velAmp": 85,
+  "l2.voices": 24,
+  "l2.volume": -16,
+  "l3.on": 0,
+  "l4.on": 0,
+  "master.volume": 2.58
+ },
+ "sources": {},
+ "macros": [
+  {
+   "macro": 1,
+   "param": "l1.f.cutoff",
+   "depth": 0.35
+  },
+  {
+   "macro": 1,
+   "param": "l2.e2",
+   "depth": 0.35
+  },
+  {
+   "macro": 2,
+   "param": "l1.a.att",
+   "depth": 0.3
+  },
+  {
+   "macro": 2,
+   "param": "l2.a.att",
+   "depth": 0.3
+  },
+  {
+   "macro": 3,
+   "param": "l1.a.rel",
+   "depth": 0.3
+  },
+  {
+   "macro": 3,
+   "param": "l2.a.rel",
+   "depth": 0.3
+  },
+  {
+   "macro": 4,
+   "param": "l1.send1",
+   "depth": 0.5
+  },
+  {
+   "macro": 4,
+   "param": "l2.send1",
+   "depth": 0.5
+  },
+  {
+   "macro": 5,
+   "param": "l1.volume",
+   "depth": -0.15
+  },
+  {
+   "macro": 5,
+   "param": "l2.volume",
+   "depth": 0.12
+  },
+  {
+   "macro": 6,
+   "param": "l1.lfo1.cutoff",
+   "depth": 0.4
+  },
+  {
+   "macro": 6,
+   "param": "l2.lfo1.amp",
+   "depth": 0.35
+  },
+  {
+   "macro": 7,
+   "param": "l1.f.drive",
+   "depth": 0.4
+  },
+  {
+   "macro": 7,
+   "param": "l2.send2",
+   "depth": 0.4
+  },
+  {
+   "macro": 8,
+   "param": "l1.uni.detune",
+   "depth": 0.3
+  }
+ ],
+ "macroNames": [
+  "Tone",
+  "Attack",
+  "Release",
+  "Space",
+  "Blend",
+  "Motion",
+  "Character",
+  "Width"
+ ]
+}

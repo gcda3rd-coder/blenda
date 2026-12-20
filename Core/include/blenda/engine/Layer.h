@@ -34,6 +34,7 @@ public:
     void noteOn(int note, float velocity, const LayerSnapshot& s) noexcept;
     void noteOff(int note, const LayerSnapshot& s) noexcept;
     void allNotesOff() noexcept;
+    void killVoices() noexcept;   // silences at once (no release); effects tails keep ringing
     void setSustain(bool on, const LayerSnapshot& s) noexcept;
     Performance& perf() noexcept { return perf_; }
 

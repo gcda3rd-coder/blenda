@@ -1,0 +1,21 @@
+// Balafon - Blenda sample instrument
+// Source: Versilian Community Sample Library (VCSL) by Versilian Studios, CC0 1.0
+// Tuning: each sample tuned to pitch
+// Edited for Blenda (trimmed, looped, levelled); remains CC0.
+<control>
+default_path=Balafon/
+<global>
+ampeg_release=0.3
+
+<region> sample=061_L1_R1.flac pitch_keycenter=61 lokey=0 hikey=63 lovel=1 hivel=63 tune=-36.8
+<region> sample=061_L2_R1.flac pitch_keycenter=61 lokey=0 hikey=63 lovel=64 hivel=127 tune=-45.2
+<region> sample=065_L1_R1.flac pitch_keycenter=65 lokey=64 hikey=68 lovel=1 hivel=63
+<region> sample=065_L2_R1.flac pitch_keycenter=65 lokey=64 hikey=68 lovel=64 hivel=127
+<region> sample=072_L1_R1.flac pitch_keycenter=72 lokey=69 hikey=74 lovel=1 hivel=63
+<region> sample=072_L2_R1.flac pitch_keycenter=72 lokey=69 hikey=74 lovel=64 hivel=127
+<region> sample=077_L1_R1.flac pitch_keycenter=77 lokey=75 hikey=80 lovel=1 hivel=63 tune=-32.5
+<region> sample=077_L2_R1.flac pitch_keycenter=77 lokey=75 hikey=80 lovel=64 hivel=127 tune=-32.5
+<region> sample=084_L1_R1.flac pitch_keycenter=84 lokey=81 hikey=86 lovel=1 hivel=63
+<region> sample=084_L2_R1.flac pitch_keycenter=84 lokey=81 hikey=86 lovel=64 hivel=127 tune=-16.6
+<region> sample=089_L1_R1.flac pitch_keycenter=89 lokey=87 hikey=127 lovel=1 hivel=63 tune=12.5
+<region> sample=089_L2_R1.flac pitch_keycenter=89 lokey=87 hikey=127 lovel=64 hivel=127 tune=12.5

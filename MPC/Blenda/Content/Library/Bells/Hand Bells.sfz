@@ -1,0 +1,12 @@
+// Hand Bells - Blenda sample instrument
+// Source: Versilian Community Sample Library (VCSL) by Versilian Studios, CC0 1.0
+// Tuning: as recorded (bell-like overtones)
+// Edited for Blenda (trimmed, looped, levelled); remains CC0.
+<control>
+default_path=Hand Bells/
+<global>
+ampeg_release=0.3
+
+<region> sample=054_L1_R1.flac pitch_keycenter=54 lokey=0 hikey=70 lovel=1 hivel=127
+<region> sample=087_L1_R1.flac pitch_keycenter=87 lokey=71 hikey=91 lovel=1 hivel=127
+<region> sample=095_L1_R1.flac pitch_keycenter=95 lokey=92 hikey=127 lovel=1 hivel=127

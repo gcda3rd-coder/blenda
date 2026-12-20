@@ -1,0 +1,23 @@
+// Viola Section - Blenda sample instrument
+// Source: Versilian Studios Chamber Orchestra 2 Community Edition, CC0 1.0
+// Tuning: each sample tuned to pitch
+// Edited for Blenda (trimmed, looped, levelled); remains CC0.
+<control>
+default_path=Viola Section/
+<global>
+ampeg_release=0.3
+
+<region> sample=048_L1_R1.flac pitch_keycenter=48 lokey=0 hikey=50 lovel=1 hivel=63 loop_mode=loop_continuous loop_start=113935 loop_end=157966
+<region> sample=048_L2_R1.flac pitch_keycenter=48 lokey=0 hikey=50 lovel=64 hivel=127 tune=3.4 loop_mode=loop_continuous loop_start=111296 loop_end=155327
+<region> sample=052_L1_R1.flac pitch_keycenter=52 lokey=51 hikey=55 lovel=1 hivel=63 tune=-3 loop_mode=loop_continuous loop_start=118839 loop_end=161359
+<region> sample=052_L2_R1.flac pitch_keycenter=52 lokey=51 hikey=55 lovel=64 hivel=127 tune=-3.1 loop_mode=loop_continuous loop_start=114506 loop_end=158191
+<region> sample=059_L1_R1.flac pitch_keycenter=59 lokey=56 hikey=62 lovel=1 hivel=63 loop_mode=loop_continuous loop_start=103813 loop_end=146575
+<region> sample=059_L2_R1.flac pitch_keycenter=59 lokey=56 hikey=62 lovel=64 hivel=127 tune=-3.5 loop_mode=loop_continuous loop_start=116293 loop_end=159055
+<region> sample=065_L1_R1.flac pitch_keycenter=65 lokey=63 hikey=68 lovel=1 hivel=63 tune=4.2 loop_mode=loop_continuous loop_start=95901 loop_end=139333
+<region> sample=065_L2_R1.flac pitch_keycenter=65 lokey=63 hikey=68 lovel=64 hivel=127 tune=4.2 loop_mode=loop_continuous loop_start=95901 loop_end=139333
+<region> sample=072_L1_R1.flac pitch_keycenter=72 lokey=69 hikey=75 lovel=1 hivel=63 tune=-4.2 loop_mode=loop_continuous loop_start=114588 loop_end=157977
+<region> sample=072_L2_R1.flac pitch_keycenter=72 lokey=69 hikey=75 lovel=64 hivel=127 loop_mode=loop_continuous loop_start=96969 loop_end=140267
+<region> sample=079_L1_R1.flac pitch_keycenter=79 lokey=76 hikey=82 lovel=1 hivel=63 loop_mode=loop_continuous loop_start=121863 loop_end=164965
+<region> sample=079_L2_R1.flac pitch_keycenter=79 lokey=76 hikey=82 lovel=64 hivel=127 loop_mode=loop_continuous loop_start=106788 loop_end=149890
+<region> sample=086_L1_R1.flac pitch_keycenter=86 lokey=83 hikey=127 lovel=1 hivel=63 loop_mode=loop_continuous loop_start=112192 loop_end=155465
+<region> sample=086_L2_R1.flac pitch_keycenter=86 lokey=83 hikey=127 lovel=64 hivel=127 loop_mode=loop_continuous loop_start=109382 loop_end=152655
