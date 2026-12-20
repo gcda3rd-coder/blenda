@@ -27,7 +27,7 @@ target_include_directories(blenda_core PUBLIC Core/include)
 target_compile_options(blenda_core PRIVATE ${BLENDA_WARNINGS})
 
 if(BLENDA_BUILD_TESTS)
-    add_executable(blenda_tests Tests/TestMain.cpp Tests/test_dsp.cpp Tests/test_synth.cpp Tests/test_engines.cpp)
+    add_executable(blenda_tests Tests/TestMain.cpp Tests/test_dsp.cpp Tests/test_synth.cpp Tests/test_engines.cpp Tests/test_library.cpp)
     target_include_directories(blenda_tests PRIVATE Tests)
     target_link_libraries(blenda_tests PRIVATE blenda_core)
     target_compile_options(blenda_tests PRIVATE ${BLENDA_WARNINGS} $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wno-double-promotion>)

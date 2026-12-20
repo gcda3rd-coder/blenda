@@ -56,10 +56,14 @@ inline float fsin(float cycles) noexcept {   // sin(2 pi x) for any x
     return s.t[i] + (s.t[i + 1] - s.t[i]) * f;
 }
 
-inline float hermite(const float* d, double pos) noexcept {
+template <typename T> inline float smp(T v) noexcept { return float(v); }
+template <> inline float smp<int16_t>(int16_t v) noexcept { return float(v) * (1.f / 32768.f); }
+
+template <typename T>
+inline float hermite(const T* d, double pos) noexcept {
     const int i = int(pos);
     const float f = float(pos - double(i));
-    const float xm1 = d[i - 1], x0 = d[i], x1 = d[i + 1], x2 = d[i + 2];
+    const float xm1 = smp(d[i - 1]), x0 = smp(d[i]), x1 = smp(d[i + 1]), x2 = smp(d[i + 2]);
     const float c1 = 0.5f * (x1 - xm1), c2 = xm1 - 2.5f * x0 + 2.f * x1 - 0.5f * x2,
                 c3 = 0.5f * (x2 - xm1) + 1.5f * (x0 - x1);
     return ((c3 * f + c2) * f + c1) * f + x0;
@@ -288,7 +292,8 @@ struct Engines::State {
     Grain grains[kGrains];
     float untilNext = 0, scan = 0, grainGain = 1;
     float gPos = 0.3f, gSpray = 0, gSize = 4800, gInterval = 960, gPitchSpray = 0, gScanRate = 0, gSpread = 0.5f, gRev = 0;
-    const float* gL = nullptr; const float* gR = nullptr;
+    const float* gL = nullptr; const float* gR = nullptr;      // built-in tables
+    const int16_t* gLi = nullptr; const int16_t* gRi = nullptr; // sample instruments
     int gFrames = 0; float gRootHz = 261.6f, gSr = 48000.f;
     // ---- pluck
     float* str[2] = { nullptr, nullptr };
@@ -396,12 +401,13 @@ void Engines::start(Voice& v, int engine, int note, float velocity, const LayerS
         const int src = s.i(Source);
         const auto& tabs = grainTables();
         st.gL = st.gR = nullptr;
+        st.gLi = st.gRi = nullptr;
         if (src < int(tabs.size())) {
             const GrainTable& t = tabs[size_t(src)];
             st.gL = t.L.data() + 1; st.gR = t.R.data() + 1; st.gFrames = t.frames(); st.gRootHz = t.rootHz; st.gSr = t.sr;
         } else if (bank_) {
             if (const SampleZone* z = bank_->pick(src - int(tabs.size()), note, vel127, 0)) {
-                st.gL = z->left(); st.gR = z->right(); st.gFrames = z->frames();
+                st.gLi = z->left(); st.gRi = z->right(); st.gFrames = z->frames();
                 st.gRootHz = dsp::noteToHz(float(z->root) + z->tuneCents * 0.01f); st.gSr = z->sampleRate;
             }
         }
@@ -509,6 +515,7 @@ void Engines::stop(Voice& v, int) noexcept {
     State& st = st_[size_t(v.slot())];
     st.play[0].z = st.play[1].z = nullptr;
     st.gL = nullptr;
+    st.gLi = nullptr;
 }
 
 // ================================================================== control rate
@@ -680,8 +687,8 @@ void Engines::render(Voice& v, int engine, float& outL, float& outR) noexcept {
         for (auto& p : st.play) {
             if (!p.z || p.done || p.gain <= 0.f) continue;
             const SampleZone& z = *p.z;
-            const float* dl = z.left();
-            const float* dr = z.right();
+            const int16_t* dl = z.left();
+            const int16_t* dr = z.right();
             const bool looping = st.loop && z.looped() && !st.reverse;
             const double end = looping ? double(z.loopEnd) + 2.0 : double(z.frames()) - 1.0;
             bool alive = false;
@@ -709,7 +716,7 @@ void Engines::render(Voice& v, int engine, float& outL, float& outR) noexcept {
         break;
     }
     case kGranular: {
-        if (!st.gL || st.gFrames < 16) break;
+        if ((!st.gL && !st.gLi) || st.gFrames < 16) break;
         const float n = float(st.gFrames);
         st.scan += st.gScanRate / sr_;
         if (st.scan > 1.f) st.scan -= 1.f;
@@ -742,8 +749,13 @@ void Engines::render(Voice& v, int engine, float& outL, float& outR) noexcept {
             const float w2 = win * win;
             if (g.pos < 0.0) g.pos += span;
             if (g.pos >= span) g.pos -= span;
-            l += hermite(st.gL, g.pos) * w2 * g.gl;
-            r += hermite(st.gR, g.pos) * w2 * g.gr;
+            if (st.gL) {
+                l += hermite(st.gL, g.pos) * w2 * g.gl;
+                r += hermite(st.gR, g.pos) * w2 * g.gr;
+            } else {
+                l += hermite(st.gLi, g.pos) * w2 * g.gl;
+                r += hermite(st.gRi, g.pos) * w2 * g.gr;
+            }
             g.pos += g.inc;
             g.age += 1.f;
             if (g.age >= g.len) g.on = false;
