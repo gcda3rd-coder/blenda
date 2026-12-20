@@ -1,0 +1,192 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Blenda - Copyright (C) 2026 the Blenda authors (see AUTHORS).
+// Free software under the GNU Affero General Public License v3 or later; see LICENSE.
+#include "TestUtil.h"
+
+using namespace blenda;
+using namespace blenda::params;
+using namespace bt;
+
+TEST(note_plays_at_the_right_pitch) {
+    auto s = bench();
+    auto& p = s->params();
+    p.setLayer(0, O1Wave, 4.f);   // sine: a clean pitch reading
+    p.setLayer(0, FiltType, 0.f);
+    p.setLayer(0, Drift, 0.f);
+    for (int note : { 33, 57, 69, 81, 96 }) {
+        std::vector<float> L, R;
+        play(*s, Script().on(0.0, note).off(0.8, note), 1.0, L, R);
+        const double want = 440.0 * std::pow(2.0, (note - 69) / 12.0);
+        const double got = strongestHz(L, 9600, 24000, want * 0.97, want * 1.03, want / 4000.0);
+        CHECK_MSG(std::fabs(cents(got, want)) < 3.0, "note " + std::to_string(note) + ": " + std::to_string(got));
+    }
+    std::vector<float> L, R;
+    play(*s, Script(), 1.5, L, R);   // everything released: the tail ends, voices free
+    CHECK(rms(L, size_t(1.0 * SR), L.size()) < 1e-6);
+    CHECK(s->activeVoices(0) == 0);
+}
+
+TEST(layers_zones_and_channels) {
+    auto s = bench();
+    auto& p = s->params();
+    for (int l = 0; l < 2; ++l) { p.setLayer(l, On, 1.f); p.setLayer(l, O1Wave, 4.f); p.setLayer(l, FiltType, 0.f); p.setLayer(l, Drift, 0.f); }
+    // split: layer 1 below C4, layer 2 from C4, layer 2 an octave up
+    p.setLayer(0, KeyHi, 59.f);
+    p.setLayer(1, KeyLo, 60.f);
+    p.setLayer(1, Transpose, 12.f);
+    std::vector<float> L, R;
+    play(*s, Script().on(0.0, 48).on(0.0, 64), 0.6, L, R);
+    const double a = toneAmp(L.data() + 9600, 16384, 130.81), b = toneAmp(L.data() + 9600, 16384, 659.26),
+                 wrong = toneAmp(L.data() + 9600, 16384, 329.63);
+    std::printf("    split: low layer %.3f, high layer (+1 oct) %.3f, untransposed %.4f\n", a, b, wrong);
+    CHECK(a > 0.05 && b > 0.05 && wrong < 0.01);
+    // velocity zones: layer 2 only for hard notes
+    auto s2 = bench();
+    auto& q = s2->params();
+    for (int l = 0; l < 2; ++l) { q.setLayer(l, On, 1.f); q.setLayer(l, O1Wave, 4.f); q.setLayer(l, FiltType, 0.f); }
+    q.setLayer(1, VelLo, 100.f);
+    q.setLayer(1, Transpose, 7.f);
+    play(*s2, Script().on(0.0, 60, 60), 0.5, L, R);
+    const double soft5th = toneAmp(L.data() + 9600, 8192, 392.0);
+    play(*s2, Script().off(0.0, 60).on(0.3, 60, 120), 0.8, L, R);
+    const double hard5th = toneAmp(L.data() + 24000, 8192, 392.0);
+    CHECK(soft5th < 0.005 && hard5th > 0.05);
+    // MIDI channel: layer 1 on channel 2 only
+    auto s3 = bench();
+    s3->params().setLayer(0, MidiCh, 2.f);
+    play(*s3, Script().on(0.0, 60, 100, 1), 0.3, L, R);
+    CHECK(rms(L, 0, L.size()) < 1e-6);
+    play(*s3, Script().on(0.0, 60, 100, 2), 0.3, L, R);
+    CHECK(rms(L, 4800, L.size()) > 0.01);
+}
+
+TEST(polyphony_limit_and_stealing) {
+    auto s = bench();
+    s->params().setLayer(0, Voices, 4.f);
+    s->params().setLayer(0, ARelease, 2.f);
+    Script sc;
+    for (int k = 0; k < 10; ++k) sc.on(0.01 * k, 48 + k);
+    std::vector<float> L, R;
+    play(*s, sc, 0.3, L, R);
+    CHECK(s->activeVoices(0) <= 4);
+    bool finite = true;
+    for (float x : L) finite = finite && std::isfinite(x);
+    CHECK(finite);
+}
+
+TEST(mono_legato_and_glide) {
+    auto s = bench();
+    auto& p = s->params();
+    p.setLayer(0, O1Wave, 4.f);
+    p.setLayer(0, FiltType, 0.f);
+    p.setLayer(0, Drift, 0.f);
+    p.setLayer(0, PolyMode, 2.f);   // legato
+    p.setLayer(0, Glide, 100.f);
+    std::vector<float> L, R;
+    play(*s, Script().on(0.0, 57).on(0.5, 69).off(0.8, 69).off(1.2, 57), 1.4, L, R);
+    CHECK(s->activeVoices(0) <= 1);
+    const double before = strongestHz(L, size_t(0.3 * SR), 8192, 200, 900, 0.5);
+    const double after = strongestHz(L, size_t(0.68 * SR), 4096, 200, 900, 0.5);
+    const double backToFirst = strongestHz(L, size_t(0.95 * SR), 8192, 150, 900, 0.5);
+    std::printf("    legato: %.1f Hz, then %.1f Hz; releasing the top note returns to %.1f Hz\n", before, after, backToFirst);
+    CHECK(std::fabs(cents(before, 220.0)) < 10 && std::fabs(cents(after, 440.0)) < 10);
+    CHECK(std::fabs(cents(backToFirst, 220.0)) < 10);
+}
+
+TEST(sustain_pedal_and_bend) {
+    auto s = bench();
+    auto& p = s->params();
+    p.setLayer(0, O1Wave, 4.f);
+    p.setLayer(0, FiltType, 0.f);
+    p.setLayer(0, ARelease, 0.05f);
+    std::vector<float> L, R;
+    play(*s, Script().cc(0.0, 64, 127).on(0.01, 60).off(0.2, 60), 0.6, L, R);
+    CHECK(rms(L, size_t(0.45 * SR), size_t(0.6 * SR)) > 0.05);   // still sounding: pedal down
+    play(*s, Script().cc(0.0, 64, 0), 0.3, L, R);
+    CHECK(rms(L, size_t(0.2 * SR), size_t(0.3 * SR)) < 1e-4);    // pedal up: released
+    p.setLayer(0, Drift, 0.f);
+    play(*s, Script().on(0.0, 69).bend(0.1, 16383), 0.8, L, R);
+    const double bent = strongestHz(L, size_t(0.4 * SR), 16384, 400, 520, 0.25);
+    std::printf("    full bend up (range 2 st): %.1f Hz (B4 = 493.9)\n", bent);
+    CHECK(std::fabs(cents(bent, 493.88)) < 5);
+}
+
+TEST(macros_move_layer_parameters) {
+    auto s = bench();
+    auto& p = s->params();
+    const int cut1 = layerIndex(0, Cutoff), vol2 = layerIndex(1, Volume);
+    s->setMacroTarget(0, 0, { cut1, -0.5f });
+    s->setMacroTarget(0, 1, { vol2, 0.2f });
+    s->setMacroTarget(0, 2, { globalIndex(MasterVol), 1.f });   // globals are refused
+    CHECK(s->macroTarget(0, 2).param == -1);
+    std::vector<float> L, R;
+    play(*s, Script(), 0.01, L, R);
+    const float baseCut = s->snapshot(0)[Cutoff];
+    p.setGlobal(Macro1, 100.f);
+    play(*s, Script(), 0.01, L, R);
+    const float macroCut = s->snapshot(0)[Cutoff];
+    std::printf("    macro 1 at 100%%: layer 1 cutoff %.0f -> %.0f Hz, layer 2 volume %.1f dB\n", double(baseCut),
+                double(macroCut), double(s->snapshot(1)[Volume]));
+    CHECK(macroCut < baseCut * 0.1f);
+    CHECK(s->snapshot(1)[Volume] > p.layer(1, Volume));
+    CHECK(std::fabs(p.layer(0, Cutoff) - baseCut) < 1e-3f);   // the stored value is never rewritten
+}
+
+TEST(unison_is_wide_and_layers_have_own_effects) {
+    auto s = bench();
+    auto& p = s->params();
+    p.setLayer(0, Unison, 7.f);
+    p.setLayer(0, UniSpread, 100.f);
+    std::vector<float> L, R;
+    play(*s, Script().on(0.0, 60), 0.6, L, R);
+    double c = 0, el = 0, er = 0;
+    for (size_t i = 9600; i < L.size(); ++i) { c += L[i] * R[i]; el += L[i] * L[i]; er += R[i] * R[i]; }
+    const double corr = c / std::sqrt(el * er);
+    std::printf("    7-voice unison stereo correlation %.2f\n", corr);
+    CHECK(corr < 0.9);
+    // each layer's effects are its own: layer 2's delay does not touch layer 1
+    auto s2 = bench();
+    auto& q = s2->params();
+    q.setLayer(1, On, 1.f);
+    q.setLayer(1, KeyLo, 72.f);
+    q.setLayer(1, Fx1Type, 7.f);   // delay on layer 2 only
+    q.setLayer(1, Fx1Mix, 100.f);
+    q.setLayer(0, KeyHi, 71.f);
+    q.setLayer(0, ARelease, 0.01f);
+    play(*s2, Script().on(0.0, 60).off(0.1, 60), 1.0, L, R);
+    CHECK(rms(L, size_t(0.4 * SR), size_t(1.0 * SR)) < 1e-4);   // layer 1 only: dry, no echoes
+    q.setLayer(1, ARelease, 0.01f);
+    play(*s2, Script().on(0.0, 76).off(0.1, 76), 1.5, L, R);
+    CHECK(rms(L, size_t(0.4 * SR), size_t(1.5 * SR)) > 1e-3);   // layer 2: echoes continue
+}
+
+TEST(full_patch_is_realtime_safe_and_never_clips) {
+    auto s = bench(128);
+    auto& p = s->params();
+    for (int l = 0; l < kNumLayers; ++l) {
+        p.setLayer(l, On, 1.f);
+        p.setLayer(l, Unison, 7.f);
+        p.setLayer(l, Volume, 6.f);
+        p.setLayer(l, Send1, 60.f);
+        p.setLayer(l, Send2, 40.f);
+        p.setLayer(l, Fx1Type, float(1 + l * 3));
+        p.setLayer(l, Fx2Type, float(2 + l * 3));
+        p.setLayer(l, Fx3Type, float(3 + l * 3));
+        p.setLayer(l, Reso, 90.f);
+    }
+    p.setGlobal(MasterVol, 6.f);
+    Script sc;
+    for (int k = 0; k < 16; ++k) sc.on(0.02 * k, 36 + k * 3, 127);
+    std::vector<float> L, R;
+    const long before = allocationsDuringGuard();
+    play(*s, sc, 2.0, L, R, 128, 120.0, true);
+    CHECK(allocationsDuringGuard() == before);
+    double peak = 0;
+    bool finite = true;
+    for (size_t i = 0; i < L.size(); ++i) { peak = std::max(peak, double(std::max(std::fabs(L[i]), std::fabs(R[i])))); finite = finite && std::isfinite(L[i]); }
+    int voices = 0;
+    for (int l = 0; l < kNumLayers; ++l) voices += s->activeVoices(l);
+    std::printf("    4 layers x 16 notes x 7 unison, 12 effects: peak %.3f, %d voices\n", peak, voices);
+    CHECK(finite);
+    CHECK(peak <= 1.0);
+}
