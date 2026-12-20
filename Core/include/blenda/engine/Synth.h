@@ -48,8 +48,10 @@ public:
     MacroTarget macroTarget(int macro, int slot) const noexcept;
 
     // Renders n samples (any n; split internally). Events must be sorted by offset. hostTempo <= 0: use the
-    // Tempo parameter.
-    void process(float* L, float* R, int n, const MidiEvent* events, int numEvents, double hostTempo) noexcept;
+    // Tempo parameter. hostPpq/playing: the host's song position at the block start (arpeggiator sync).
+    void process(float* L, float* R, int n, const MidiEvent* events, int numEvents, double hostTempo,
+                 double hostPpq = 0.0, bool hostPlaying = false) noexcept;
+    int arpStep(int layer) const noexcept { return layers_[size_t(layer)].arpStepPlaying(); }
 
     // UI-thread readouts
     int activeVoices(int layer) const noexcept { return voicesActive_[size_t(layer)].load(std::memory_order_relaxed); }
@@ -63,6 +65,8 @@ private:
     void buildSnapshots() noexcept;
     void handle(const MidiEvent& e) noexcept;
     void renderSegment(float* L, float* R, int offset, int n, double tempo) noexcept;
+    double segPpq_ = 0.0;
+    bool segPlaying_ = false;
 
     params::Store store_;
     std::array<Layer, params::kNumLayers> layers_;

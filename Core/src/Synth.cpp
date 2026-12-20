@@ -111,7 +111,7 @@ void Synth::renderSegment(float* L, float* R, int offset, int n, double tempo) n
     for (int l = 0; l < kNumLayers; ++l) {
         Layer& layer = layers_[size_t(l)];
         const LayerSnapshot& s = snaps_[size_t(l)];
-        layer.render(bufL_.data(), bufR_.data(), n, s, tempo);
+        layer.render(bufL_.data(), bufR_.data(), n, s, tempo, Transport { segPpq_, segPlaying_ });
         const float s1 = s[Send1] * 0.01f, s2 = s[Send2] * 0.01f;
         float pk = 0.f;
         for (int i = 0; i < n; ++i) {
@@ -140,7 +140,8 @@ void Synth::renderSegment(float* L, float* R, int offset, int n, double tempo) n
     for (int i = 0; i < n; ++i) { L[offset + i] += wetL_[size_t(i)] * dg; R[offset + i] += wetR_[size_t(i)] * dg; }
 }
 
-void Synth::process(float* L, float* R, int n, const MidiEvent* events, int numEvents, double hostTempo) noexcept {
+void Synth::process(float* L, float* R, int n, const MidiEvent* events, int numEvents, double hostTempo, double hostPpq,
+                    bool hostPlaying) noexcept {
     std::fill(L, L + n, 0.f);
     std::fill(R, R + n, 0.f);
     const double tempo = hostTempo > 0.0 ? hostTempo : double(store_.global(Tempo));
@@ -151,6 +152,8 @@ void Synth::process(float* L, float* R, int n, const MidiEvent* events, int numE
         int end = n;
         if (ev < numEvents) end = std::clamp(events[ev].offset, pos + 1, n);
         end = std::min(end, pos + maxBlock_);
+        segPlaying_ = hostPlaying;
+        segPpq_ = hostPpq + double(pos) / sr_ * tempo / 60.0;
         renderSegment(L, R, pos, end - pos, tempo);
         pos = end;
     }

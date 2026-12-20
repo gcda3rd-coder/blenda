@@ -217,3 +217,53 @@ TEST(lfo2_routes_to_its_destination) {
     std::printf("    LFO2 -> pitch (square, 1 st): %.1f Hz and %.1f Hz\n", a, b);
     CHECK(std::fabs(std::fabs(cents(a, b)) - 200.0) < 15.0);
 }
+
+TEST(arpeggiator_plays_patterns_in_time) {
+    using namespace blenda::params;
+    auto s = bench(128);
+    auto& p = s->params();
+    p.setLayer(0, O1Wave, 4.f);
+    p.setLayer(0, FiltType, 0.f);
+    p.setLayer(0, Drift, 0.f);
+    p.setLayer(0, ARelease, 0.01f);
+    p.setLayer(0, ArpOn, 1.f);
+    p.setLayer(0, ArpRate, 5.f);    // 1/8 at 120 bpm = 0.25 s
+    p.setLayer(0, ArpGate, 50.f);
+    p.setLayer(0, ArpMode, 0.f);    // up
+    p.setGlobal(Tempo, 120.f);
+    std::vector<float> L, R;
+    play(*s, Script().on(0.0, 60).on(0.0, 64).on(0.0, 67), 1.0, L, R, 128, 120.0);
+    // steps at 0, 0.25, 0.5, 0.75 s: C E G C, each sounding for half a step
+    const double f[4] = { 261.63, 329.63, 392.0, 261.63 };
+    for (int k = 0; k < 4; ++k) {
+        const size_t a = size_t((0.25 * k + 0.02) * SR);
+        const double got = strongestHz(L, a, 4096, 200, 450, 0.5);
+        CHECK_MSG(std::fabs(cents(got, f[k])) < 30, "step " + std::to_string(k) + " " + std::to_string(got));
+        CHECK(rms(L, size_t((0.25 * k + 0.16) * SR), size_t((0.25 * k + 0.24) * SR)) < 0.01);   // gate closed
+    }
+    // a step pattern with "Off" on step 2: silence there
+    p.setLayer(0, ArpS2, 0.f);
+    play(*s, Script().off(0.0, 60).off(0.0, 64).off(0.0, 67).on(0.1, 60), 1.2, L, R, 128, 120.0);
+    const double st1 = rms(L, size_t(0.12 * SR), size_t(0.2 * SR)), st2 = rms(L, size_t(0.37 * SR), size_t(0.45 * SR)),
+                 st3 = rms(L, size_t(0.62 * SR), size_t(0.7 * SR));
+    std::printf("    arp: C-E-G in 1/8 steps; step pattern with step 2 off: %.3f %.4f %.3f\n", st1, st2, st3);
+    CHECK(st1 > 0.03 && st2 < 0.005 && st3 > 0.03);
+    // host sync: playing from ppq 0.1 -> the first step lands on the next 1/8 (ppq 0.5 = 0.2 s later)
+    auto h = bench(128);
+    auto& q = h->params();
+    q.setLayer(0, O1Wave, 4.f);
+    q.setLayer(0, ArpOn, 1.f);
+    q.setLayer(0, ArpRate, 5.f);
+    q.setLayer(0, ARelease, 0.01f);
+    std::vector<blenda::engine::MidiEvent> ev = { { 0, 0x90, 60, 100 } };
+    std::vector<float> l(4800), r(4800);
+    double ppq = 0.1;
+    int firstSound = -1;
+    for (int blk = 0; blk < 100; ++blk) {
+        h->process(l.data(), r.data(), 128, blk == 0 ? ev.data() : nullptr, blk == 0 ? 1 : 0, 120.0, ppq, true);
+        for (int i = 0; i < 128 && firstSound < 0; ++i) if (std::fabs(l[size_t(i)]) > 1e-3f) firstSound = blk * 128 + i;
+        ppq += 128.0 / SR * 2.0;
+    }
+    std::printf("    host sync: first arp note at %.3f s (next 1/8 at 0.200 s)\n", firstSound / SR);
+    CHECK(firstSound > 0 && std::fabs(firstSound / SR - 0.2) < 0.003);
+}

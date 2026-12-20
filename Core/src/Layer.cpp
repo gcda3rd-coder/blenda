@@ -86,7 +86,7 @@ bool Layer::accepts(int channel, int note, int velocity, const LayerSnapshot& s)
     return velocity >= s.i(VelLo) && velocity <= s.i(VelHi);
 }
 
-void Layer::noteOn(int note, float velocity, const LayerSnapshot& s) noexcept {
+void Layer::voiceNoteOn(int note, float velocity, const LayerSnapshot& s) noexcept {
     const int mode = s.i(PolyMode);
     const float glideFrom = lastNote_;
     lastNote_ = float(note);
@@ -120,7 +120,7 @@ void Layer::noteOn(int note, float velocity, const LayerSnapshot& s) noexcept {
     target->start(note, velocity, glideFrom, s, true);
 }
 
-void Layer::noteOff(int note, const LayerSnapshot& s) noexcept {
+void Layer::voiceNoteOff(int note, const LayerSnapshot& s) noexcept {
     const int mode = s.i(PolyMode);
     if (mode != 0) {
         int w = 0;
@@ -144,6 +144,95 @@ void Layer::noteOff(int note, const LayerSnapshot& s) noexcept {
         }
 }
 
+// ---------------------------------------------------------------- arpeggiator / step sequencer
+void Layer::noteOn(int note, float velocity, const LayerSnapshot& s) noexcept {
+    if (!s.on(ArpOn)) { voiceNoteOn(note, velocity, s); return; }
+    if (keysDown_ == 0 && s.on(ArpLatch)) heldCount_ = 0;   // latch: a new chord replaces the old one
+    ++keysDown_;
+    for (int i = 0; i < heldCount_; ++i)
+        if (held_[size_t(i)].note == note) { held_[size_t(i)].vel = velocity; return; }
+    if (heldCount_ == 0) {   // a new phrase: the pattern starts again from step 1 (free-running: now)
+        arpReleasePlaying(s);
+        arpToNext_ = 0.0;
+        arpStep_ = 0;
+    }
+    if (heldCount_ < int(held_.size())) held_[size_t(heldCount_++)] = { note, velocity, heldOrder_++ };
+}
+
+void Layer::noteOff(int note, const LayerSnapshot& s) noexcept {
+    if (!s.on(ArpOn)) { voiceNoteOff(note, s); return; }
+    keysDown_ = std::max(0, keysDown_ - 1);
+    if (s.on(ArpLatch)) return;
+    for (int i = 0; i < heldCount_; ++i)
+        if (held_[size_t(i)].note == note) { held_[size_t(i)] = held_[size_t(--heldCount_)]; break; }
+}
+
+void Layer::arpReleasePlaying(const LayerSnapshot& s) noexcept {
+    for (int i = 0; i < arpPlayingCount_; ++i) voiceNoteOff(arpPlaying_[size_t(i)], s);
+    arpPlayingCount_ = 0;
+    arpGateLeft_ = -1.0;
+}
+
+double Layer::arpStepSamples(const LayerSnapshot& s, double tempo, int64_t stepIndex) const noexcept {
+    static const double beats[] = { 0.125, 1.0 / 6.0, 0.25, 0.375, 1.0 / 3.0, 0.5, 0.75, 2.0 / 3.0, 1.0, 1.5, 2.0, 4.0 };
+    const double len = beats[std::clamp(s.i(ArpRate), 0, 11)] * 60.0 / std::max(20.0, tempo) * double(sr_);
+    const double sw = double(s[ArpSwing]) * 0.01 * 0.5;   // 75% swing: steps of 1.375 and 0.625
+    return len * ((stepIndex & 1) == 0 ? 1.0 + sw : 1.0 - sw);
+}
+
+void Layer::arpTrigger(const LayerSnapshot& s) noexcept {
+    arpReleasePlaying(s);
+    const int len = std::clamp(s.i(ArpLength), 1, 16);
+    const int stepInPattern = int(arpStep_ % len);
+    arpLastStep_ = stepInPattern;
+    const int stepVal = s.i(LayerParam(ArpS1 + stepInPattern));
+    const int64_t idx = arpStep_++;
+    if (heldCount_ == 0 || stepVal == 0) return;
+    // the note list: held notes sorted (or as played), repeated over the octave range
+    std::array<Held, 32> h {};
+    const int n = heldCount_;
+    for (int i = 0; i < n; ++i) h[size_t(i)] = held_[size_t(i)];
+    const int mode = s.i(ArpMode);
+    if (mode == 5) std::sort(h.begin(), h.begin() + n, [](const Held& a, const Held& b) { return a.order < b.order; });
+    else std::sort(h.begin(), h.begin() + n, [](const Held& a, const Held& b) { return a.note < b.note; });
+    const int oct = std::clamp(s.i(ArpOct), 1, 4);
+    const int total = n * oct;
+    auto noteAt = [&](int k) { return h[size_t(k % n)].note + 12 * (k / n); };
+    auto velAt = [&](int k) { return h[size_t(k % n)].vel; };
+    const float accent = stepVal == 2 ? 1.3f : 1.f;
+    if (mode == 6) {   // chord: all held notes on every step
+        for (int k = 0; k < n && arpPlayingCount_ < int(arpPlaying_.size()); ++k) {
+            const int note = std::clamp(h[size_t(k)].note, 0, 127);
+            voiceNoteOn(note, std::min(1.f, h[size_t(k)].vel * accent), s);
+            arpPlaying_[size_t(arpPlayingCount_++)] = note;
+        }
+        return;
+    }
+    int k = 0;
+    switch (mode) {
+    case 0: case 5: k = int(idx % total); break;
+    case 1: k = total - 1 - int(idx % total); break;
+    case 2: case 3: {
+        const int cycle = std::max(1, 2 * total - 2);
+        int p = int(idx % cycle);
+        if (total == 1) p = 0;
+        int up = p < total ? p : cycle - p;
+        k = mode == 2 ? up : total - 1 - up;
+        break;
+    }
+    case 4: {
+        arpRng_ ^= arpRng_ << 13; arpRng_ ^= arpRng_ >> 17; arpRng_ ^= arpRng_ << 5;
+        k = int(arpRng_ % uint32_t(total));
+        break;
+    }
+    default: break;
+    }
+    const int note = std::clamp(noteAt(k), 0, 127);
+    voiceNoteOn(note, std::min(1.f, velAt(k) * accent), s);
+    arpPlaying_[0] = note;
+    arpPlayingCount_ = 1;
+}
+
 void Layer::setSustain(bool on, const LayerSnapshot&) noexcept {
     perf_.sustain = on;
     if (!on)
@@ -155,6 +244,9 @@ void Layer::allNotesOff() noexcept {
     for (auto& v : voices_) if (v.active()) v.release();
     stackSize_ = 0;
     perf_.sustain = false;
+    heldCount_ = keysDown_ = arpPlayingCount_ = 0;
+    arpGateLeft_ = -1.0;
+    arpLastStep_ = -1;
 }
 
 int Layer::activeVoices() const noexcept {
@@ -163,19 +255,63 @@ int Layer::activeVoices() const noexcept {
     return n;
 }
 
-void Layer::render(float* L, float* R, int n, const LayerSnapshot& s, double tempo) noexcept {
-    std::fill(L, L + n, 0.f);
-    std::fill(R, R + n, 0.f);
+void Layer::renderVoices(float* L, float* R, int n, const LayerSnapshot& s) noexcept {
     for (auto& v : voices_)
         if (v.active()) v.render(L, R, n, s, perf_);
+}
+
+void Layer::render(float* L, float* R, int n, const LayerSnapshot& s, double tempo, const Transport& tr) noexcept {
+    std::fill(L, L + n, 0.f);
+    std::fill(R, R + n, 0.f);
+    const bool arp = s.on(ArpOn);
+    if (!arp) {
+        if (arpWasOn_) { arpReleasePlaying(s); heldCount_ = keysDown_ = 0; arpLastStep_ = -1; }
+        arpWasOn_ = false;
+        renderVoices(L, R, n, s);
+    } else {
+        arpWasOn_ = true;
+        if (tr.playing) {   // follow the host: step boundaries on the song's grid
+            static const double beats[] = { 0.125, 1.0 / 6.0, 0.25, 0.375, 1.0 / 3.0, 0.5, 0.75, 2.0 / 3.0, 1.0, 1.5, 2.0, 4.0 };
+            const double stepBeats = beats[std::clamp(s.i(ArpRate), 0, 11)];
+            const double sw = double(s[ArpSwing]) * 0.01 * 0.5;
+            const double pair = 2.0 * stepBeats, first = stepBeats * (1.0 + sw);
+            const double ppq = std::max(0.0, tr.ppq);
+            const double pairs = std::floor(ppq / pair), inPair = ppq - pairs * pair;
+            const double toNextBeats = inPair < 1e-9 ? 0.0 : inPair < first ? first - inPair : pair - inPair;
+            arpToNext_ = toNextBeats * 60.0 / std::max(20.0, tempo) * double(sr_);
+            arpStep_ = int64_t(pairs) * 2 + (inPair < 1e-9 ? 0 : inPair < first ? 1 : 2);
+        }
+        int done = 0;
+        while (done < n) {
+            double next = double(n - done);
+            if (arpToNext_ < next) next = std::max(0.0, arpToNext_);
+            if (arpGateLeft_ >= 0.0 && arpGateLeft_ < next) next = arpGateLeft_;
+            const int chunk = std::min(n - done, int(std::ceil(next)));
+            if (chunk > 0) {
+                renderVoices(L + done, R + done, chunk, s);
+                done += chunk;
+                arpToNext_ -= chunk;
+                if (arpGateLeft_ >= 0.0) arpGateLeft_ -= chunk;
+            }
+            if (arpGateLeft_ >= 0.0 && arpGateLeft_ <= 0.0) arpReleasePlaying(s);
+            if (arpToNext_ <= 0.0) {
+                const int64_t stepNow = arpStep_;
+                const double len = arpStepSamples(s, tempo, stepNow);
+                arpTrigger(s);
+                arpToNext_ += len;
+                if (arpPlayingCount_ > 0) arpGateLeft_ = std::max(0.005 * double(sr_), len * double(s[ArpGate]) * 0.01);
+                if (heldCount_ == 0) arpLastStep_ = -1;
+            }
+        }
+    }
     fx_->process(L, R, n, s, tempo);
     // volume and constant-power pan, smoothed
     const float g = s.on(On) ? dsp::dbToGain(s[Volume]) : 0.f;
     const float pan = s[Pan] * 0.01f;
-    const float tl = g * std::sqrt(0.5f * (1.f - pan)) * 1.414f, tr = g * std::sqrt(0.5f * (1.f + pan)) * 1.414f;
+    const float tl = g * std::sqrt(0.5f * (1.f - pan)) * 1.414f, trg = g * std::sqrt(0.5f * (1.f + pan)) * 1.414f;
     for (int i = 0; i < n; ++i) {
         L[i] *= gainL_.process(tl);
-        R[i] *= gainR_.process(tr);
+        R[i] *= gainR_.process(trg);
     }
 }
 

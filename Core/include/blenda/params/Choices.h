@@ -16,6 +16,8 @@ inline constexpr const char* kFxType[]   = { "Off", "Chorus", "Ensemble", "Phase
                                              "Delay", "Reverb", "Rotary", "Tremolo", "Auto-Pan", "Bitcrush", "Filter" };
 inline constexpr const char* kSync[]     = { "Free", "Sync" };
 inline constexpr const char* kDelayDiv[] = { "1/32", "1/16T", "1/16", "1/16D", "1/8T", "1/8", "1/8D", "1/4T", "1/4", "1/4D", "1/2", "1/1" };
+inline constexpr const char* kArpMode[]  = { "Up", "Down", "Up-Down", "Down-Up", "Random", "As Played", "Chord" };
+inline constexpr const char* kStep[]     = { "Off", "On", "Accent" };
 inline constexpr const char* kMidiCh[]   = { "Omni", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16" };
 
 } // namespace blenda::params
