@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
+<defs>
+<linearGradient id="linear-pattern-0" gradientUnits="userSpaceOnUse" x1="30" y1="70" x2="30" y2="166">
+<stop offset="0" stop-color="rgb(30%, 85%, 80%)" stop-opacity="1"/>
+<stop offset="1" stop-color="rgb(15%, 42.5%, 40%)" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="linear-pattern-1" gradientUnits="userSpaceOnUse" x1="55" y1="70" x2="55" y2="158">
+<stop offset="0" stop-color="rgb(30%, 85%, 80%)" stop-opacity="1"/>
+<stop offset="1" stop-color="rgb(15%, 42.5%, 40%)" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="linear-pattern-2" gradientUnits="userSpaceOnUse" x1="80" y1="70" x2="80" y2="150">
+<stop offset="0" stop-color="rgb(30%, 85%, 80%)" stop-opacity="1"/>
+<stop offset="1" stop-color="rgb(15%, 42.5%, 40%)" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="linear-pattern-3" gradientUnits="userSpaceOnUse" x1="105" y1="70" x2="105" y2="142">
+<stop offset="0" stop-color="rgb(30%, 85%, 80%)" stop-opacity="1"/>
+<stop offset="1" stop-color="rgb(15%, 42.5%, 40%)" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="linear-pattern-4" gradientUnits="userSpaceOnUse" x1="130" y1="70" x2="130" y2="134">
+<stop offset="0" stop-color="rgb(30%, 85%, 80%)" stop-opacity="1"/>
+<stop offset="1" stop-color="rgb(15%, 42.5%, 40%)" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="linear-pattern-5" gradientUnits="userSpaceOnUse" x1="155" y1="70" x2="155" y2="126">
+<stop offset="0" stop-color="rgb(30%, 85%, 80%)" stop-opacity="1"/>
+<stop offset="1" stop-color="rgb(15%, 42.5%, 40%)" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="linear-pattern-6" gradientUnits="userSpaceOnUse" x1="180" y1="70" x2="180" y2="118">
+<stop offset="0" stop-color="rgb(30%, 85%, 80%)" stop-opacity="1"/>
+<stop offset="1" stop-color="rgb(15%, 42.5%, 40%)" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="linear-pattern-7" gradientUnits="userSpaceOnUse" x1="205" y1="70" x2="205" y2="110">
+<stop offset="0" stop-color="rgb(30%, 85%, 80%)" stop-opacity="1"/>
+<stop offset="1" stop-color="rgb(15%, 42.5%, 40%)" stop-opacity="1"/>
+</linearGradient>
+</defs>
+<path fill-rule="nonzero" fill="url(#linear-pattern-0)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(92%, 93%, 96%)" stroke-opacity="1" stroke-miterlimit="10" d="M 46 70 C 48.210938 70 50 71.789062 50 74 L 50 162 C 50 164.210938 48.210938 166 46 166 L 34 166 C 31.789062 166 30 164.210938 30 162 L 30 74 C 30 71.789062 31.789062 70 34 70 Z M 46 70 "/>
+<path fill-rule="nonzero" fill="rgb(92%, 93%, 96%)" fill-opacity="0.35" d="M 35 170 L 45 170 L 45 210 L 35 210 Z M 35 170 "/>
+<path fill-rule="nonzero" fill="url(#linear-pattern-1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(92%, 93%, 96%)" stroke-opacity="1" stroke-miterlimit="10" d="M 71 74 C 73.210938 74 75 75.789062 75 78 L 75 158 C 75 160.210938 73.210938 162 71 162 L 59 162 C 56.789062 162 55 160.210938 55 158 L 55 78 C 55 75.789062 56.789062 74 59 74 Z M 71 74 "/>
+<path fill-rule="nonzero" fill="rgb(92%, 93%, 96%)" fill-opacity="0.35" d="M 60 166 L 70 166 L 70 203 L 60 203 Z M 60 166 "/>
+<path fill-rule="nonzero" fill="url(#linear-pattern-2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(92%, 93%, 96%)" stroke-opacity="1" stroke-miterlimit="10" d="M 96 78 C 98.210938 78 100 79.789062 100 82 L 100 154 C 100 156.210938 98.210938 158 96 158 L 84 158 C 81.789062 158 80 156.210938 80 154 L 80 82 C 80 79.789062 81.789062 78 84 78 Z M 96 78 "/>
+<path fill-rule="nonzero" fill="rgb(92%, 93%, 96%)" fill-opacity="0.35" d="M 85 162 L 95 162 L 95 196 L 85 196 Z M 85 162 "/>
+<path fill-rule="nonzero" fill="url(#linear-pattern-3)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(92%, 93%, 96%)" stroke-opacity="1" stroke-miterlimit="10" d="M 121 82 C 123.210938 82 125 83.789062 125 86 L 125 150 C 125 152.210938 123.210938 154 121 154 L 109 154 C 106.789062 154 105 152.210938 105 150 L 105 86 C 105 83.789062 106.789062 82 109 82 Z M 121 82 "/>
+<path fill-rule="nonzero" fill="rgb(92%, 93%, 96%)" fill-opacity="0.35" d="M 110 158 L 120 158 L 120 189 L 110 189 Z M 110 158 "/>
+<path fill-rule="nonzero" fill="url(#linear-pattern-4)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(92%, 93%, 96%)" stroke-opacity="1" stroke-miterlimit="10" d="M 146 86 C 148.210938 86 150 87.789062 150 90 L 150 146 C 150 148.210938 148.210938 150 146 150 L 134 150 C 131.789062 150 130 148.210938 130 146 L 130 90 C 130 87.789062 131.789062 86 134 86 Z M 146 86 "/>
+<path fill-rule="nonzero" fill="rgb(92%, 93%, 96%)" fill-opacity="0.35" d="M 135 154 L 145 154 L 145 182 L 135 182 Z M 135 154 "/>
+<path fill-rule="nonzero" fill="url(#linear-pattern-5)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(92%, 93%, 96%)" stroke-opacity="1" stroke-miterlimit="10" d="M 171 90 C 173.210938 90 175 91.789062 175 94 L 175 142 C 175 144.210938 173.210938 146 171 146 L 159 146 C 156.789062 146 155 144.210938 155 142 L 155 94 C 155 91.789062 156.789062 90 159 90 Z M 171 90 "/>
+<path fill-rule="nonzero" fill="rgb(92%, 93%, 96%)" fill-opacity="0.35" d="M 160 150 L 170 150 L 170 175 L 160 175 Z M 160 150 "/>
+<path fill-rule="nonzero" fill="url(#linear-pattern-6)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(92%, 93%, 96%)" stroke-opacity="1" stroke-miterlimit="10" d="M 196 94 C 198.210938 94 200 95.789062 200 98 L 200 138 C 200 140.210938 198.210938 142 196 142 L 184 142 C 181.789062 142 180 140.210938 180 138 L 180 98 C 180 95.789062 181.789062 94 184 94 Z M 196 94 "/>
+<path fill-rule="nonzero" fill="rgb(92%, 93%, 96%)" fill-opacity="0.35" d="M 185 146 L 195 146 L 195 168 L 185 168 Z M 185 146 "/>
+<path fill-rule="nonzero" fill="url(#linear-pattern-7)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(92%, 93%, 96%)" stroke-opacity="1" stroke-miterlimit="10" d="M 221 98 C 223.210938 98 225 99.789062 225 102 L 225 134 C 225 136.210938 223.210938 138 221 138 L 209 138 C 206.789062 138 205 136.210938 205 134 L 205 102 C 205 99.789062 206.789062 98 209 98 Z M 221 98 "/>
+<path fill-rule="nonzero" fill="rgb(92%, 93%, 96%)" fill-opacity="0.35" d="M 210 142 L 220 142 L 220 161 L 210 161 Z M 210 142 "/>
+<path fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(92%, 93%, 96%)" stroke-opacity="0.7" stroke-miterlimit="10" d="M 24 66 L 232 98 "/>
+<path fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(92%, 93%, 96%)" stroke-opacity="1" stroke-miterlimit="10" d="M 70 30 L 104 92 "/>
+<path fill-rule="nonzero" fill="rgb(92%, 93%, 96%)" fill-opacity="1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(9%, 10%, 12%)" stroke-opacity="1" stroke-miterlimit="10" d="M 113 92 C 113 96.96875 108.96875 101 104 101 C 99.03125 101 95 96.96875 95 92 C 95 87.03125 99.03125 83 104 83 C 108.96875 83 113 87.03125 113 92 "/>
+<path fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(92%, 93%, 96%)" stroke-opacity="1" stroke-miterlimit="10" d="M 178 26 L 152 96 "/>
+<path fill-rule="nonzero" fill="rgb(92%, 93%, 96%)" fill-opacity="1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(9%, 10%, 12%)" stroke-opacity="1" stroke-miterlimit="10" d="M 161 96 C 161 100.96875 156.96875 105 152 105 C 147.03125 105 143 100.96875 143 96 C 143 91.03125 147.03125 87 152 87 C 156.96875 87 161 91.03125 161 96 "/>
+</svg>

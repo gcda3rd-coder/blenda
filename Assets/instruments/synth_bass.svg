@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
+<defs>
+<linearGradient id="linear-pattern-0" gradientUnits="userSpaceOnUse" x1="24" y1="98" x2="128" y2="202">
+<stop offset="0" stop-color="rgb(98%, 33%, 42%)" stop-opacity="0.9"/>
+<stop offset="1" stop-color="rgb(39.2%, 13.2%, 16.8%)" stop-opacity="0.9"/>
+</linearGradient>
+</defs>
+<path fill-rule="nonzero" fill="rgb(9%, 10%, 12%)" fill-opacity="1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(92%, 93%, 96%)" stroke-opacity="1" stroke-miterlimit="10" d="M 128 150 C 128 178.71875 104.71875 202 76 202 C 47.28125 202 24 178.71875 24 150 C 24 121.28125 47.28125 98 76 98 C 104.71875 98 128 121.28125 128 150 "/>
+<path fill-rule="nonzero" fill="url(#linear-pattern-0)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(92%, 93%, 96%)" stroke-opacity="1" stroke-miterlimit="10" d="M 114.480469 150 C 114.480469 171.25 97.25 188.480469 76 188.480469 C 54.75 188.480469 37.519531 171.25 37.519531 150 C 37.519531 128.75 54.75 111.519531 76 111.519531 C 97.25 111.519531 114.480469 128.75 114.480469 150 "/>
+<path fill-rule="nonzero" fill="rgb(9%, 10%, 12%)" fill-opacity="1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(92%, 93%, 96%)" stroke-opacity="1" stroke-miterlimit="10" d="M 90.558594 150 C 90.558594 158.042969 84.042969 164.558594 76 164.558594 C 67.957031 164.558594 61.441406 158.042969 61.441406 150 C 61.441406 141.957031 67.957031 135.441406 76 135.441406 C 84.042969 135.441406 90.558594 141.957031 90.558594 150 "/>
+<path fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(98%, 33%, 42%)" stroke-opacity="1" stroke-miterlimit="10" d="M 132 150 C 138 86 144 90 158 94 L 158 150 M 158 150 C 164 86 170 90 184 94 L 184 150 M 184 150 C 190 86 196 90 210 94 L 210 150 M 210 150 C 216 86 222 90 236 94 L 236 150 "/>
+<path fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(92%, 93%, 96%)" stroke-opacity="0.6" stroke-miterlimit="10" d="M 20 52 L 60 52 L 90 78 L 236 78 "/>
+</svg>
