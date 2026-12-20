@@ -1,0 +1,78 @@
+{
+ "name": "Laser Zap",
+ "category": "FX",
+ "author": "Blenda Factory",
+ "comment": "",
+ "tags": [
+  "sci-fi"
+ ],
+ "phrase": "pad",
+ "params": {
+  "rev.size": 35,
+  "rev.damp": 55,
+  "rev.predelay": 8,
+  "dly.div": 2,
+  "dly.fb": 40,
+  "l1.on": 1,
+  "l1.engine": 0,
+  "l1.voices": 16,
+  "l1.o1.wave": 1,
+  "l1.f.type": 0,
+  "l1.a.dec": 0.25,
+  "l1.a.sus": 0,
+  "l1.a.rel": 0.05,
+  "l1.lfo2.dest": 1,
+  "l1.lfo2.shape": 3,
+  "l1.lfo2.rate": 4,
+  "l1.lfo2.amount": 100,
+  "l1.send2": 30,
+  "l2.on": 0,
+  "l3.on": 0,
+  "l4.on": 0,
+  "master.volume": 1.5,
+  "l1.volume": -3.36
+ },
+ "sources": {},
+ "macros": [
+  {
+   "macro": 2,
+   "param": "l1.a.att",
+   "depth": 0.3
+  },
+  {
+   "macro": 3,
+   "param": "l1.a.rel",
+   "depth": 0.3
+  },
+  {
+   "macro": 4,
+   "param": "l1.send1",
+   "depth": 0.5
+  },
+  {
+   "macro": 6,
+   "param": "l1.lfo1.amp",
+   "depth": 0.35
+  },
+  {
+   "macro": 7,
+   "param": "l1.send2",
+   "depth": 0.4
+  },
+  {
+   "macro": 8,
+   "param": "l1.uni.detune",
+   "depth": 0.3
+  }
+ ],
+ "macroNames": [
+  "Tone",
+  "Attack",
+  "Release",
+  "Space",
+  "Blend",
+  "Motion",
+  "Character",
+  "Width"
+ ]
+}

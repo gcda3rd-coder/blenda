@@ -190,3 +190,30 @@ TEST(full_patch_is_realtime_safe_and_never_clips) {
     CHECK(finite);
     CHECK(peak <= 1.0);
 }
+
+TEST(lfo2_routes_to_its_destination) {
+    using namespace blenda::params;
+    std::vector<float> L, R;
+    // pan: 1 Hz, full depth -> left and right alternate
+    auto s = bench();
+    auto& p = s->params();
+    p.setLayer(0, O1Wave, 4.f);
+    p.setLayer(0, L2Shape, 0.f);
+    p.setLayer(0, L2Rate, 1.f);
+    p.setLayer(0, L2Dest, 4.f);
+    p.setLayer(0, L2Amount, 100.f);
+    play(*s, Script().on(0.0, 60), 1.0, L, R);
+    const double l1 = rms(L, size_t(0.2 * SR), size_t(0.3 * SR)), r1 = rms(R, size_t(0.2 * SR), size_t(0.3 * SR));
+    const double l2 = rms(L, size_t(0.7 * SR), size_t(0.8 * SR)), r2 = rms(R, size_t(0.7 * SR), size_t(0.8 * SR));
+    std::printf("    LFO2 -> pan: at 0.25 s L/R %.2f, at 0.75 s L/R %.2f\n", l1 / r1, l2 / r2);
+    CHECK((l1 / r1 > 2.0 && l2 / r2 < 0.5) || (l1 / r1 < 0.5 && l2 / r2 > 2.0));
+    // pitch: +/-1 semitone at 25%
+    p.setLayer(0, L2Dest, 1.f);
+    p.setLayer(0, L2Amount, 25.f / 3.f);   // 12 st * 1/12 = 1 semitone
+    p.setLayer(0, L2Shape, 4.f);           // square: two steady pitches
+    p.setLayer(0, Drift, 0.f);
+    play(*s, Script().off(0.0, 60).on(0.3, 60), 1.3, L, R);
+    const double a = strongestHz(L, size_t(0.32 * SR), 16384, 240, 290, 0.25), b = strongestHz(L, size_t(0.82 * SR), 16384, 240, 290, 0.25);
+    std::printf("    LFO2 -> pitch (square, 1 st): %.1f Hz and %.1f Hz\n", a, b);
+    CHECK(std::fabs(std::fabs(cents(a, b)) - 200.0) < 15.0);
+}

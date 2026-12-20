@@ -384,13 +384,14 @@ void Engines::start(Voice& v, int engine, int note, float velocity, const LayerS
                 }
             }
         }
-        const float startSec = 0.25f * E(0) * E(0);
+        // forward: Start skips up to 250 ms of the attack. Reverse: plays back from a point 0.3 to 3.3 s
+        // into the note (Start 100% to 0%), so the swell runs into the attack instead of a silent tail.
+        const float startSec = st.reverse ? 0.3f + 3.f * (1.f - E(0)) : 0.25f * E(0) * E(0);
         for (auto& p : st.play) {
             if (!p.z) continue;
             p.gain *= dsp::dbToGain(p.z->gainDb);
             const double start = std::min(double(p.z->frames()) - 2.0, double(startSec * p.z->sampleRate));
-            for (int u = 0; u < Voice::kMaxUnison; ++u)
-                p.pos[u] = st.reverse ? double(p.z->frames()) - 2.0 - start : start;
+            for (int u = 0; u < Voice::kMaxUnison; ++u) p.pos[u] = start;
         }
         break;
     }

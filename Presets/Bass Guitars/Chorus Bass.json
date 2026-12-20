@@ -1,0 +1,91 @@
+{
+ "name": "Chorus Bass",
+ "category": "Bass Guitars",
+ "author": "Blenda Factory",
+ "comment": "",
+ "tags": [
+  "chorus",
+  "80s"
+ ],
+ "phrase": "bass",
+ "params": {
+  "l1.on": 1,
+  "l1.engine": 1,
+  "l1.e1": 0.0,
+  "l1.e2": 50.0,
+  "l1.e3": 50.0,
+  "l1.e4": 100.0,
+  "l1.e5": 0.0,
+  "l1.e6": 100.0,
+  "l1.e7": 50.0,
+  "l1.e8": 100.0,
+  "l1.f.type": 0,
+  "l1.a.att": 0.001,
+  "l1.a.dec": 1.0,
+  "l1.a.sus": 100,
+  "l1.a.rel": 0.5,
+  "l1.velAmp": 85,
+  "l1.send1": 4,
+  "l1.voices": 8,
+  "l1.fx1.type": 1,
+  "l1.fx1.p1": 40,
+  "l1.fx1.p2": 25,
+  "l1.fx1.p3": 50,
+  "l1.fx1.mix": 40,
+  "l2.on": 0,
+  "l3.on": 0,
+  "l4.on": 0,
+  "master.volume": 4.5,
+  "l1.volume": 2.45
+ },
+ "sources": {
+  "l1": "Fashion Bass"
+ },
+ "macros": [
+  {
+   "macro": 1,
+   "param": "l1.e2",
+   "depth": 0.35
+  },
+  {
+   "macro": 2,
+   "param": "l1.a.att",
+   "depth": 0.3
+  },
+  {
+   "macro": 3,
+   "param": "l1.a.rel",
+   "depth": 0.3
+  },
+  {
+   "macro": 4,
+   "param": "l1.send1",
+   "depth": 0.5
+  },
+  {
+   "macro": 6,
+   "param": "l1.lfo1.amp",
+   "depth": 0.35
+  },
+  {
+   "macro": 7,
+   "param": "l1.fx1.mix",
+   "depth": 0.5
+  },
+  {
+   "macro": 8,
+   "param": "l1.e3",
+   "depth": 0.3
+  }
+ ],
+ "macroNames": [
+  "Tone",
+  "Attack",
+  "Release",
+  "Space",
+  "Blend",
+  "Motion",
+  "Character",
+  "Width"
+ ]
+}

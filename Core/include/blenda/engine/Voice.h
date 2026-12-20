@@ -63,14 +63,15 @@ private:
     SourceSet* sources_ = nullptr;
     dsp::Random rng_;
     dsp::Adsr amp_, filt_;
-    dsp::Lfo lfo1_;
+    dsp::Lfo lfo1_, lfo2_;
     dsp::LadderFilter ladderL_, ladderR_;
     dsp::Svf svfL_, svfR_;
     dsp::Oscillator o1_[kMaxUnison], o2_[kMaxUnison], sub_;
 
     int note_ = 60, engine_ = 0, slot_ = 0;
     float velocity_ = 1.f, notePitch_ = 60.f, glideFrom_ = 60.f, glidePos_ = 1.f;
-    float lfoFade_ = 0.f, lfoValue_ = 0.f;
+    float lfoFade_ = 0.f, lfoValue_ = 0.f, lfo2Value_ = 0.f, panGL_ = 1.f, panGR_ = 1.f;
+    LayerSnapshot modSnap_;   // engine controls with LFO2 applied (only when LFO2 targets them)
     float drift_[kMaxUnison] = {}, driftTarget_[kMaxUnison] = {};
     int unison_ = 1;
     bool held_ = false, stealing_ = false;

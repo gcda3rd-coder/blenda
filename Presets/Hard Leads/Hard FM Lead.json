@@ -1,0 +1,91 @@
+{
+ "name": "Hard FM Lead",
+ "category": "Hard Leads",
+ "author": "Blenda Factory",
+ "comment": "",
+ "tags": [
+  "fm"
+ ],
+ "phrase": "lead",
+ "params": {
+  "rev.size": 35,
+  "rev.damp": 55,
+  "rev.predelay": 8,
+  "dly.div": 6,
+  "dly.fb": 30,
+  "dly.level": -6,
+  "l1.on": 1,
+  "l1.engine": 5,
+  "l1.e1": 8.333,
+  "l1.e2": 6.25,
+  "l1.e3": 60.0,
+  "l1.e4": 31.25,
+  "l1.e5": 40.0,
+  "l1.e6": 35.0,
+  "l1.e7": 100.0,
+  "l1.e8": 10.0,
+  "l1.f.type": 0,
+  "l1.voices": 1,
+  "l1.fx2.type": 5,
+  "l1.fx2.p1": 40,
+  "l1.fx2.p2": 20,
+  "l1.fx2.p3": 60,
+  "l1.fx2.mix": 50,
+  "l1.polyMode": 2,
+  "l1.glide": 30,
+  "l1.lfo1.pitch": 12,
+  "l1.lfo1.delay": 0.4,
+  "l2.on": 0,
+  "l3.on": 0,
+  "l4.on": 0,
+  "master.volume": 4.11
+ },
+ "sources": {},
+ "macros": [
+  {
+   "macro": 1,
+   "param": "l1.e3",
+   "depth": 0.3
+  },
+  {
+   "macro": 2,
+   "param": "l1.a.att",
+   "depth": 0.3
+  },
+  {
+   "macro": 3,
+   "param": "l1.a.rel",
+   "depth": 0.3
+  },
+  {
+   "macro": 4,
+   "param": "l1.send1",
+   "depth": 0.5
+  },
+  {
+   "macro": 6,
+   "param": "l1.lfo1.amp",
+   "depth": 0.35
+  },
+  {
+   "macro": 7,
+   "param": "l1.send2",
+   "depth": 0.4
+  },
+  {
+   "macro": 8,
+   "param": "l1.e8",
+   "depth": 0.4
+  }
+ ],
+ "macroNames": [
+  "Tone",
+  "Attack",
+  "Release",
+  "Space",
+  "Blend",
+  "Motion",
+  "Character",
+  "Width"
+ ]
+}

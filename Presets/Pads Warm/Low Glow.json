@@ -1,0 +1,140 @@
+{
+ "name": "Low Glow",
+ "category": "Pads Warm",
+ "author": "Blenda Factory",
+ "comment": "",
+ "tags": [
+  "dark"
+ ],
+ "phrase": "pad",
+ "params": {
+  "rev.size": 72,
+  "rev.damp": 45,
+  "rev.predelay": 25,
+  "l1.on": 1,
+  "l1.engine": 0,
+  "l1.voices": 16,
+  "l1.o1.wave": 0,
+  "l1.o2.wave": 0,
+  "l1.o2.level": 70,
+  "l1.o2.fine": 7,
+  "l1.unison": 4,
+  "l1.uni.detune": 20,
+  "l1.f.type": 1,
+  "l1.f.cutoff": 600,
+  "l1.f.res": 12,
+  "l1.f.env": 15,
+  "l1.fe.att": 1.0,
+  "l1.fe.dec": 2.0,
+  "l1.fe.sus": 40,
+  "l1.a.att": 0.7,
+  "l1.a.dec": 2,
+  "l1.a.sus": 90,
+  "l1.a.rel": 2,
+  "l1.send1": 40,
+  "l1.transpose": -12,
+  "l2.on": 1,
+  "l2.engine": 0,
+  "l2.voices": 16,
+  "l2.o1.wave": 4,
+  "l2.a.att": 0.8,
+  "l2.a.rel": 2,
+  "l2.volume": -10,
+  "l3.on": 0,
+  "l4.on": 0,
+  "master.volume": 1.08
+ },
+ "sources": {},
+ "macros": [
+  {
+   "macro": 1,
+   "param": "l1.f.cutoff",
+   "depth": 0.35
+  },
+  {
+   "macro": 1,
+   "param": "l2.f.cutoff",
+   "depth": 0.35
+  },
+  {
+   "macro": 2,
+   "param": "l1.a.att",
+   "depth": 0.3
+  },
+  {
+   "macro": 2,
+   "param": "l2.a.att",
+   "depth": 0.3
+  },
+  {
+   "macro": 3,
+   "param": "l1.a.rel",
+   "depth": 0.3
+  },
+  {
+   "macro": 3,
+   "param": "l2.a.rel",
+   "depth": 0.3
+  },
+  {
+   "macro": 4,
+   "param": "l1.send1",
+   "depth": 0.5
+  },
+  {
+   "macro": 4,
+   "param": "l2.send1",
+   "depth": 0.5
+  },
+  {
+   "macro": 5,
+   "param": "l1.volume",
+   "depth": -0.15
+  },
+  {
+   "macro": 5,
+   "param": "l2.volume",
+   "depth": 0.12
+  },
+  {
+   "macro": 6,
+   "param": "l1.lfo1.cutoff",
+   "depth": 0.4
+  },
+  {
+   "macro": 6,
+   "param": "l2.lfo1.cutoff",
+   "depth": 0.4
+  },
+  {
+   "macro": 7,
+   "param": "l1.f.drive",
+   "depth": 0.4
+  },
+  {
+   "macro": 7,
+   "param": "l2.f.drive",
+   "depth": 0.4
+  },
+  {
+   "macro": 8,
+   "param": "l1.uni.detune",
+   "depth": 0.3
+  },
+  {
+   "macro": 8,
+   "param": "l2.uni.detune",
+   "depth": 0.3
+  }
+ ],
+ "macroNames": [
+  "Tone",
+  "Attack",
+  "Release",
+  "Space",
+  "Blend",
+  "Motion",
+  "Character",
+  "Width"
+ ]
+}

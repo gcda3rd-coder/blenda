@@ -2,6 +2,7 @@
 // Blenda - Copyright (C) 2026 the Blenda authors (see AUTHORS).
 // Free software under the GNU Affero General Public License v3 or later; see LICENSE.
 #include "TestUtil.h"
+#include "blenda/engine/Preset.h"
 
 #include <cstdlib>
 #include <filesystem>
@@ -100,4 +101,46 @@ TEST(built_library_loads_and_plays) {
     }
     std::printf("    all loaded: %.0f MB in memory (16-bit)\n", double(total) / 1e6);
     CHECK(failed == 0);
+}
+
+TEST(preset_round_trip_and_apply) {
+    Synth a;
+    a.prepare(SR, 256);
+    auto& p = a.params();
+    p.setLayer(0, params::Engine, float(kGranular));
+    p.setLayer(0, Source, 2.f);   // "Bowed" table
+    p.setLayer(1, On, 1.f);
+    p.setLayer(1, Cutoff, 1234.5f);
+    p.setLayer(3, Fx2Type, 5.f);
+    p.setGlobal(RevSize, 77.f);
+    a.setMacroTarget(2, 0, { layerIndex(1, Cutoff), -0.25f });
+    Preset pr = Preset::capture(a, nullptr);
+    pr.name = "Test \"quoted\" name";
+    pr.category = "Pads Warm";
+    pr.tags = { "warm", "slow" };
+    pr.macroNames[2] = "Darkness";
+    const std::string js = pr.toJson();
+    Preset back;
+    std::string err;
+    CHECK_MSG(back.parse(js, &err), err);
+    CHECK(back.name == pr.name && back.category == "Pads Warm" && back.tags.size() == 2 && back.macroNames[2] == "Darkness");
+    CHECK(back.sources[0] == "table:Bowed");
+    Synth b;
+    b.prepare(SR, 256);
+    b.params().setLayer(2, Volume, -20.f);   // must be reset by apply
+    std::vector<std::string> warn;
+    back.apply(b, nullptr, &warn);
+    CHECK(warn.empty());
+    int differ = 0;
+    for (int i = 0; i < kNumParams; ++i) differ += std::fabs(a.params().get(i) - b.params().get(i)) > 1e-3f;
+    CHECK(differ == 0);
+    CHECK(b.macroTarget(2, 0).param == layerIndex(1, Cutoff) && std::fabs(b.macroTarget(2, 0).depth + 0.25f) < 1e-6f);
+    // malformed and unknown content is reported, not crashed on
+    CHECK(!back.parse("{ \"name\": ", &err));
+    Preset odd;
+    CHECK(odd.parse("{\"params\": {\"l9.nope\": 1, \"l1.volume\": -3}, \"sources\": {\"l1\": \"No Such\"}, \"macros\": [{\"macro\": 1, \"param\": \"master.volume\", \"depth\": 1}]}", &err));
+    warn.clear();
+    odd.apply(b, nullptr, &warn);
+    std::printf("    odd preset warnings: %zu (unknown id, missing instrument, global macro target)\n", warn.size());
+    CHECK(warn.size() == 3 && std::fabs(b.params().layer(0, Volume) + 3.f) < 1e-6f);
 }

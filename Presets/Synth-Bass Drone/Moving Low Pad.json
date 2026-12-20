@@ -1,0 +1,94 @@
+{
+ "name": "Moving Low Pad",
+ "category": "Synth-Bass Drone",
+ "author": "Blenda Factory",
+ "comment": "",
+ "tags": [
+  "motion"
+ ],
+ "phrase": "bass",
+ "params": {
+  "rev.size": 92,
+  "rev.damp": 35,
+  "rev.predelay": 40,
+  "l1.on": 1,
+  "l1.engine": 0,
+  "l1.voices": 8,
+  "l1.polyMode": 0,
+  "l1.glide": 0,
+  "l1.o1.wave": 0,
+  "l1.f.cutoff": 350,
+  "l1.f.res": 20,
+  "l1.f.env": 40,
+  "l1.fe.dec": 0.3,
+  "l1.fe.sus": 20,
+  "l1.a.att": 0.8,
+  "l1.a.dec": 0.5,
+  "l1.a.sus": 100,
+  "l1.a.rel": 2.5,
+  "l1.send1": 40,
+  "l1.velAmp": 40,
+  "l1.fx1.type": 3,
+  "l1.fx1.p1": 60,
+  "l1.fx1.p2": 10,
+  "l1.fx1.p3": 50,
+  "l1.fx1.mix": 40,
+  "l1.unison": 5,
+  "l1.uni.detune": 20,
+  "l1.lfo1.cutoff": 40,
+  "l1.lfo1.rate": 0.12,
+  "l2.on": 0,
+  "l3.on": 0,
+  "l4.on": 0,
+  "master.volume": 6.0,
+  "l1.volume": 2.01
+ },
+ "sources": {},
+ "macros": [
+  {
+   "macro": 1,
+   "param": "l1.f.cutoff",
+   "depth": 0.35
+  },
+  {
+   "macro": 2,
+   "param": "l1.a.att",
+   "depth": 0.3
+  },
+  {
+   "macro": 3,
+   "param": "l1.a.rel",
+   "depth": 0.3
+  },
+  {
+   "macro": 4,
+   "param": "l1.send1",
+   "depth": 0.5
+  },
+  {
+   "macro": 6,
+   "param": "l1.lfo1.cutoff",
+   "depth": 0.4
+  },
+  {
+   "macro": 7,
+   "param": "l1.fx1.mix",
+   "depth": 0.5
+  },
+  {
+   "macro": 8,
+   "param": "l1.uni.detune",
+   "depth": 0.3
+  }
+ ],
+ "macroNames": [
+  "Tone",
+  "Attack",
+  "Release",
+  "Space",
+  "Blend",
+  "Motion",
+  "Character",
+  "Width"
+ ]
+}

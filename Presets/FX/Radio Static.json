@@ -1,0 +1,88 @@
+{
+ "name": "Radio Static",
+ "category": "FX",
+ "author": "Blenda Factory",
+ "comment": "",
+ "tags": [
+  "noise"
+ ],
+ "phrase": "pad",
+ "params": {
+  "rev.size": 35,
+  "rev.damp": 55,
+  "rev.predelay": 8,
+  "l1.on": 1,
+  "l1.engine": 0,
+  "l1.voices": 16,
+  "l1.fx1.type": 12,
+  "l1.fx1.p1": 70,
+  "l1.fx1.p2": 50,
+  "l1.fx1.p3": 60,
+  "l1.fx1.mix": 80,
+  "l1.fx2.type": 10,
+  "l1.fx2.p1": 60,
+  "l1.fx2.p2": 85,
+  "l1.fx2.p3": 100,
+  "l1.fx2.mix": 100,
+  "l1.o1.level": 0,
+  "l1.noise": 100,
+  "l1.f.type": 3,
+  "l1.f.cutoff": 2500,
+  "l1.f.res": 20,
+  "l1.a.att": 0.01,
+  "l1.a.rel": 0.2,
+  "l2.on": 0,
+  "l3.on": 0,
+  "l4.on": 0,
+  "master.volume": 1.5,
+  "l1.volume": 6.0
+ },
+ "sources": {},
+ "macros": [
+  {
+   "macro": 1,
+   "param": "l1.f.cutoff",
+   "depth": 0.35
+  },
+  {
+   "macro": 2,
+   "param": "l1.a.att",
+   "depth": 0.3
+  },
+  {
+   "macro": 3,
+   "param": "l1.a.rel",
+   "depth": 0.3
+  },
+  {
+   "macro": 4,
+   "param": "l1.send1",
+   "depth": 0.5
+  },
+  {
+   "macro": 6,
+   "param": "l1.lfo1.cutoff",
+   "depth": 0.4
+  },
+  {
+   "macro": 7,
+   "param": "l1.fx1.mix",
+   "depth": 0.5
+  },
+  {
+   "macro": 8,
+   "param": "l1.uni.detune",
+   "depth": 0.3
+  }
+ ],
+ "macroNames": [
+  "Tone",
+  "Attack",
+  "Release",
+  "Space",
+  "Blend",
+  "Motion",
+  "Character",
+  "Width"
+ ]
+}

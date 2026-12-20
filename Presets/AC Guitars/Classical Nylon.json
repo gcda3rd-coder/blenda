@@ -1,0 +1,84 @@
+{
+ "name": "Classical Nylon",
+ "category": "AC Guitars",
+ "author": "Blenda Factory",
+ "comment": "",
+ "tags": [
+  "classical"
+ ],
+ "phrase": "keys",
+ "params": {
+  "rev.size": 72,
+  "rev.damp": 45,
+  "rev.predelay": 25,
+  "l1.on": 1,
+  "l1.engine": 3,
+  "l1.e1": 38.0,
+  "l1.e2": 62.0,
+  "l1.e3": 60.0,
+  "l1.e4": 20.0,
+  "l1.e5": 85.0,
+  "l1.e6": 20.0,
+  "l1.e7": 20.0,
+  "l1.e8": 60.0,
+  "l1.f.type": 0,
+  "l1.a.att": 0.001,
+  "l1.a.sus": 100,
+  "l1.a.rel": 0.35,
+  "l1.velAmp": 80,
+  "l1.voices": 16,
+  "l1.send1": 30,
+  "l2.on": 0,
+  "l3.on": 0,
+  "l4.on": 0,
+  "master.volume": 0.34
+ },
+ "sources": {},
+ "macros": [
+  {
+   "macro": 1,
+   "param": "l1.e1",
+   "depth": 0.35
+  },
+  {
+   "macro": 2,
+   "param": "l1.a.att",
+   "depth": 0.3
+  },
+  {
+   "macro": 3,
+   "param": "l1.a.rel",
+   "depth": 0.3
+  },
+  {
+   "macro": 4,
+   "param": "l1.send1",
+   "depth": 0.5
+  },
+  {
+   "macro": 6,
+   "param": "l1.lfo1.amp",
+   "depth": 0.35
+  },
+  {
+   "macro": 7,
+   "param": "l1.send2",
+   "depth": 0.4
+  },
+  {
+   "macro": 8,
+   "param": "l1.e6",
+   "depth": 0.4
+  }
+ ],
+ "macroNames": [
+  "Tone",
+  "Attack",
+  "Release",
+  "Space",
+  "Blend",
+  "Motion",
+  "Character",
+  "Width"
+ ]
+}

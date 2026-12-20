@@ -1,0 +1,89 @@
+{
+ "name": "Riser",
+ "category": "FX",
+ "author": "Blenda Factory",
+ "comment": "",
+ "tags": [
+  "riser",
+  "build"
+ ],
+ "phrase": "pad",
+ "params": {
+  "rev.size": 92,
+  "rev.damp": 35,
+  "rev.predelay": 40,
+  "l1.on": 1,
+  "l1.engine": 0,
+  "l1.voices": 16,
+  "l1.o1.wave": 0,
+  "l1.unison": 7,
+  "l1.uni.detune": 40,
+  "l1.noise": 30,
+  "l1.f.cutoff": 300,
+  "l1.f.res": 40,
+  "l1.f.env": 100,
+  "l1.fe.att": 4,
+  "l1.fe.dec": 0.5,
+  "l1.fe.sus": 100,
+  "l1.a.att": 4,
+  "l1.a.rel": 1,
+  "l1.lfo2.dest": 1,
+  "l1.lfo2.shape": 2,
+  "l1.lfo2.rate": 0.12,
+  "l1.lfo2.amount": 50,
+  "l1.send1": 40,
+  "l2.on": 0,
+  "l3.on": 0,
+  "l4.on": 0,
+  "master.volume": 6.0,
+  "l1.volume": -2.46
+ },
+ "sources": {},
+ "macros": [
+  {
+   "macro": 1,
+   "param": "l1.f.cutoff",
+   "depth": 0.35
+  },
+  {
+   "macro": 2,
+   "param": "l1.a.att",
+   "depth": 0.3
+  },
+  {
+   "macro": 3,
+   "param": "l1.a.rel",
+   "depth": 0.3
+  },
+  {
+   "macro": 4,
+   "param": "l1.send1",
+   "depth": 0.5
+  },
+  {
+   "macro": 6,
+   "param": "l1.lfo1.cutoff",
+   "depth": 0.4
+  },
+  {
+   "macro": 7,
+   "param": "l1.f.drive",
+   "depth": 0.4
+  },
+  {
+   "macro": 8,
+   "param": "l1.uni.detune",
+   "depth": 0.3
+  }
+ ],
+ "macroNames": [
+  "Tone",
+  "Attack",
+  "Release",
+  "Space",
+  "Blend",
+  "Motion",
+  "Character",
+  "Width"
+ ]
+}

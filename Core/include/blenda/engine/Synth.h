@@ -38,6 +38,7 @@ public:
     void reset() noexcept;
 
     params::Store& params() noexcept { return store_; }
+    const params::Store& params() const noexcept { return store_; }
     // The sample instruments used by the Sample and Granular engines. Set while audio is stopped (or
     // before prepare); the bank must outlive its use.
     void setSampleBank(const SampleBank* bank) noexcept { for (auto& e : engines_) e.setBank(bank); }

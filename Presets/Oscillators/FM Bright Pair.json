@@ -1,0 +1,78 @@
+{
+ "name": "FM Bright Pair",
+ "category": "Oscillators",
+ "author": "Blenda Factory",
+ "comment": "",
+ "tags": [
+  "fm"
+ ],
+ "phrase": "lead",
+ "params": {
+  "l1.on": 1,
+  "l1.engine": 5,
+  "l1.e1": 25.0,
+  "l1.e2": 31.25,
+  "l1.e3": 40.0,
+  "l1.e4": 50.0,
+  "l1.e5": 25.0,
+  "l1.e6": 0.0,
+  "l1.e7": 100.0,
+  "l1.e8": 10.0,
+  "l1.f.type": 0,
+  "l1.voices": 16,
+  "l1.a.sus": 100,
+  "l1.a.rel": 0.15,
+  "l2.on": 0,
+  "l3.on": 0,
+  "l4.on": 0,
+  "master.volume": 5.66
+ },
+ "sources": {},
+ "macros": [
+  {
+   "macro": 1,
+   "param": "l1.e3",
+   "depth": 0.3
+  },
+  {
+   "macro": 2,
+   "param": "l1.a.att",
+   "depth": 0.3
+  },
+  {
+   "macro": 3,
+   "param": "l1.a.rel",
+   "depth": 0.3
+  },
+  {
+   "macro": 4,
+   "param": "l1.send1",
+   "depth": 0.5
+  },
+  {
+   "macro": 6,
+   "param": "l1.lfo1.amp",
+   "depth": 0.35
+  },
+  {
+   "macro": 7,
+   "param": "l1.send2",
+   "depth": 0.4
+  },
+  {
+   "macro": 8,
+   "param": "l1.e8",
+   "depth": 0.4
+  }
+ ],
+ "macroNames": [
+  "Tone",
+  "Attack",
+  "Release",
+  "Space",
+  "Blend",
+  "Motion",
+  "Character",
+  "Width"
+ ]
+}

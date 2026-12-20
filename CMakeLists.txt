@@ -22,7 +22,8 @@ add_library(blenda_core STATIC
     Core/src/Layer.cpp
     Core/src/Synth.cpp
     Core/src/Engines.cpp
-    Core/src/SampleBank.cpp)
+    Core/src/SampleBank.cpp
+    Core/src/Preset.cpp)
 target_include_directories(blenda_core PUBLIC Core/include)
 target_compile_options(blenda_core PRIVATE ${BLENDA_WARNINGS})
 

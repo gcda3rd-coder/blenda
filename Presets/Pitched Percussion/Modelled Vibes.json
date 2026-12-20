@@ -1,0 +1,84 @@
+{
+ "name": "Modelled Vibes",
+ "category": "Pitched Percussion",
+ "author": "Blenda Factory",
+ "comment": "",
+ "tags": [
+  "modelled",
+  "vibes"
+ ],
+ "phrase": "keys",
+ "params": {
+  "rev.size": 35,
+  "rev.damp": 55,
+  "rev.predelay": 8,
+  "l1.on": 1,
+  "l1.engine": 4,
+  "l1.e1": 18.75,
+  "l1.e2": 50.0,
+  "l1.e3": 62.0,
+  "l1.e4": 50.0,
+  "l1.e5": 50.0,
+  "l1.e6": 22.0,
+  "l1.e7": 40.0,
+  "l1.e8": 10.0,
+  "l1.f.type": 0,
+  "l1.a.att": 0.001,
+  "l1.a.sus": 100,
+  "l1.a.rel": 1.2,
+  "l1.velAmp": 85,
+  "l1.voices": 24,
+  "l1.fx1.type": 10,
+  "l1.fx1.p1": 45,
+  "l1.fx1.p2": 35,
+  "l1.fx1.p3": 0,
+  "l1.fx1.mix": 100,
+  "l2.on": 0,
+  "l3.on": 0,
+  "l4.on": 0,
+  "master.volume": -3.69
+ },
+ "sources": {},
+ "macros": [
+  {
+   "macro": 1,
+   "param": "l1.e2",
+   "depth": 0.35
+  },
+  {
+   "macro": 2,
+   "param": "l1.a.att",
+   "depth": 0.3
+  },
+  {
+   "macro": 3,
+   "param": "l1.a.rel",
+   "depth": 0.3
+  },
+  {
+   "macro": 4,
+   "param": "l1.send1",
+   "depth": 0.5
+  },
+  {
+   "macro": 6,
+   "param": "l1.lfo1.amp",
+   "depth": 0.35
+  },
+  {
+   "macro": 7,
+   "param": "l1.fx1.mix",
+   "depth": 0.5
+  }
+ ],
+ "macroNames": [
+  "Tone",
+  "Attack",
+  "Release",
+  "Space",
+  "Blend",
+  "Motion",
+  "Character",
+  "Width"
+ ]
+}

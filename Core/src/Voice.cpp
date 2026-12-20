@@ -46,6 +46,7 @@ void Voice::start(int note, float velocity, float glideFromNote, const LayerSnap
         }
         sub_.reset(0.f);
         lfo1_.reset(0.f);
+        lfo2_.reset(0.f);
         lfoFade_ = 0.f;
         if (!wasActive) { ladderL_.reset(); ladderR_.reset(); svfL_.reset(); svfR_.reset(); }
     }
@@ -82,9 +83,13 @@ void Voice::controlUpdate(const LayerSnapshot& s, const Performance& perf) noexc
     if (lfoFade_ < 1.f) lfoFade_ = s[L1Delay] <= 0.f ? 1.f : std::min(1.f, lfoFade_ + ci / (s[L1Delay] * sr_));
     const float lfo = lfoValue_ * lfoFade_;
     const float vibCents = s[L1Pitch] * lfo + s[ModVib] * perf.modWheel * lfo;
+    // LFO2: one free routing (pitch, cutoff, amp, pan, pulse width, engine controls 1-2)
+    lfo2Value_ = lfo2_.advance(dsp::LfoShape(s.i(L2Shape)), s[L2Rate], sr_, kControlInterval, rng_);
+    const int dest2 = s.i(L2Dest);
+    const float m2 = s[L2Amount] * 0.01f * lfo2Value_;
     // pitch in semitones
     const float bend = perf.bend * s[BendRange];
-    const float pitch = pitchNote + s[Transpose] + s[Fine] * 0.01f + bend + vibCents * 0.01f;
+    const float pitch = pitchNote + s[Transpose] + s[Fine] * 0.01f + bend + vibCents * 0.01f + (dest2 == 1 ? m2 * 12.f : 0.f);
     baseHz_ = dsp::noteToHz(pitch);
     // unison detune (with analog drift) and stereo spread: used by every engine
     const float driftAmt = s[Drift] * 0.01f * 0.08f;   // up to +-8 cents of slow drift
@@ -107,7 +112,7 @@ void Voice::controlUpdate(const LayerSnapshot& s, const Performance& perf) noexc
             dt2_[u] = std::min(0.45f, baseHz_ * o1Ratio * o2Ratio * uniRatio_[u] / sr_);
         }
         dtSub_ = std::min(0.45f, baseHz_ * o1Ratio * (s.i(SubOct) == 0 ? 0.5f : 0.25f) / sr_);
-        const float pwMod = s[L1Pw] * 0.01f * 0.4f * lfo;
+        const float pwMod = s[L1Pw] * 0.01f * 0.4f * lfo + (dest2 == 5 ? m2 * 0.45f : 0.f);
         pw1_ = std::clamp(s[O1Pw] * 0.01f + pwMod, 0.05f, 0.95f);
         pw2_ = std::clamp(s[O2Pw] * 0.01f + pwMod, 0.05f, 0.95f);
     }
@@ -120,6 +125,7 @@ void Voice::controlUpdate(const LayerSnapshot& s, const Performance& perf) noexc
     oct += s[L1Cutoff] * 0.01f * 3.f * lfo;
     oct += s[ModCut] * 0.01f * 4.f * perf.modWheel;
     oct += s[AtCut] * 0.01f * 4.f * perf.aftertouch;
+    if (dest2 == 2) oct += m2 * 4.f;
     const float cutoff = std::clamp(s[Cutoff] * std::exp2(oct), 20.f, 20000.f);
     res_ = s[Reso] * 0.01f;
     drive_ = 1.f + s[FiltDrive] * 0.01f * 4.f;
@@ -134,10 +140,23 @@ void Voice::controlUpdate(const LayerSnapshot& s, const Performance& perf) noexc
     const float trem = 1.f - s[L1Amp] * 0.01f * 0.5f * (1.f - lfo);
     const float at = 1.f + s[AtAmp] * 0.01f * perf.aftertouch * 0.5f;
     ampMod_ = trem * at;
+    if (dest2 == 3) ampMod_ *= 1.f - 0.5f * std::fabs(s[L2Amount] * 0.01f) * (1.f - lfo2Value_ * (s[L2Amount] < 0.f ? -1.f : 1.f));
+    voicePan_ = dest2 == 4 ? std::clamp(m2, -1.f, 1.f) : 0.f;
+    panGL_ = std::sqrt(1.f - voicePan_);
+    panGR_ = std::sqrt(1.f + voicePan_);
     // velocity: blend between fixed level and velocity^1.6 (a natural-feeling curve)
     const float vs = s[VelToAmp] * 0.01f;
     velGain_ = (1.f - vs) + vs * std::pow(velocity_, 1.6f);
-    if (sources_ && engine_ != 0) sources_->control(*this, engine_, baseHz_, s, lfo);
+    if (sources_ && engine_ != 0) {
+        if (dest2 == 6 || dest2 == 7) {   // modulate an engine control on a private copy of the snapshot
+            modSnap_ = s;
+            float& e = modSnap_.v[dest2 == 6 ? E1 : E2];
+            e = std::clamp(e + m2 * 50.f, 0.f, 100.f);
+            sources_->control(*this, engine_, baseHz_, modSnap_, lfo);
+        } else {
+            sources_->control(*this, engine_, baseHz_, s, lfo);
+        }
+    }
 }
 
 float Voice::renderAnalog(int u, const LayerSnapshot& s) noexcept {
@@ -196,8 +215,8 @@ bool Voice::render(float* L, float* R, int n, const LayerSnapshot& s, const Perf
         }
         filt_.process();
         const float a = amp_.process() * ampMod_ * velGain_;
-        L[i] += xl * a;
-        R[i] += xr * a;
+        L[i] += xl * a * panGL_;
+        R[i] += xr * a * panGR_;
         if (!amp_.active()) {
             if (sources_ && engine_ != 0) sources_->stop(*this, engine_);
             return false;
