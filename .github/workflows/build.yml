@@ -1,0 +1,37 @@
+# Builds Blenda's core tests and the VST3 / AU / Standalone plugin on Windows, macOS and Linux.
+# Push this repository to GitHub (or run the workflow by hand) and download the builds from the run's Artifacts.
+name: build
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  core-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j4
+      - run: ./build/blenda_tests
+
+  plugin:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux packages for JUCE
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxtst-dev libfreetype6-dev libfontconfig1-dev libgtk-3-dev libcurl4-openssl-dev xvfb
+      - name: Configure (downloads JUCE 9.0.7)
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBLENDA_BUILD_DESKTOP=ON -DBLENDA_BUILD_TESTS=OFF -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+      - name: Build
+        run: cmake --build build --config Release --target Blenda_VST3 Blenda_Standalone -j4
+      - name: Build AU (macOS)
+        if: runner.os == 'macOS'
+        run: cmake --build build --config Release --target Blenda_AU -j4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Blenda-${{ runner.os }}
+          path: build/Desktop/Blenda_artefacts/Release/
