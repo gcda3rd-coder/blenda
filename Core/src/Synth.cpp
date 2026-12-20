@@ -17,7 +17,11 @@ Synth::~Synth() = default;
 void Synth::prepare(double sampleRate, int maxBlock) {
     sr_ = sampleRate;
     maxBlock_ = std::max(16, maxBlock);
-    for (int l = 0; l < kNumLayers; ++l) layers_[size_t(l)].prepare(float(sampleRate), maxBlock_, l);
+    for (int l = 0; l < kNumLayers; ++l) {
+        engines_[size_t(l)].prepare(float(sampleRate), Layer::kMaxVoices);
+        layers_[size_t(l)].prepare(float(sampleRate), maxBlock_, l);
+        layers_[size_t(l)].setSources(&engines_[size_t(l)]);
+    }
     reverb_.prepare(float(sampleRate));
     delay_.prepare(float(sampleRate), 2.5f);
     for (auto* b : { &bufL_, &bufR_, &revL_, &revR_, &dlyL_, &dlyR_, &wetL_, &wetR_ }) b->assign(size_t(maxBlock_), 0.f);

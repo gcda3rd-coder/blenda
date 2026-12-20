@@ -42,6 +42,19 @@ public:
     void legatoTo(int note, const LayerSnapshot& s) noexcept;
     float ampLevel() const noexcept { return amp_.value(); }
 
+    // for the engines (Sources.h)
+    int slot() const noexcept { return slot_; }
+    void setSlot(int s) noexcept { slot_ = s; }
+    float velocity() const noexcept { return velocity_; }
+    float sampleRate() const noexcept { return sr_; }
+    int unison() const noexcept { return unison_; }
+    float uniRatio(int u) const noexcept { return uniRatio_[u]; }   // detune of unison voice u (incl. drift)
+    float panL(int u) const noexcept { return panL_[u]; }
+    float panR(int u) const noexcept { return panR_[u]; }
+    float voicePan() const noexcept { return voicePan_; }
+    dsp::Random& rng() noexcept { return rng_; }
+    bool isHeld() const noexcept { return held_; }
+
 private:
     void controlUpdate(const LayerSnapshot& s, const Performance& perf) noexcept;
     float renderAnalog(int u, const LayerSnapshot& s) noexcept;
@@ -55,7 +68,7 @@ private:
     dsp::Svf svfL_, svfR_;
     dsp::Oscillator o1_[kMaxUnison], o2_[kMaxUnison], sub_;
 
-    int note_ = 60, engine_ = 0;
+    int note_ = 60, engine_ = 0, slot_ = 0;
     float velocity_ = 1.f, notePitch_ = 60.f, glideFrom_ = 60.f, glidePos_ = 1.f;
     float lfoFade_ = 0.f, lfoValue_ = 0.f;
     float drift_[kMaxUnison] = {}, driftTarget_[kMaxUnison] = {};
@@ -65,7 +78,7 @@ private:
     int controlCountdown_ = 0;
 
     // control-rate values (updated every kControlInterval samples)
-    float dt1_[kMaxUnison] = {}, dt2_[kMaxUnison] = {}, dtSub_ = 0.f, panL_[kMaxUnison] = {}, panR_[kMaxUnison] = {};
+    float uniRatio_[kMaxUnison] = {}, dt1_[kMaxUnison] = {}, dt2_[kMaxUnison] = {}, dtSub_ = 0.f, panL_[kMaxUnison] = {}, panR_[kMaxUnison] = {};
     float pw1_ = 0.5f, pw2_ = 0.5f, g_ = 0.f, res_ = 0.f, drive_ = 1.f, ampMod_ = 1.f, velGain_ = 1.f, voicePan_ = 0.f;
     float baseHz_ = 261.6f;
 };

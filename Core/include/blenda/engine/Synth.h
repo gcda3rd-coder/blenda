@@ -7,6 +7,7 @@
 // Plain C++17, no framework: the same code runs in the VST3 and the MPC edition.
 #pragma once
 
+#include "Engines.h"
 #include "Layer.h"
 #include "blenda/dsp/Effects.h"
 
@@ -37,7 +38,9 @@ public:
     void reset() noexcept;
 
     params::Store& params() noexcept { return store_; }
-    void setSources(int layer, SourceSet* s) noexcept { layers_[size_t(layer)].setSources(s); }
+    // The sample instruments used by the Sample and Granular engines. Set while audio is stopped (or
+    // before prepare); the bank must outlive its use.
+    void setSampleBank(const SampleBank* bank) noexcept { for (auto& e : engines_) e.setBank(bank); }
 
     // Macro routing (any thread). Changes are picked up at the next block.
     void setMacroTarget(int macro, int slot, MacroTarget t) noexcept;
@@ -62,6 +65,7 @@ private:
 
     params::Store store_;
     std::array<Layer, params::kNumLayers> layers_;
+    std::array<Engines, params::kNumLayers> engines_;
     std::array<LayerSnapshot, params::kNumLayers> snaps_;
     std::array<std::array<std::atomic<int>, kTargetsPerMacro>, kMacros> macroParam_;
     std::array<std::array<std::atomic<float>, kTargetsPerMacro>, kMacros> macroDepth_;

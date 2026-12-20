@@ -62,7 +62,7 @@ Layer::~Layer() { delete fx_; }
 void Layer::prepare(float sampleRate, int maxBlock, int layerIndex) {
     sr_ = sampleRate;
     index_ = layerIndex;
-    for (int v = 0; v < kMaxVoices; ++v) voices_[size_t(v)].prepare(sampleRate, uint32_t(1 + layerIndex * 977 + v * 7919));
+    for (int v = 0; v < kMaxVoices; ++v) { voices_[size_t(v)].prepare(sampleRate, uint32_t(1 + layerIndex * 977 + v * 7919)); voices_[size_t(v)].setSlot(v); }
     fx_->prepare(sampleRate, maxBlock);
     gainL_.prepare(sampleRate, 20.f);
     gainR_.prepare(sampleRate, 20.f);

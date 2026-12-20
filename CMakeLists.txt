@@ -20,12 +20,14 @@ add_library(blenda_core STATIC
     Core/src/Effects.cpp
     Core/src/Voice.cpp
     Core/src/Layer.cpp
-    Core/src/Synth.cpp)
+    Core/src/Synth.cpp
+    Core/src/Engines.cpp
+    Core/src/SampleBank.cpp)
 target_include_directories(blenda_core PUBLIC Core/include)
 target_compile_options(blenda_core PRIVATE ${BLENDA_WARNINGS})
 
 if(BLENDA_BUILD_TESTS)
-    add_executable(blenda_tests Tests/TestMain.cpp Tests/test_dsp.cpp Tests/test_synth.cpp)
+    add_executable(blenda_tests Tests/TestMain.cpp Tests/test_dsp.cpp Tests/test_synth.cpp Tests/test_engines.cpp)
     target_include_directories(blenda_tests PRIVATE Tests)
     target_link_libraries(blenda_tests PRIVATE blenda_core)
     target_compile_options(blenda_tests PRIVATE ${BLENDA_WARNINGS} $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wno-double-promotion>)

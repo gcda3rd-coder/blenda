@@ -86,23 +86,25 @@ void Voice::controlUpdate(const LayerSnapshot& s, const Performance& perf) noexc
     const float bend = perf.bend * s[BendRange];
     const float pitch = pitchNote + s[Transpose] + s[Fine] * 0.01f + bend + vibCents * 0.01f;
     baseHz_ = dsp::noteToHz(pitch);
+    // unison detune (with analog drift) and stereo spread: used by every engine
+    const float driftAmt = s[Drift] * 0.01f * 0.08f;   // up to +-8 cents of slow drift
+    for (int u = 0; u < unison_; ++u) {
+        drift_[u] += (driftTarget_[u] - drift_[u]) * 0.002f;
+        if (rng_.uni() < 0.002f) driftTarget_[u] = rng_.bi();
+        const float spreadPos = unison_ == 1 ? 0.f : (float(u) / float(unison_ - 1)) * 2.f - 1.f;
+        const float detCents = spreadPos * s[UniDetune] + drift_[u] * driftAmt * 100.f;
+        uniRatio_[u] = dsp::semitonesToRatio(detCents * 0.01f);
+        const float pan = spreadPos * s[UniSpread] * 0.01f;
+        panL_[u] = std::sqrt(0.5f * (1.f - pan));
+        panR_[u] = std::sqrt(0.5f * (1.f + pan));
+    }
     // analog oscillators
     if (engine_ == 0) {
         const float o1Ratio = std::exp2(float(s.i(O1Octave)));
         const float o2Ratio = dsp::semitonesToRatio(float(s.i(O2Semi)) + s[O2Fine] * 0.01f);
-        const float driftAmt = s[Drift] * 0.01f * 0.08f;   // up to +-8 cents of slow drift
         for (int u = 0; u < unison_; ++u) {
-            // slow random walk for analog drift
-            drift_[u] += (driftTarget_[u] - drift_[u]) * 0.002f;
-            if (rng_.uni() < 0.002f) driftTarget_[u] = rng_.bi();
-            const float spreadPos = unison_ == 1 ? 0.f : (float(u) / float(unison_ - 1)) * 2.f - 1.f;
-            const float detCents = spreadPos * s[UniDetune] + drift_[u] * driftAmt * 100.f;
-            const float r = dsp::semitonesToRatio(detCents * 0.01f);
-            dt1_[u] = std::min(0.45f, baseHz_ * o1Ratio * r / sr_);
-            dt2_[u] = std::min(0.45f, baseHz_ * o1Ratio * o2Ratio * r / sr_);
-            const float pan = spreadPos * s[UniSpread] * 0.01f;
-            panL_[u] = std::sqrt(0.5f * (1.f - pan));
-            panR_[u] = std::sqrt(0.5f * (1.f + pan));
+            dt1_[u] = std::min(0.45f, baseHz_ * o1Ratio * uniRatio_[u] / sr_);
+            dt2_[u] = std::min(0.45f, baseHz_ * o1Ratio * o2Ratio * uniRatio_[u] / sr_);
         }
         dtSub_ = std::min(0.45f, baseHz_ * o1Ratio * (s.i(SubOct) == 0 ? 0.5f : 0.25f) / sr_);
         const float pwMod = s[L1Pw] * 0.01f * 0.4f * lfo;
