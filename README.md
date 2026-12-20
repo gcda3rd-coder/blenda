@@ -24,7 +24,8 @@ instruments, blend them, and shape the result with eight sound controls. Free an
 
 1. Install the plugin: copy `Blenda.vst3` to your VST3 folder
    (Windows `C:\Program Files\Common Files\VST3`, macOS `~/Library/Audio/Plug-Ins/VST3`, Linux `~/.vst3`).
-2. Install the sample library: unzip **Blenda Library** to `Documents/Blenda/Library`
+2. Install the sample library: unzip both **Blenda-Library** parts into `Documents/Blenda` (they make one
+   `Blenda Library` folder, found automatically)
    (or anywhere, then point Blenda to it with the LIBRARY button). Without it the synth engines still work, but
    the sampled instruments are silent.
 3. Rescan plugins in your DAW and load Blenda on an instrument track.

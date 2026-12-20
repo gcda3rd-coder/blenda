@@ -13,8 +13,10 @@ using engine::Preset;
 
 juce::File BlendaProcessor::defaultLibraryFolder() {
     // 1) Documents/Blenda/Library  2) a "Blenda Library" folder next to the plugin
-    const auto docs = juce::File::getSpecialLocation(juce::File::userDocumentsDirectory).getChildFile("Blenda").getChildFile("Library");
+    const auto home = juce::File::getSpecialLocation(juce::File::userDocumentsDirectory).getChildFile("Blenda");
+    const auto docs = home.getChildFile("Library");
     if (docs.isDirectory()) return docs;
+    if (home.getChildFile("Blenda Library").isDirectory()) return home.getChildFile("Blenda Library");   // as unzipped
     const auto here = juce::File::getSpecialLocation(juce::File::currentExecutableFile).getParentDirectory();
     for (auto d = here; d.exists() && d != d.getParentDirectory(); d = d.getParentDirectory())
         if (d.getChildFile("Blenda Library").isDirectory()) return d.getChildFile("Blenda Library");
