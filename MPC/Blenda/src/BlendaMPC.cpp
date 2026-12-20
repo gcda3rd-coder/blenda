@@ -32,6 +32,7 @@
 #include "blenda/engine/Synth.h"
 
 #include <atomic>
+#include <cstdlib>
 #include <chrono>
 #include <cmath>
 #include <thread>
@@ -85,7 +86,7 @@ public:
 
     BlendaMPC() : mpc::Plugin(makeInfo()) {
         // ---- parameters (ids and order are permanent)
-        addParam(mpc::floatParam("volume", "Volume", -24.f, 6.f, 0.f, "dB", 1));
+        addParam(mpc::floatParam("volume", "Volume", -24.f, 6.f, -3.f, "dB", 1));   // -3 dB: headroom for chords
         std::vector<std::string> labels;
         for (const auto& s : kSounds) labels.push_back(s.label);
         addParam(mpc::choiceParam("sound", "Sound", labels, 0));
@@ -235,7 +236,13 @@ private:
         for (int p = kFirstMirrored; p < numParams(); ++p) set(p, st.get(exposed_[size_t(p)].flat));
         applying_ = false;
         killPending_.store(true, std::memory_order_release);   // notes of the old sound stop (their samples may go)
-        if (fromHost) { notifyPending_.store(true); loadPending_.store(true, std::memory_order_release); }
+        if (fromHost) {
+            notifyPending_.store(true);
+            // Testing only: the SDK's simulator renders far faster than real time, so a background load can
+            // never finish inside a render. BLENDA_MPC_SYNC_LOAD=1 loads here instead (never set on an MPC).
+            if (syncLoadForTests_) loadInUse();
+            else loadPending_.store(true, std::memory_order_release);
+        }
     }
 
     void updateMaster() { synth_.params().setGlobal(bp::MasterVol, std::clamp(soundMaster_ + get(kVolume), -60.f, 6.f)); }
@@ -289,6 +296,7 @@ private:
     std::atomic<bool> quit_ { false }, loadPending_ { false }, notifyPending_ { false }, killPending_ { false }, inProcess_ { false };
     std::atomic<uint64_t> epoch_ { 0 };
     bool applying_ = false;
+    const bool syncLoadForTests_ = std::getenv("BLENDA_MPC_SYNC_LOAD") != nullptr;
     float soundMaster_ = 0.f;
 };
 
