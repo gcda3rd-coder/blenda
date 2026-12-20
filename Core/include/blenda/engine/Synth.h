@@ -54,6 +54,11 @@ public:
                  double hostPpq = 0.0, bool hostPlaying = false) noexcept;
     int arpStep(int layer) const noexcept { return layers_[size_t(layer)].arpStepPlaying(); }
 
+    // An outside instrument (e.g. a hosted VST3) as a layer's sound source; nullptr = Blenda's own sound.
+    // Set while audio processing is suspended.
+    void setExternal(int layer, ExternalSource* e) noexcept { layers_[size_t(layer)].setExternal(e); }
+    ExternalSource* external(int layer) const noexcept { return layers_[size_t(layer)].external(); }
+
     // UI-thread readouts
     int activeVoices(int layer) const noexcept { return voicesActive_[size_t(layer)].load(std::memory_order_relaxed); }
     float outputPeak() const noexcept { return peak_.load(std::memory_order_relaxed); }

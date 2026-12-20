@@ -25,6 +25,7 @@ juce::File BlendaProcessor::defaultLibraryFolder() {
 
 BlendaProcessor::BlendaProcessor()
     : AudioProcessor(BusesProperties().withOutput("Output", juce::AudioChannelSet::stereo(), true)) {
+    host_ = std::make_unique<PluginHost>(synth_, *this);
     params_.reserve(size_t(kNumParams));
     for (int i = 0; i < kNumParams; ++i) {
         auto* p = new BlendaParameter(synth_.params(), i);
@@ -48,6 +49,7 @@ BlendaProcessor::BlendaProcessor()
 
 BlendaProcessor::~BlendaProcessor() {
     stopTimer();
+    host_.reset();
     loader_.removeAllJobs(true, 10000);
 }
 
@@ -58,6 +60,7 @@ bool BlendaProcessor::isBusesLayoutSupported(const BusesLayout& layouts) const {
 
 void BlendaProcessor::prepareToPlay(double sampleRate, int samplesPerBlock) {
     synth_.prepare(sampleRate, std::max(32, samplesPerBlock));
+    host_->prepare(sampleRate, std::max(32, samplesPerBlock));
     keyboard_.reset();
     prepared_ = true;
 }
@@ -175,6 +178,8 @@ const juce::String BlendaProcessor::getProgramName(int index) {
 }
 
 juce::String BlendaProcessor::layerTitle(int layer) const {
+    if (auto* h = host_->hosted(layer)) return "VST3: " + h->description().name;
+    if (host_->missing(layer).isNotEmpty()) return "Missing: " + host_->missing(layer);
     const int eng = int(synth_.params().layer(layer, params::Engine) + 0.5f);
     const int src = int(synth_.params().layer(layer, Source) + 0.5f);
     if (eng == engine::kSample) return src < bank_->numInstruments() ? juce::String(bank_->instrument(src).name) : "(no instrument)";
@@ -246,6 +251,8 @@ void BlendaProcessor::getStateInformation(juce::MemoryBlock& dest) {
     juce::String layers;
     for (int l = 0; l < kNumLayers; ++l) layers << layerCategory_[l] << (l + 1 < kNumLayers ? "|" : "");
     root->setProperty("layerCategories", layers);
+    if (auto hosted = host_->saveState(); hosted->getNumChildElements() > 0)
+        root->setProperty("hosted", hosted->toString(juce::XmlElement::TextFormat().singleLine().withoutHeader()));
     const juce::String json = juce::JSON::toString(juce::var(root.get()), true);
     dest.replaceAll(json.toRawUTF8(), json.getNumBytesAsUTF8());
 }
@@ -260,6 +267,8 @@ void BlendaProcessor::setStateInformation(const void* data, int size) {
     juce::StringArray cats;
     cats.addTokens(v.getProperty("layerCategories", "").toString(), "|", "");
     for (int l = 0; l < kNumLayers && l < cats.size(); ++l) layerCategory_[l] = cats[l];
+    const auto hosted = juce::parseXML(v.getProperty("hosted", "").toString());
+    host_->restoreState(hosted.get());
     if (onPresetChanged) onPresetChanged();
 }
 

@@ -42,13 +42,17 @@ set(BLENDA_DESKTOP_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/Source/BlendaParameter.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/Source/PresetLibrary.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/Source/PluginProcessor.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Source/PluginHost.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/Source/PluginEditor.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/Source/ui/Controls.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/Source/ui/Panels.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/Source/ui/Pages.cpp)
 
 set(BLENDA_DEFS JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_DISPLAY_SPLASH_SCREEN=0
-    JUCE_VST3_EMULATE_MIDI_CC_WITH_PARAMETERS=0)
+    JUCE_VST3_EMULATE_MIDI_CC_WITH_PARAMETERS=0 JUCE_PLUGINHOST_VST3=1)   # hosts your VST3 instruments in layers
+if(APPLE)
+    list(APPEND BLENDA_DEFS JUCE_PLUGINHOST_AU=1)
+endif()
 target_sources(Blenda PRIVATE ${BLENDA_DESKTOP_SOURCES})
 target_include_directories(Blenda PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/Source)
 target_compile_definitions(Blenda PUBLIC ${BLENDA_DEFS})
@@ -71,3 +75,22 @@ target_sources(blenda_host_check PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/Tests/HostC
 target_compile_definitions(blenda_host_check PRIVATE JUCE_PLUGINHOST_VST3=1 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_MODAL_LOOPS_PERMITTED=1)
 target_link_libraries(blenda_host_check PRIVATE juce::juce_audio_processors juce::juce_gui_basics
     juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
+
+# a tiny VST3 instrument for testing Blenda's plugin hosting (not installed or shipped)
+juce_add_plugin(BlendaTestTone
+    COMPANY_NAME "Blenda Tests"
+    PLUGIN_MANUFACTURER_CODE Blnt
+    PLUGIN_CODE Btt1
+    PRODUCT_NAME "Blenda Test Tone"
+    FORMATS VST3
+    IS_SYNTH TRUE
+    NEEDS_MIDI_INPUT TRUE
+    COPY_PLUGIN_AFTER_BUILD FALSE
+    VST3_CATEGORIES Instrument)
+target_sources(BlendaTestTone PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/Tests/TestTone/TestTone.cpp)
+target_compile_definitions(BlendaTestTone PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_DISPLAY_SPLASH_SCREEN=0)
+target_link_libraries(BlendaTestTone PRIVATE juce::juce_audio_processors juce::juce_gui_basics
+    PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
+add_dependencies(blenda_plugin_tests BlendaTestTone_VST3)
+target_compile_definitions(blenda_plugin_tests PRIVATE
+    BLENDA_TEST_TONE_VST3="${CMAKE_CURRENT_BINARY_DIR}/BlendaTestTone_artefacts/$<CONFIG>/VST3/Blenda Test Tone.vst3")

@@ -56,7 +56,7 @@ private:
     float eqLo_ = 99.f, eqMid_ = 99.f, eqHi_ = 99.f, eqMf_ = 0.f;
 };
 
-Layer::Layer() : fx_(new LayerEffects()) {}
+Layer::Layer() : fx_(new LayerEffects()) { extNote_.fill(-1); }
 Layer::~Layer() { delete fx_; }
 
 void Layer::prepare(float sampleRate, int maxBlock, int layerIndex) {
@@ -86,7 +86,21 @@ bool Layer::accepts(int channel, int note, int velocity, const LayerSnapshot& s)
     return velocity >= s.i(VelLo) && velocity <= s.i(VelHi);
 }
 
+void Layer::setExternal(ExternalSource* e) noexcept {
+    if (auto* old = ext_.load()) old->allNotesOff();
+    extNote_.fill(-1);
+    extBend_ = extMod_ = 0.f;
+    ext_.store(e, std::memory_order_release);
+}
+
 void Layer::voiceNoteOn(int note, float velocity, const LayerSnapshot& s) noexcept {
+    if (auto* e = ext_.load(std::memory_order_acquire)) {   // outside instrument: transpose, then pass the note on
+        const int out = std::clamp(note + int(std::lround(s[Transpose])), 0, 127);
+        if (extNote_[size_t(note)] >= 0) e->noteOff(extNote_[size_t(note)]);
+        extNote_[size_t(note)] = int8_t(out);
+        e->noteOn(out, velocity);
+        return;
+    }
     const int mode = s.i(PolyMode);
     const float glideFrom = lastNote_;
     lastNote_ = float(note);
@@ -121,6 +135,13 @@ void Layer::voiceNoteOn(int note, float velocity, const LayerSnapshot& s) noexce
 }
 
 void Layer::voiceNoteOff(int note, const LayerSnapshot& s) noexcept {
+    if (auto* e = ext_.load(std::memory_order_acquire)) {
+        if (note >= 0 && note < 128 && extNote_[size_t(note)] >= 0) {
+            e->noteOff(extNote_[size_t(note)]);
+            extNote_[size_t(note)] = -1;
+        }
+        return;
+    }
     const int mode = s.i(PolyMode);
     if (mode != 0) {
         int w = 0;
@@ -235,12 +256,14 @@ void Layer::arpTrigger(const LayerSnapshot& s) noexcept {
 
 void Layer::setSustain(bool on, const LayerSnapshot&) noexcept {
     perf_.sustain = on;
+    if (auto* e = ext_.load(std::memory_order_acquire)) e->controller(64, on ? 1.f : 0.f);
     if (!on)
         for (auto& v : voices_)
             if (v.active() && !v.held() && !v.releasing()) v.release();
 }
 
 void Layer::allNotesOff() noexcept {
+    if (auto* e = ext_.load(std::memory_order_acquire)) { e->allNotesOff(); extNote_.fill(-1); }
     for (auto& v : voices_) if (v.active()) v.release();
     stackSize_ = 0;
     perf_.sustain = false;
@@ -250,6 +273,7 @@ void Layer::allNotesOff() noexcept {
 }
 
 void Layer::killVoices() noexcept {
+    if (auto* e = ext_.load(std::memory_order_acquire)) { e->allNotesOff(); extNote_.fill(-1); }
     for (auto& v : voices_) v.kill();
     stackSize_ = heldCount_ = keysDown_ = arpPlayingCount_ = 0;
     arpGateLeft_ = -1.0;
@@ -264,6 +288,12 @@ int Layer::activeVoices() const noexcept {
 }
 
 void Layer::renderVoices(float* L, float* R, int n, const LayerSnapshot& s) noexcept {
+    if (auto* e = ext_.load(std::memory_order_acquire)) {
+        if (perf_.bend != extBend_) { extBend_ = perf_.bend; e->pitchBend(extBend_); }
+        if (perf_.modWheel != extMod_) { extMod_ = perf_.modWheel; e->controller(1, extMod_); }
+        e->render(L, R, n);
+        return;
+    }
     for (auto& v : voices_)
         if (v.active()) v.render(L, R, n, s, perf_);
 }

@@ -6,9 +6,11 @@
 // zone, MIDI channel, performance controllers, and its own EQ and effects chain (Effects.h).
 #pragma once
 
+#include "External.h"
 #include "Voice.h"
 
 #include <array>
+#include <atomic>
 
 namespace blenda::engine {
 
@@ -43,6 +45,11 @@ public:
     int activeVoices() const noexcept;
     int arpStepPlaying() const noexcept { return arpLastStep_; }   // for the SEQUENCE page; -1 = idle
 
+    // An outside instrument replaces this layer's voices (nullptr = Blenda's own sound). Change it only
+    // while audio processing is suspended; the caller keeps the object alive while it is set.
+    void setExternal(ExternalSource* e) noexcept;
+    ExternalSource* external() const noexcept { return ext_.load(std::memory_order_acquire); }
+
 private:
     void voiceNoteOn(int note, float velocity, const LayerSnapshot& s) noexcept;
     void voiceNoteOff(int note, const LayerSnapshot& s) noexcept;
@@ -72,6 +79,9 @@ private:
     std::array<int, 32> arpPlaying_ {};
     int arpPlayingCount_ = 0;
     dsp::Smoother gainL_, gainR_;
+    std::atomic<ExternalSource*> ext_ { nullptr };
+    std::array<int8_t, 128> extNote_ {};     // note sent to the outside instrument for each played key (-1 = none)
+    float extBend_ = 0.f, extMod_ = 0.f;
 };
 
 } // namespace blenda::engine

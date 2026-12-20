@@ -137,6 +137,89 @@ int main(int argc, char** argv) {
         juce::MessageManager::getInstance()->runDispatchLoopUntil(100);
         CHECK(ed->getWidth() == 1600);
     }
+    // ---- your own VST3 instruments in a layer (uses the small test instrument built next to these tests)
+    {
+        auto& host = p.pluginHost();
+        host.addFolder(juce::File(BLENDA_TEST_TONE_VST3).getParentDirectory());
+        bool done = false;
+        host.startScan([&done] { done = true; });
+        for (int t = 0; t < 600 && !done; ++t) juce::MessageManager::getInstance()->runDispatchLoopUntil(50);
+        juce::PluginDescription tone;
+        for (const auto& d : host.instruments()) if (d.name == "Blenda Test Tone") tone = d;
+        std::printf("plugin scan: %s; %d instrument(s)\n", host.scanStatus().toRawUTF8(), host.instruments().size());
+        CHECK(tone.name == "Blenda Test Tone");
+        for (const auto& d : host.instruments()) CHECK(!d.name.equalsIgnoreCase("Blenda"));   // never itself
+        p.initPreset();
+        for (int l = 1; l < 4; ++l) p.synth().params().setLayer(l, params::On, 0.f);
+        juce::String err;
+        CHECK(host.load(0, tone, err));
+        CHECK(p.layerTitle(0) == "VST3: Blenda Test Tone");
+        auto playNote = [&p](int note, int blocks) {
+            juce::AudioBuffer<float> buf(2, 512);
+            std::vector<float> out;
+            for (int k = 0; k < blocks; ++k) {
+                juce::MidiBuffer midi;
+                if (k == 0) midi.addEvent(juce::MidiMessage::noteOn(1, note, 0.8f), 0);
+                if (k == blocks - 1) midi.addEvent(juce::MidiMessage::noteOff(1, note), 0);
+                buf.clear();
+                p.processBlock(buf, midi);
+                out.insert(out.end(), buf.getReadPointer(0), buf.getReadPointer(0) + 512);
+            }
+            return out;
+        };
+        auto hz = [](const std::vector<float>& x, size_t from) {   // zero crossings
+            int c = 0;
+            for (size_t i = from + 1; i < x.size(); ++i) c += (x[i - 1] < 0.f) != (x[i] < 0.f);
+            return double(c) * 0.5 * 48000.0 / double(x.size() - from);
+        };
+        auto peak = [](const std::vector<float>& x) { float m = 0.f; for (float v : x) m = std::max(m, std::abs(v)); return m; };
+        const auto a4 = playNote(69, 40);
+        std::printf("hosted test tone: peak %.3f, %.1f Hz\n", peak(a4), hz(a4, 9600));
+        CHECK(peak(a4) > 0.05f);
+        CHECK(std::abs(hz(a4, 9600) - 440.0) < 6.0);
+        p.synth().params().setLayer(0, params::Transpose, 12.f);   // the layer's transpose reaches the plugin
+        CHECK(std::abs(hz(playNote(69, 40), 9600) - 880.0) < 10.0);
+        p.synth().params().setLayer(0, params::Transpose, 0.f);
+        p.synth().params().setLayer(0, params::Volume, -40.f);     // and so does the layer's volume
+        {   // measured after the layer's gain smoothing has settled
+            const auto quiet = playNote(69, 40);
+            CHECK(peak(std::vector<float>(quiet.begin() + 9600, quiet.end())) < peak(a4) * 0.05f);
+        }
+        p.synth().params().setLayer(0, params::Volume, 0.f);
+        // the plugin's own settings are saved with the session
+        host.hosted(0)->plugin().getParameters()[0]->setValueNotifyingHost(0.2f);
+        juce::MemoryBlock st2;
+        p.getStateInformation(st2);
+        host.unload(0);
+        CHECK(host.hosted(0) == nullptr && p.layerTitle(0).startsWith("VST3") == false);
+        p.setStateInformation(st2.getData(), int(st2.getSize()));
+        CHECK(host.hosted(0) != nullptr);
+        if (host.hosted(0)) CHECK(std::abs(host.hosted(0)->plugin().getParameters()[0]->getValue() - 0.2f) < 0.01f);
+        // a session whose plugin is not installed: shown as missing and kept when saved again
+        juce::String js = juce::String::fromUTF8(static_cast<const char*>(st2.getData()), int(st2.getSize()));
+        js = js.replace("Blenda Test Tone", "Not Installed Synth").replace("fileOrIdentifier=\\\"", "fileOrIdentifier=\\\"/nowhere/");
+        p.setStateInformation(js.toRawUTF8(), int(js.getNumBytesAsUTF8()));
+        std::printf("missing plugin: '%s'\n", p.layerTitle(0).toRawUTF8());
+        CHECK(host.hosted(0) == nullptr && p.layerTitle(0).startsWith("Missing: Not Installed Synth"));
+        juce::MemoryBlock st3;
+        p.getStateInformation(st3);
+        CHECK(juce::String::fromUTF8(static_cast<const char*>(st3.getData()), int(st3.getSize())).contains("Not Installed Synth"));
+        // the PLUGINS page
+        p.setStateInformation(st2.getData(), int(st2.getSize()));
+        std::unique_ptr<BlendaEditor> ed(static_cast<BlendaEditor*>(p.createEditor()));
+        ed->setVisible(true);
+        ed->state().selectPage(5);
+        juce::MessageManager::getInstance()->runDispatchLoopUntil(300);
+        const auto img = ed->createComponentSnapshot(ed->getLocalBounds());
+        CHECK(img.isValid());
+        if (shots != juce::File()) {
+            juce::FileOutputStream out(shots.getChildFile("7_plugins.png"));
+            out.setPosition(0); out.truncate();
+            juce::PNGImageFormat().writeImageToStream(img, out);
+        }
+        ed.reset();
+        host.unload(0);
+    }
     std::printf("\n%d checks, %d failed\n", checks, failures);
     return failures == 0 ? 0 : 1;
 }

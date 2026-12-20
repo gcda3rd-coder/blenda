@@ -76,3 +76,12 @@ and level-matched by `Tools/presets/level_presets.py`; the MPC edition is built 
 
 Code: GNU AGPL v3 or later (see LICENSE). JUCE 9 is used under its AGPLv3 option. Samples: CC0 (public domain),
 see the library's CREDITS.md. dr_flac: public domain. Akai MPC Plugin SDK framework: MIT.
+
+## Your own VST3 instruments (desktop)
+
+The **PLUGINS** page lets any of the four layers use one of your own VST3 instruments instead of Blenda's
+sound. Press **Scan for plugins** (it searches the standard VST3 folders; **Add folder...** for others), then
+**Choose plugin...** on a layer. **Open window** shows the plugin's own interface. The layer's key range,
+transpose, arpeggiator, EQ, effects, volume and pan still apply, and the plugin with its settings is saved in
+your session. A session whose plugin is not installed shows it as missing and keeps it when saved again.
+Desktop only (the MPC edition cannot load other plugins). NKS presets are not read.

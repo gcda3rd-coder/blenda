@@ -3,6 +3,8 @@
 // Free software under the GNU Affero General Public License v3 or later; see LICENSE.
 #include "Pages.h"
 
+#include <map>
+
 #include "blenda/engine/Engines.h"
 
 namespace blenda::desktop {
@@ -551,6 +553,179 @@ void EffectsPage::paint(juce::Graphics& g) {
         section(g, r.removeFromTop(100), "Layer " + juce::String(st_.layer + 1) + " effect " + juce::String(s + 1) + (s == 0 ? "  (in series: 1 > 2 > 3)" : ""), col);
         r.removeFromTop(8);
     }
+}
+
+} // namespace blenda::desktop
+
+// ============================================================ PLUGINS
+namespace blenda::desktop {
+
+namespace {
+class PluginWindow final : public juce::DocumentWindow {
+public:
+    PluginWindow(const juce::String& title, juce::AudioProcessorEditor* ed, std::function<void()> onClose)
+        : juce::DocumentWindow(title, theme::panel, juce::DocumentWindow::closeButton | juce::DocumentWindow::minimiseButton),
+          onClose_(std::move(onClose)) {
+        setUsingNativeTitleBar(true);
+        setContentOwned(ed, true);
+        setResizable(ed->isResizable(), false);
+        centreWithSize(getWidth(), getHeight());
+        setVisible(true);
+    }
+    void closeButtonPressed() override { if (onClose_) juce::MessageManager::callAsync(onClose_); }
+
+private:
+    std::function<void()> onClose_;
+};
+} // namespace
+
+PluginsPage::PluginsPage(BlendaProcessor& p, EditorState& s) : Page(p, s) {
+    for (int l = 0; l < 4; ++l) {
+        auto& r = rows_[size_t(l)];
+        r.name.setColour(juce::Label::textColourId, theme::text);
+        r.name.setFont(juce::FontOptions(15.f));
+        r.pick.onClick = [this, l] { choose(l); };
+        r.open.onClick = [this, l] { openWindow(l); };
+        r.remove.onClick = [this, l] { closeWindow(l); proc_.pluginHost().unload(l); };
+        for (juce::Component* c : std::initializer_list<juce::Component*> { &r.name, &r.pick, &r.open, &r.remove }) addAndMakeVisible(c);
+    }
+    scan_.onClick = [this] {
+        proc_.pluginHost().startScan([safe = juce::Component::SafePointer<PluginsPage>(this)] { if (safe) safe->rebuild(); });
+        startTimerHz(4);
+        rebuild();
+    };
+    addFolder_.onClick = [this] {
+        chooser_ = std::make_unique<juce::FileChooser>("Folder with VST3 plugins", juce::File(), "");
+        chooser_->launchAsync(juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectDirectories,
+                              [this](const juce::FileChooser& fc) {
+                                  if (fc.getResult().isDirectory()) proc_.pluginHost().addFolder(fc.getResult());
+                                  rebuild();
+                              });
+    };
+    for (juce::Component* c : std::initializer_list<juce::Component*> { &scan_, &addFolder_, &status_, &folders_ }) addAndMakeVisible(c);
+    proc_.pluginHost().beforeRemove = [this](int l) { closeWindow(l); };   // never leave a window on a closed plugin
+    proc_.pluginHost().onChanged = [safe = juce::Component::SafePointer<PluginsPage>(this)] {
+        juce::MessageManager::callAsync([safe] { if (safe) safe->rebuild(); });
+    };
+    status_.setColour(juce::Label::textColourId, theme::textDim);
+    folders_.setColour(juce::Label::textColourId, theme::textDim);
+    folders_.setFont(juce::FontOptions(12.f));
+    folders_.setJustificationType(juce::Justification::topLeft);
+    rebuild();
+}
+
+PluginsPage::~PluginsPage() {
+    stopTimer();
+    proc_.pluginHost().beforeRemove = nullptr;
+    proc_.pluginHost().onChanged = nullptr;
+    for (int l = 0; l < 4; ++l) windows_[size_t(l)].reset();
+}
+
+void PluginsPage::timerCallback() {
+    status_.setText(proc_.pluginHost().scanStatus(), juce::dontSendNotification);
+    if (!proc_.pluginHost().scanning()) { stopTimer(); rebuild(); }
+}
+
+void PluginsPage::refresh() {}
+
+void PluginsPage::rebuild() {
+    auto& host = proc_.pluginHost();
+    const int count = host.instruments().size();
+    for (int l = 0; l < 4; ++l) {
+        auto& r = rows_[size_t(l)];
+        auto* h = host.hosted(l);
+        r.name.setText(h ? h->description().name + "  (" + h->description().manufacturerName + ")"
+                         : host.missing(l).isNotEmpty() ? "Not installed on this computer: " + host.missing(l)
+                                                        : juce::String("Blenda sound"),
+                       juce::dontSendNotification);
+        r.open.setEnabled(h != nullptr && h->plugin().hasEditor());
+        r.remove.setEnabled(h != nullptr || host.missing(l).isNotEmpty());
+        r.pick.setEnabled(count > 0);
+        if (!h) windows_[size_t(l)].reset();
+    }
+    scan_.setEnabled(!host.scanning());
+    if (!host.scanning())
+        status_.setText(host.scanStatus().isNotEmpty() ? host.scanStatus()
+                        : count > 0 ? juce::String(count) + " instrument(s) found. Scan again after installing new plugins."
+                                    : juce::String("Press Scan for plugins to find your VST3 instruments."),
+                        juce::dontSendNotification);
+    folders_.setText("Searched folders:\n" + host.searchFolders().joinIntoString("\n"), juce::dontSendNotification);
+    repaint();
+}
+
+void PluginsPage::choose(int layer) {
+    auto list = proc_.pluginHost().instruments();
+    juce::PopupMenu menu;
+    std::map<juce::String, juce::PopupMenu> byMaker;
+    for (int i = 0; i < list.size(); ++i)
+        byMaker[list[i].manufacturerName.isNotEmpty() ? list[i].manufacturerName : juce::String("Other")].addItem(i + 1, list[i].name);
+    for (auto& [maker, sub] : byMaker) menu.addSubMenu(maker, sub);
+    menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(&rows_[size_t(layer)].pick),
+                       [this, layer, list](int result) {
+                           if (result <= 0) return;
+                           closeWindow(layer);
+                           juce::String error;
+                           if (!proc_.pluginHost().load(layer, list[result - 1], error))
+                               juce::AlertWindow::showMessageBoxAsync(juce::MessageBoxIconType::WarningIcon, "Could not load the plugin", error);
+                           rebuild();
+                           if (proc_.onPresetChanged) proc_.onPresetChanged();   // layer names and pictures
+                       });
+}
+
+void PluginsPage::openWindow(int layer) {
+    auto* h = proc_.pluginHost().hosted(layer);
+    if (!h || !h->plugin().hasEditor()) return;
+    if (auto& w = windows_[size_t(layer)]) { w->toFront(true); return; }
+    auto* ed = h->plugin().createEditorIfNeeded();
+    if (!ed) return;
+    windows_[size_t(layer)] = std::make_unique<PluginWindow>("Layer " + juce::String(layer + 1) + ": " + h->description().name, ed,
+                                                             [safe = juce::Component::SafePointer<PluginsPage>(this), layer] {
+                                                                 if (safe) safe->closeWindow(layer);
+                                                             });
+}
+
+void PluginsPage::closeWindow(int layer) { windows_[size_t(layer)].reset(); }
+
+void PluginsPage::resized() {
+    auto r = getLocalBounds().reduced(16);
+    r.removeFromTop(30);
+    for (int l = 0; l < 4; ++l) {
+        auto row = r.removeFromTop(64).reduced(0, 6);
+        row.removeFromLeft(14);
+        auto& rw = rows_[size_t(l)];
+        auto buttons = row.removeFromRight(390);
+        rw.remove.setBounds(buttons.removeFromRight(130).reduced(3, 10));
+        rw.open.setBounds(buttons.removeFromRight(120).reduced(3, 10));
+        rw.pick.setBounds(buttons.removeFromRight(140).reduced(3, 10));
+        rw.name.setBounds(row.withTrimmedLeft(70));
+    }
+    r.removeFromTop(14);
+    auto bar = r.removeFromTop(34);
+    scan_.setBounds(bar.removeFromLeft(160).reduced(2));
+    addFolder_.setBounds(bar.removeFromLeft(130).reduced(2));
+    status_.setBounds(bar.reduced(8, 0));
+    folders_.setBounds(r.reduced(2, 8));
+}
+
+void PluginsPage::paint(juce::Graphics& g) {
+    auto r = getLocalBounds().reduced(16);
+    g.setColour(theme::text);
+    g.setFont(juce::FontOptions(16.f, juce::Font::bold));
+    g.drawText("YOUR VST3 INSTRUMENTS", r.removeFromTop(30), juce::Justification::centredLeft);
+    for (int l = 0; l < 4; ++l) {
+        auto row = r.removeFromTop(64).reduced(0, 6);
+        theme::drawPanel(g, row.toFloat(), theme::panelHi);
+        g.setColour(theme::layerColour(l));
+        g.fillRoundedRectangle(row.removeFromLeft(6).toFloat(), 3.f);
+        g.setFont(juce::FontOptions(13.f, juce::Font::bold));
+        g.drawText("LAYER " + juce::String(l + 1), row.withTrimmedLeft(16).removeFromLeft(70), juce::Justification::centredLeft);
+    }
+    g.setColour(theme::textDim);
+    g.setFont(juce::FontOptions(12.f));
+    auto note = getLocalBounds().reduced(16).removeFromBottom(40);
+    g.drawFittedText("A plugin replaces the layer's Blenda sound. The layer's key range, transpose, arpeggiator, EQ, effects, volume "
+                     "and pan still apply. Plugins and their settings are saved with your session. Desktop only.",
+                     note, juce::Justification::bottomLeft, 2);
 }
 
 } // namespace blenda::desktop

@@ -12,6 +12,7 @@
 #include <juce_audio_utils/juce_audio_utils.h>
 
 #include "BlendaParameter.h"
+#include "PluginHost.h"
 #include "PresetLibrary.h"
 #include "blenda/engine/Preset.h"
 #include "blenda/engine/SampleBank.h"
@@ -69,6 +70,7 @@ public:
     void setLibraryFolder(const juce::File& dir);   // rescans (processing briefly suspended)
     static juce::File defaultLibraryFolder();
     double hostTempo() const noexcept { return hostTempo_.load(std::memory_order_relaxed); }
+    PluginHost& pluginHost() noexcept { return *host_; }   // your VST3 instruments as layer sources
 
     std::function<void()> onPresetChanged;   // the editor refreshes names, macros, pictures
 
@@ -93,6 +95,7 @@ private:
     juce::String layerCategory_[params::kNumLayers];
     std::atomic<double> hostTempo_ { 120.0 };
     bool prepared_ = false;
+    std::unique_ptr<PluginHost> host_;   // declared after synth_: closed first
 };
 
 } // namespace blenda::desktop

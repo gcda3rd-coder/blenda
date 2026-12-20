@@ -3,7 +3,7 @@
 // Free software under the GNU Affero General Public License v3 or later; see LICENSE.
 //
 // The window: top bar; layers and layer settings on the left; page tabs (SOUNDS, INSTRUMENT, MIX, SEQUENCE,
-// EFFECTS) in the centre; the instrument browser on the right; eight sound controls and the keyboard below.
+// EFFECTS, PLUGINS) in the centre; the instrument browser on the right; eight sound controls and the keyboard below.
 // Designed at 1200 x 800 and scaled as the window is resized.
 #pragma once
 
@@ -43,6 +43,7 @@ private:
     MixPage mix_;
     SequencePage sequence_;
     EffectsPage effects_;
+    PluginsPage plugins_;
     juce::OwnedArray<juce::TextButton> tabs_;
     juce::TooltipWindow tooltips_ { this, 600 };
     int shownPage_ = -1;

@@ -267,3 +267,41 @@ TEST(arpeggiator_plays_patterns_in_time) {
     std::printf("    host sync: first arp note at %.3f s (next 1/8 at 0.200 s)\n", firstSound / SR);
     CHECK(firstSound > 0 && std::fabs(firstSound / SR - 0.2) < 0.003);
 }
+
+namespace {
+// A stand-in for a hosted plugin: records what it receives and outputs a steady level while notes are held.
+struct FakeExternal final : engine::ExternalSource {
+    std::vector<int> ons, offs;
+    std::vector<std::pair<int, float>> ccs;
+    float bend = 0.f;
+    int held = 0, allOff = 0;
+    void noteOn(int n, float) noexcept override { ons.push_back(n); ++held; }
+    void noteOff(int n) noexcept override { offs.push_back(n); held = std::max(0, held - 1); }
+    void controller(int cc, float v) noexcept override { ccs.push_back({ cc, v }); }
+    void pitchBend(float b) noexcept override { bend = b; }
+    void allNotesOff() noexcept override { ++allOff; held = 0; }
+    void render(float* L, float* R, int n) noexcept override {
+        for (int i = 0; i < n; ++i) { L[i] += held ? 0.25f : 0.f; R[i] += held ? 0.25f : 0.f; }
+    }
+};
+}
+
+TEST(external_instrument_replaces_a_layers_voices) {
+    auto s = bench();
+    auto& p = s->params();
+    p.setLayer(0, On, 1.f);
+    p.setLayer(0, KeyLo, 60.f);       // zone: from C4 up
+    p.setLayer(0, Transpose, -12.f);  // an octave down
+    FakeExternal ext;
+    s->setExternal(0, &ext);
+    CHECK(s->external(0) == &ext);
+    std::vector<float> L, R;
+    play(*s, Script().on(0.0, 64).on(0.0, 40).off(0.3, 64), 0.6, L, R);
+    CHECK(ext.ons.size() == 1 && ext.ons[0] == 52);      // the zone kept note 40 out; transposed down
+    CHECK(ext.offs.size() == 1 && ext.offs[0] == 52);    // the note off follows the transposed note
+    CHECK(rms(L, 4800, 9600) > 0.01);                    // its sound comes through the layer (FX, volume, pan)
+    CHECK(s->activeVoices(0) == 0);                      // Blenda's own voices stay silent
+    s->setExternal(0, nullptr);
+    CHECK(s->external(0) == nullptr);
+    CHECK(ext.allOff >= 1);                              // removing it stops its notes
+}

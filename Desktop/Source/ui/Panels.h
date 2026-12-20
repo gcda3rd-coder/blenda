@@ -14,7 +14,7 @@ namespace blenda::desktop {
 // What the interface is looking at (shared by every panel).
 struct EditorState : juce::ChangeBroadcaster {
     int layer = 0;   // selected layer
-    int page = 0;    // 0 sounds, 1 instrument, 2 mix, 3 sequence, 4 effects
+    int page = 0;    // 0 sounds, 1 instrument, 2 mix, 3 sequence, 4 effects, 5 plugins
     void selectLayer(int l) { if (l != layer) { layer = l; sendChangeMessage(); } }
     void selectPage(int p) { if (p != page) { page = p; sendChangeMessage(); } }
 };
