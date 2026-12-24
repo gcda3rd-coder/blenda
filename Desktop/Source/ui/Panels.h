@@ -46,7 +46,6 @@ private:
     EditorState& st_;
     Knob master_ { "MAIN VOLUME" };
     juce::TextButton prev_ { "<" }, next_ { ">" }, save_ { "SAVE" }, init_ { "INIT" }, library_ { "LIBRARY" };
-    juce::HyperlinkButton support_ { "Support Blenda", juce::URL("https://buymeacoffee.com/gcda3rd") };
     juce::Rectangle<int> presetArea_, bpmArea_;
 };
 

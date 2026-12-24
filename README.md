@@ -72,12 +72,6 @@ and level-matched by `Tools/presets/level_presets.py`; the MPC edition is built 
   1-4096, presets, automation of all 492 parameters, session save/restore, editor, two instances).
 - MPC: the SDK's simulator (19 checks) and all 500 sounds rendered.
 
-## Support Blenda
-
-Blenda is free. If it helps your music, you can support its development at
-**[buymeacoffee.com/gcda3rd](https://buymeacoffee.com/gcda3rd)**. Donations are optional and never unlock
-anything: every feature stays free for everyone.
-
 ## Licences
 
 Code: GNU AGPL v3 or later (see LICENSE). JUCE 9 is used under its AGPLv3 option. Samples: CC0 (public domain),
