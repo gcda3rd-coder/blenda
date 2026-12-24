@@ -28,7 +28,8 @@ BlendaEditor::BlendaEditor(BlendaProcessor& p)
     }
     state_.addChangeListener(this);
     proc_.onPresetChanged = [this] {
-        juce::MessageManager::callAsync([safe = juce::Component::SafePointer<BlendaEditor>(this)] {
+        juce::Component::SafePointer<BlendaEditor> safe(this);   // made outside the inner lambda (MSVC can't init-capture `this` there)
+        juce::MessageManager::callAsync([safe] {
             if (!safe) return;
             safe->top_.refresh();
             safe->macros_.refresh();

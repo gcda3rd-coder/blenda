@@ -590,7 +590,8 @@ PluginsPage::PluginsPage(BlendaProcessor& p, EditorState& s) : Page(p, s) {
         for (juce::Component* c : std::initializer_list<juce::Component*> { &r.name, &r.pick, &r.open, &r.remove }) addAndMakeVisible(c);
     }
     scan_.onClick = [this] {
-        proc_.pluginHost().startScan([safe = juce::Component::SafePointer<PluginsPage>(this)] { if (safe) safe->rebuild(); });
+        juce::Component::SafePointer<PluginsPage> safe(this);   // made outside the inner lambda (MSVC can't init-capture `this` there)
+        proc_.pluginHost().startScan([safe] { if (safe) safe->rebuild(); });
         startTimerHz(4);
         rebuild();
     };
