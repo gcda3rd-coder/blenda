@@ -178,11 +178,18 @@ void LayerList::Strip::paint(juce::Graphics& g) {
                            && ps.layer(index, Volume) == params::kLayerDefs[Volume].defaultValue;
     g.setColour(on ? theme::text : theme::textDim);
     g.setFont(theme::font(13.5f, true));
-    g.drawText(untouched ? juce::String("Empty layer") : proc.layerTitle(index), 70, 22, getWidth() - 80, 18, juce::Justification::centredLeft, true);
+    g.drawText(untouched ? juce::String("Empty layer") : proc.layerName(index), 70, 22, getWidth() - 80, 18, juce::Justification::centredLeft, true);
     g.setColour(theme::textDim);
     g.setFont(theme::font(11.f));
-    juce::String sub = untouched ? juce::String("load an instrument from the right") : proc.layerCategory(index) + (on ? "" : "  (off)");
+    // under the sound's name: what it plays (instrument / engine) when that differs, else its category
+    const auto plays = proc.layerTitle(index);
+    juce::String sub = untouched ? juce::String("load an instrument from the right")
+                                 : (plays != proc.layerName(index) ? plays : proc.layerCategory(index)) + (on ? "" : "  (off)");
     if (proc.layerLoading(index)) sub = "loading...";
+    if (!untouched && proc.bank().numInstruments() == 0 && int(ps.layer(index, params::Engine) + 0.5f) == engine::kSample) {
+        g.setColour(theme::accent);   // a sampled instrument with no library installed is silent: say why
+        sub = "Sound library not found: click LIBRARY (top right)";
+    }
     else if (proc.synth().params().layer(index, ArpOn) > 0.5f) sub << "  |  SEQ";
     g.drawText(sub, 70, 40, getWidth() - 80, 16, juce::Justification::centredLeft, true);
     // activity: playing voices

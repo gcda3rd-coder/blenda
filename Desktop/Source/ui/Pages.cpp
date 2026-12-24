@@ -349,7 +349,7 @@ void InstrumentPage::paint(juce::Graphics& g) {
     g.drawText("LAYER " + juce::String(l + 1), names.removeFromTop(26).withTrimmedTop(8), juce::Justification::centredLeft);
     g.setColour(theme::text);
     g.setFont(theme::font(17.f, true));
-    g.drawText(proc_.layerTitle(l), names.removeFromTop(26), juce::Justification::centredLeft, true);
+    g.drawText(proc_.layerName(l), names.removeFromTop(26), juce::Justification::centredLeft, true);
     g.setColour(theme::textDim);
     g.setFont(theme::font(10.5f));
     g.drawText("SOURCE", head.reduced(4, 4).withTrimmedLeft(134).removeFromTop(14), juce::Justification::centredLeft);
@@ -437,7 +437,7 @@ void MixPage::paint(juce::Graphics& g) {
         g.setColour(theme::layerColour(l));
         g.fillRoundedRectangle(c.removeFromTop(4).toFloat(), 2.f);
         g.setFont(theme::font(11.5f, true));
-        g.drawText("LAYER " + juce::String(l + 1) + "  " + proc_.layerTitle(l), c.removeFromTop(20).reduced(6, 0), juce::Justification::centredLeft, true);
+        g.drawText("LAYER " + juce::String(l + 1) + "  " + proc_.layerName(l), c.removeFromTop(20).reduced(6, 0), juce::Justification::centredLeft, true);
     }
     auto m = master.reduced(3, 0);
     theme::drawPanel(g, m.toFloat(), theme::panelHi);

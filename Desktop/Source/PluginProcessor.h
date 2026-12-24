@@ -67,7 +67,8 @@ public:
     juce::String presetCategory() const { return presetCategory_; }
     juce::String macroName(int m) const { return macroNames_[m]; }
     juce::String layerCategory(int layer) const { return layerCategory_[layer]; }   // for the layer's picture
-    juce::String layerTitle(int layer) const;                                       // instrument or preset name
+    juce::String layerTitle(int layer) const;                                       // the instrument / engine it plays
+    juce::String layerName(int layer) const;   // the sound loaded into the slot (preset name), else layerTitle
     bool layerLoading(int layer) const;                                             // sample instrument not ready
 
     juce::File libraryFolder() const { return libraryFolder_; }
@@ -109,6 +110,9 @@ private:
     juce::String presetName_ { "Init" }, presetCategory_ { "Oscillators" };
     juce::String macroNames_[engine::Synth::kMacros];
     juce::String layerCategory_[params::kNumLayers];
+    juce::String layerSound_[params::kNumLayers];      // name of the sound loaded into each slot
+    int layerSoundKey_[params::kNumLayers] = {};       // engine*1000+source when it was loaded (changed = edited)
+    void nameLayer(int layer, const juce::String& name);
     std::atomic<double> hostTempo_ { 120.0 };
     bool prepared_ = false;
     std::unique_ptr<PluginHost> host_;   // declared after synth_: closed first

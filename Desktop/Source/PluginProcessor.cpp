@@ -17,6 +17,10 @@ juce::File BlendaProcessor::defaultLibraryFolder() {
     const auto docs = home.getChildFile("Library");
     if (docs.isDirectory()) return docs;
     if (home.getChildFile("Blenda Library").isDirectory()) return home.getChildFile("Blenda Library");   // as unzipped
+    // unzipped one or two folders deeper (Windows "Extract All" adds a folder): Documents/Blenda/*/Blenda Library
+    for (const auto& d : home.findChildFiles(juce::File::findDirectories, false))
+        for (const auto& lib : { d.getChildFile("Blenda Library"), d.getChildFile("Blenda").getChildFile("Blenda Library") })
+            if (lib.isDirectory()) return lib;
     const auto here = juce::File::getSpecialLocation(juce::File::currentExecutableFile).getParentDirectory();
     for (auto d = here; d.exists() && d != d.getParentDirectory(); d = d.getParentDirectory())
         if (d.getChildFile("Blenda Library").isDirectory()) return d.getChildFile("Blenda Library");
@@ -196,6 +200,7 @@ void BlendaProcessor::afterLoad(const Preset& p, int index, bool waitForSamples)
     for (int m = 0; m < engine::Synth::kMacros; ++m)
         macroNames_[m] = p.macroNames[m].empty() ? engine::defaultMacroName(m) : p.macroNames[m].c_str();
     for (int l = 0; l < kNumLayers; ++l) layerCategory_[l] = p.category;
+    for (int l = 0; l < kNumLayers; ++l) nameLayer(l, synth_.params().layer(l, On) > 0.5f ? juce::String(p.name) : juce::String());
     for (int l = 0; l < kNumLayers; ++l) {   // a sample layer shows its instrument's own picture
         const int eng = int(synth_.params().layer(l, params::Engine) + 0.5f);
         const int src = int(synth_.params().layer(l, Source) + 0.5f);
@@ -220,6 +225,7 @@ void BlendaProcessor::loadPresetIntoLayer(int index, int layer) {
     const Preset& p = presets_[index].preset;
     p.applyLayer(synth_, bank_.get(), 0, layer, nullptr, false);
     layerCategory_[layer] = p.category;
+    nameLayer(layer, p.name);
     const int eng = int(synth_.params().layer(layer, params::Engine) + 0.5f), src = int(synth_.params().layer(layer, Source) + 0.5f);
     if (eng == engine::kSample && src < bank_->numInstruments()) layerCategory_[layer] = bank_->instrument(src).category.c_str();
     presetName_ = presetName_.endsWith(" *") ? presetName_ : presetName_ + " *";   // edited
@@ -257,6 +263,18 @@ int BlendaProcessor::getNumPrograms() { return std::max(1, presets_.size()); }
 void BlendaProcessor::setCurrentProgram(int index) { loadPreset(index); }
 const juce::String BlendaProcessor::getProgramName(int index) {
     return index >= 0 && index < presets_.size() ? juce::String(presets_[index].preset.name) : juce::String("Init");
+}
+
+void BlendaProcessor::nameLayer(int l, const juce::String& name) {
+    layerSound_[l] = name;
+    layerSoundKey_[l] = int(synth_.params().layer(l, params::Engine) + 0.5f) * 1000 + int(synth_.params().layer(l, Source) + 0.5f);
+}
+
+juce::String BlendaProcessor::layerName(int layer) const {
+    if (host_->hosted(layer) || host_->missing(layer).isNotEmpty()) return layerTitle(layer);
+    const int key = int(synth_.params().layer(layer, params::Engine) + 0.5f) * 1000 + int(synth_.params().layer(layer, Source) + 0.5f);
+    // once the instrument itself is changed on the INSTRUMENT page, the slot shows what it plays now
+    return layerSound_[layer].isNotEmpty() && key == layerSoundKey_[layer] ? layerSound_[layer] : layerTitle(layer);
 }
 
 juce::String BlendaProcessor::layerTitle(int layer) const {
@@ -333,6 +351,9 @@ void BlendaProcessor::getStateInformation(juce::MemoryBlock& dest) {
     juce::String layers;
     for (int l = 0; l < kNumLayers; ++l) layers << layerCategory_[l] << (l + 1 < kNumLayers ? "|" : "");
     root->setProperty("layerCategories", layers);
+    juce::String names;
+    for (int l = 0; l < kNumLayers; ++l) names << layerSound_[l] << "~" << layerSoundKey_[l] << (l + 1 < kNumLayers ? "|" : "");
+    root->setProperty("layerSounds", names);
     if (auto hosted = host_->saveState(); hosted->getNumChildElements() > 0)
         root->setProperty("hosted", hosted->toString(juce::XmlElement::TextFormat().singleLine().withoutHeader()));
     const juce::String json = juce::JSON::toString(juce::var(root.get()), true);
@@ -349,6 +370,12 @@ void BlendaProcessor::setStateInformation(const void* data, int size) {
     juce::StringArray cats;
     cats.addTokens(v.getProperty("layerCategories", "").toString(), "|", "");
     for (int l = 0; l < kNumLayers && l < cats.size(); ++l) layerCategory_[l] = cats[l];
+    juce::StringArray names;
+    names.addTokens(v.getProperty("layerSounds", "").toString(), "|", "");
+    for (int l = 0; l < kNumLayers && l < names.size(); ++l) {
+        layerSound_[l] = names[l].upToLastOccurrenceOf("~", false, false);
+        layerSoundKey_[l] = names[l].fromLastOccurrenceOf("~", false, false).getIntValue();
+    }
     const auto hosted = juce::parseXML(v.getProperty("hosted", "").toString());
     host_->restoreState(hosted.get());
     if (onPresetChanged) onPresetChanged();

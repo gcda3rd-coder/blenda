@@ -95,6 +95,9 @@ int main(int argc, char** argv) {
         waitForLoads(p);
         CHECK(p.layerTitle(0) == t0);
         CHECK(p.layerTitle(1) != t0);
+        // the slots show the names of the sounds loaded into them
+        CHECK(p.layerName(0) == juce::String(p.presets()[piano].preset.name));
+        CHECK(p.layerName(1) == juce::String(p.presets()[guitar].preset.name));
         CHECK(p.synth().params().layer(0, params::On) > 0.5f && p.synth().params().layer(1, params::On) > 0.5f);
     }
     // user preset save
