@@ -60,6 +60,16 @@ bool BlendaProcessor::isBusesLayoutSupported(const BusesLayout& layouts) const {
 
 void BlendaProcessor::prepareToPlay(double sampleRate, int samplesPerBlock) {
     synth_.prepare(sampleRate, std::max(32, samplesPerBlock));
+    {
+        const juce::SpinLock::ScopedLockType sl(previewLock_);
+        preview_.prepare(sampleRate, std::max(32, samplesPerBlock));
+        preview_.setSampleBank(bank_.get());
+        previewL_.assign(size_t(std::max(32, samplesPerBlock)), 0.f);
+        previewR_.assign(size_t(std::max(32, samplesPerBlock)), 0.f);
+        previewOn_.reserve(16);
+        previewOff_.reserve(16);
+        previewActive_ = false;
+    }
     host_->prepare(sampleRate, std::max(32, samplesPerBlock));
     keyboard_.reset();
     prepared_ = true;
@@ -102,8 +112,80 @@ void BlendaProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiB
             for (int i = 0; i < m; ++i) L[done + i] = 0.5f * (L[done + i] + tmp[i]);
         }
     }
+    renderPreview(L, R, n);
     for (int c = 2; c < buffer.getNumChannels(); ++c) buffer.clear(c, 0, n);
     midi.clear();
+}
+
+void BlendaProcessor::renderPreview(float* L, float* R, int n) noexcept {
+    if (previewStop_.exchange(false) && previewActive_) {
+        const juce::SpinLock::ScopedTryLockType tl(previewLock_);
+        if (tl.isLocked()) preview_.stopAllVoices();
+        previewActive_ = false;
+    }
+    const bool start = previewStart_.load(std::memory_order_acquire);
+    if (!start && !previewActive_) return;
+    const juce::SpinLock::ScopedTryLockType tl(previewLock_);
+    if (!tl.isLocked() || n > int(previewL_.size())) return;   // a sound is being loaded: skip this block
+    const engine::MidiEvent* ev = nullptr;
+    int nev = 0;
+    if (previewStart_.exchange(false)) {
+        preview_.stopAllVoices();
+        previewActive_ = true;
+        previewPos_ = 0;
+        ev = previewOn_.data();
+        nev = int(previewOn_.size());
+    }
+    engine::MidiEvent offs[16];
+    if (previewPos_ < previewLen_ && previewPos_ + n >= previewLen_ && !ev) {   // release the notes
+        nev = std::min(16, int(previewOff_.size()));
+        for (int k = 0; k < nev; ++k) { offs[k] = previewOff_[size_t(k)]; offs[k].offset = std::clamp(previewLen_ - previewPos_, 0, n - 1); }
+        ev = offs;
+    }
+    preview_.process(previewL_.data(), previewR_.data(), n, ev, nev, hostTempo_.load(std::memory_order_relaxed));
+    constexpr float kGain = 0.7f;
+    for (int i = 0; i < n; ++i) {
+        L[i] += kGain * previewL_[size_t(i)];
+        if (R) R[i] += kGain * previewR_[size_t(i)];
+    }
+    previewPos_ += n;
+    if (previewPos_ > previewLen_ + previewTail_) { preview_.stopAllVoices(); previewActive_ = false; }
+}
+
+void BlendaProcessor::previewPreset(int index, bool wholeSound) {
+    if (!prepared_ || index < 0 || index >= presets_.size()) return;
+    const Preset& p = presets_[index].preset;
+    const juce::String cat(p.category);
+    const double sr = getSampleRate() > 0 ? getSampleRate() : 48000.0;
+    {
+        const juce::SpinLock::ScopedLockType sl(previewLock_);
+        previewStart_.store(false);
+        if (wholeSound) p.apply(preview_, bank_.get(), nullptr, false);
+        else {
+            p.applyLayer(preview_, bank_.get(), 0, 0, nullptr, false);
+            for (int l = 1; l < kNumLayers; ++l) preview_.params().setLayer(l, On, 0.f);
+        }
+        preview_.params().setLayer(0, On, 1.f);
+        // what to play: drums a short pattern of hits, bass a low note, leads / plucks a short line, else a chord
+        previewOn_.clear();
+        previewOff_.clear();
+        auto note = [&](int key, int vel) {
+            previewOn_.push_back({ 0, uint8_t(0x90), uint8_t(key), uint8_t(vel) });
+            previewOff_.push_back({ 0, uint8_t(0x80), uint8_t(key), uint8_t(0) });
+        };
+        const juce::String c = cat.toLowerCase();
+        if (c.contains("drum") || c.contains("perc")) { note(36, 110); note(42, 90); note(38, 100); }
+        else if (c.contains("bass")) note(36, 105);
+        else if (c.contains("lead") || c.contains("pluck") || c.contains("bell") || c.contains("mallet")) { note(72, 100); note(79, 90); }
+        else { note(60, 95); note(64, 90); note(67, 90); }
+        previewLen_ = int(sr * (c.contains("pad") || c.contains("string") || c.contains("choir") ? 1.6 : 1.0));
+        previewTail_ = int(sr * 1.2);
+    }
+    // sample instruments are loaded in the background; the preview starts as soon as they are ready
+    loader_.addJob([this] {
+        engine::loadInstrumentsInUse(preview_, *bank_);
+        previewStart_.store(true, std::memory_order_release);
+    });
 }
 
 // ---------------------------------------------------------------- presets

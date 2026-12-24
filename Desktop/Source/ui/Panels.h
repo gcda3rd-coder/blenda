@@ -14,12 +14,21 @@ namespace blenda::desktop {
 // What the interface is looking at (shared by every panel).
 struct EditorState : juce::ChangeBroadcaster {
     int layer = 0;   // selected layer
+    bool wholeSound = false;   // SOUNDS page: load a sound into the selected layer (default) or replace all layers
+    bool preview = true;       // play a short preview when a sound is clicked or scrolled to
     int page = 0;    // 0 sounds, 1 instrument, 2 mix, 3 sequence, 4 effects, 5 plugins
     void selectLayer(int l) { if (l != layer) { layer = l; sendChangeMessage(); } }
     void selectPage(int p) { if (p != page) { page = p; sendChangeMessage(); } }
 };
 
 juce::Image artImage(const juce::String& resourceName);   // cached instrument picture
+
+// Drag-and-drop of sounds onto layer slots: "blenda-sound:<library index>".
+inline juce::var soundDragDescription(int libraryIndex) { return "blenda-sound:" + juce::String(libraryIndex); }
+inline int soundFromDrag(const juce::var& d) {
+    const auto s = d.toString();
+    return s.startsWith("blenda-sound:") ? s.fromFirstOccurrenceOf(":", false, false).getIntValue() : -1;
+}
 
 class TopBar final : public juce::Component {
 public:
@@ -49,14 +58,19 @@ public:
     void paint(juce::Graphics&) override;
 
 private:
-    struct Strip final : juce::Component {
+    struct Strip final : juce::Component, juce::DragAndDropTarget {
         Strip(LayerList& o, int i);
         void paint(juce::Graphics&) override;
         void resized() override;
         void mouseUp(const juce::MouseEvent&) override;
+        bool isInterestedInDragSource(const SourceDetails& d) override { return soundFromDrag(d.description) >= 0; }
+        void itemDragEnter(const SourceDetails&) override { dropHover = true; repaint(); }
+        void itemDragExit(const SourceDetails&) override { dropHover = false; repaint(); }
+        void itemDropped(const SourceDetails& d) override;
         LayerList& owner;
         const int index;
         Toggle power { "" };
+        bool dropHover = false;
     };
     void changeListenerCallback(juce::ChangeBroadcaster*) override { repaint(); for (auto& s : strips_) s->repaint(); }
     BlendaProcessor& proc_;
@@ -93,6 +107,8 @@ private:
     void paintListBoxItem(int row, juce::Graphics&, int w, int h, bool selected) override;
     void listBoxItemClicked(int row, const juce::MouseEvent&) override;
     void listBoxItemDoubleClicked(int row, const juce::MouseEvent&) override;
+    void selectedRowsChanged(int lastRowSelected) override;
+    juce::var getDragSourceDescription(const juce::SparseSet<int>& rows) override;
     void rebuild();
     BlendaProcessor& proc_;
     EditorState& st_;

@@ -42,14 +42,44 @@ const char* const kFxLabels[][3] = {
 SoundsPage::SoundsPage(BlendaProcessor& p, EditorState& s) : Page(p, s) {
     list_.setRowHeight(30);
     addAndMakeVisible(list_);
+    whole_.setTooltip("Off: a sound goes into the selected layer slot and the other slots are kept. "
+                      "On: the sound replaces all four layers.");
+    whole_.onClick = [this] { st_.wholeSound = whole_.getToggleState(); rebind(); };
+    preview_.setTooltip("Play a short preview when you click a sound or move through the list with the arrow keys");
+    preview_.setToggleState(true, juce::dontSendNotification);
+    preview_.onClick = [this] { st_.preview = preview_.getToggleState(); if (!st_.preview) proc_.stopPreview(); };
+    target_.setFont(theme::font(11.f, true));
+    target_.setJustificationType(juce::Justification::centredLeft);
+    for (auto* c : { (juce::Component*) &whole_, (juce::Component*) &preview_, (juce::Component*) &target_ }) addAndMakeVisible(*c);
     showCategory("Pianos");
+    rebind();
+}
+
+void SoundsPage::rebind() {
+    whole_.setToggleState(st_.wholeSound, juce::dontSendNotification);
+    target_.setText(st_.wholeSound ? "Click loads the whole sound (all layers)"
+                                   : "Click loads into layer " + juce::String(st_.layer + 1) + "  ·  or drag a sound onto any layer",
+                    juce::dontSendNotification);
+    target_.setColour(juce::Label::textColourId, st_.wholeSound ? theme::accent : theme::layerColour(st_.layer));
+}
+
+void SoundsPage::selectedRowsChanged(int row) {
+    if (suppressPreview_ || !st_.preview || row < 0 || row >= presets_.size()) return;
+    proc_.previewPreset(presets_[row], st_.wholeSound);
+}
+
+juce::var SoundsPage::getDragSourceDescription(const juce::SparseSet<int>& rows) {
+    if (rows.isEmpty() || rows[0] < 0 || rows[0] >= presets_.size()) return {};
+    return soundDragDescription(presets_[rows[0]]);
 }
 
 void SoundsPage::showCategory(const juce::String& c) {
     category_ = c;
     presets_ = proc_.presets().inCategory(c);
     list_.updateContent();
+    suppressPreview_ = true;
     list_.deselectAllRows();
+    suppressPreview_ = false;
     repaint();
 }
 
@@ -63,6 +93,11 @@ void SoundsPage::resized() {
         tiles_.push_back({ grid.getX() + (i % cols) * (tw + gap), grid.getY() + (i / cols) * (th + gap), tw, th });
     r.removeFromLeft(10);
     r.removeFromTop(26);
+    auto opts = r.removeFromTop(24);
+    whole_.setBounds(opts.removeFromLeft(160));
+    preview_.setBounds(opts.removeFromLeft(150));
+    target_.setBounds(r.removeFromTop(20));
+    r.removeFromTop(4);
     list_.setBounds(r);
 }
 
@@ -86,7 +121,7 @@ void SoundsPage::paint(juce::Graphics& g) {
     g.drawText(category_.toUpperCase(), head, juce::Justification::centredLeft);
     g.setColour(theme::textDim);
     g.setFont(theme::font(10.f));
-    g.drawText(juce::String(presets_.size()) + " sounds - click to load", head, juce::Justification::centredRight);
+    g.drawText(juce::String(presets_.size()) + " sounds", head, juce::Justification::centredRight);
 }
 
 void SoundsPage::mouseUp(const juce::MouseEvent& e) {
@@ -112,7 +147,14 @@ void SoundsPage::paintListBoxItem(int row, juce::Graphics& g, int w, int h, bool
 }
 
 void SoundsPage::listBoxItemClicked(int row, const juce::MouseEvent&) {
-    if (row >= 0 && row < presets_.size()) { proc_.loadPreset(presets_[row]); list_.repaint(); }
+    if (row < 0 || row >= presets_.size()) return;
+    if (st_.wholeSound) proc_.loadPreset(presets_[row]);
+    else {
+        // into the selected slot only; the other layers keep their sounds
+        proc_.loadPresetIntoLayer(presets_[row], st_.layer);
+        proc_.synth().params().setLayer(st_.layer, On, 1.f);
+    }
+    list_.repaint();
 }
 
 // ================================================================ INSTRUMENT

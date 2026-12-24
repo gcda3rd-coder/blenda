@@ -12,7 +12,8 @@
 
 namespace blenda::desktop {
 
-class BlendaEditor final : public juce::AudioProcessorEditor, private juce::Timer, private juce::ChangeListener {
+class BlendaEditor final : public juce::AudioProcessorEditor, public juce::DragAndDropContainer, private juce::Timer,
+                           private juce::ChangeListener {
 public:
     static constexpr int kWidth = 1200, kHeight = 800;
 

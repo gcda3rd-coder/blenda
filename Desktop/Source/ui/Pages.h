@@ -34,8 +34,14 @@ private:
     int getNumRows() override { return presets_.size(); }
     void paintListBoxItem(int row, juce::Graphics&, int w, int h, bool selected) override;
     void listBoxItemClicked(int row, const juce::MouseEvent&) override;
+    void selectedRowsChanged(int lastRowSelected) override;
+    juce::var getDragSourceDescription(const juce::SparseSet<int>& rows) override;
+    void rebind() override;
     void showCategory(const juce::String& c);
     juce::String category_ { "Pianos" };
+    juce::ToggleButton whole_ { "Replace all layers" }, preview_ { "Preview on click" };
+    juce::Label target_;
+    bool suppressPreview_ = false;
     juce::Array<int> presets_;
     juce::ListBox list_ { "sounds", this };
     std::vector<juce::Rectangle<int>> tiles_;

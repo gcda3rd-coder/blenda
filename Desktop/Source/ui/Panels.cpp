@@ -153,6 +153,12 @@ void LayerList::Strip::paint(juce::Graphics& g) {
     auto r = getLocalBounds().toFloat().reduced(1.f);
     theme::drawPanel(g, r, sel ? theme::panelHi.brighter(0.05f) : theme::panelHi);
     if (sel) { g.setColour(col); g.drawRoundedRectangle(r, 6.f, 1.5f); }
+    if (dropHover) {   // a sound is being dragged over this slot
+        g.setColour(col.withAlpha(0.25f));
+        g.fillRoundedRectangle(r, 6.f);
+        g.setColour(col);
+        g.drawRoundedRectangle(r, 6.f, 2.5f);
+    }
     g.setColour(on ? col : theme::textDim.withAlpha(0.4f));
     g.fillRoundedRectangle(r.getX() + 3.f, r.getY() + 6.f, 4.f, r.getHeight() - 12.f, 2.f);
     // number and picture
@@ -189,6 +195,17 @@ void LayerList::Strip::paint(juce::Graphics& g) {
 }
 
 void LayerList::Strip::mouseUp(const juce::MouseEvent&) { owner.st_.selectLayer(index); }
+
+void LayerList::Strip::itemDropped(const SourceDetails& d) {
+    dropHover = false;
+    const int preset = soundFromDrag(d.description);
+    if (preset >= 0) {
+        owner.st_.selectLayer(index);
+        owner.proc_.loadPresetIntoLayer(preset, index);
+        owner.proc_.synth().params().setLayer(index, On, 1.f);
+    }
+    repaint();
+}
 
 LayerList::LayerList(BlendaProcessor& p, EditorState& s) : proc_(p), st_(s) {
     for (int i = 0; i < kNumLayers; ++i) {
@@ -327,6 +344,17 @@ void InstrumentBrowser::listBoxItemClicked(int row, const juce::MouseEvent&) {
     }
 }
 
+void InstrumentBrowser::selectedRowsChanged(int row) {
+    // clicking or moving through the list with the arrow keys plays a short preview of the sound
+    if (st_.preview && row >= 0 && row < int(rows_.size()) && !rows_[size_t(row)].header) proc_.previewPreset(rows_[size_t(row)].preset, false);
+}
+
+juce::var InstrumentBrowser::getDragSourceDescription(const juce::SparseSet<int>& rows) {
+    if (rows.isEmpty()) return {};
+    const int r = rows[0];
+    return r >= 0 && r < int(rows_.size()) && !rows_[size_t(r)].header ? soundDragDescription(rows_[size_t(r)].preset) : juce::var();
+}
+
 void InstrumentBrowser::listBoxItemDoubleClicked(int row, const juce::MouseEvent&) {
     if (row >= 0 && row < int(rows_.size()) && !rows_[size_t(row)].header) proc_.loadPresetIntoLayer(rows_[size_t(row)].preset, st_.layer);
 }
@@ -346,7 +374,7 @@ void InstrumentBrowser::paint(juce::Graphics& g) {
     theme::drawHeader(g, getLocalBounds().reduced(12, 4).removeFromTop(18), "Instruments");
     g.setColour(theme::textDim);
     g.setFont(theme::font(10.f));
-    g.drawText("double-click: load into the selected layer", getLocalBounds().reduced(12, 4).removeFromTop(18), juce::Justification::centredRight);
+    g.drawText("click: preview · double-click or drag to a layer: load", getLocalBounds().reduced(12, 4).removeFromTop(18), juce::Justification::centredRight);
 }
 
 // ================================================================ MacroBar

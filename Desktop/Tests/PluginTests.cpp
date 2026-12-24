@@ -83,6 +83,20 @@ int main(int argc, char** argv) {
     for (int i = 0; i < p.getParameters().size(); ++i) diff += std::abs(p.getParameters()[i]->getValue() - before[size_t(i)]) > 1e-5f;
     std::printf("state round trip: %d parameters differ, layer 3 is '%s'\n", diff, p.layerTitle(2).toRawUTF8());
     CHECK(diff == 0 && p.layerTitle(2) == "Violin Section");
+    // slots: a piano into layer 1, then a guitar into layer 2 keeps the piano (the user's report)
+    {
+        p.initPreset();
+        const int piano = p.presets().inCategory("Pianos")[0];
+        const auto guitars = p.presets().inCategory("Guitars");
+        const int guitar = guitars.isEmpty() ? p.presets().inCategory("Strings")[0] : guitars[0];
+        p.loadPresetIntoLayer(piano, 0);
+        const auto t0 = p.layerTitle(0);
+        p.loadPresetIntoLayer(guitar, 1);
+        waitForLoads(p);
+        CHECK(p.layerTitle(0) == t0);
+        CHECK(p.layerTitle(1) != t0);
+        CHECK(p.synth().params().layer(0, params::On) > 0.5f && p.synth().params().layer(1, params::On) > 0.5f);
+    }
     // user preset save
     const auto f = p.saveUserPreset("Test Piano Strings", "Pianos");
     CHECK(f.existsAsFile());
@@ -219,6 +233,33 @@ int main(int argc, char** argv) {
         }
         ed.reset();
         host.unload(0);
+    }
+    // preview: plays a sound with no MIDI, then goes quiet; the layers are not changed
+    {
+        p.initPreset();   // silence first: every layer off, tails finished
+        for (int l = 0; l < 4; ++l) p.synth().params().setLayer(l, params::On, 0.f);
+        {
+            juce::AudioBuffer<float> b(2, 512);
+            float tail = 0.f;
+            for (int k = 0; k < 300; ++k) { juce::MidiBuffer none; b.clear(); p.processBlock(b, none); if (k > 290) tail = std::max(tail, b.getMagnitude(0, 512)); }
+            CHECK(tail < 1e-4f);
+        }
+        const auto before = p.layerTitle(0);
+        p.previewPreset(p.presets().inCategory("Strings")[0], false);
+        juce::AudioBuffer<float> buf(2, 512);
+        float pk = 0.f, late = 0.f;
+        for (int k = 0; k < 400; ++k) {   // up to ~4 s; the preview waits for its samples to load
+            juce::MidiBuffer none;
+            buf.clear();
+            p.processBlock(buf, none);
+            pk = std::max(pk, buf.getMagnitude(0, 512));
+            if (k > 380) late = std::max(late, buf.getMagnitude(0, 512));
+            if (k % 20 == 0) juce::MessageManager::getInstance()->runDispatchLoopUntil(5);
+        }
+        std::printf("preview peak %.3f, after %.4f\n", pk, late);
+        CHECK(pk > 1e-3f);
+        CHECK(late < pk * 0.1f);
+        CHECK(p.layerTitle(0) == before);
     }
     std::printf("\n%d checks, %d failed\n", checks, failures);
     return failures == 0 ? 0 : 1;

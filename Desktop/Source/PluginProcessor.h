@@ -56,6 +56,10 @@ public:
 
     void loadPreset(int libraryIndex, bool waitForSamples = false);   // the whole sound
     void loadPresetIntoLayer(int libraryIndex, int layer); // the preset's first layer into one layer
+    // Plays a short preview of a sound (a chord, a bass note or a drum pattern, by category) through a separate
+    // preview synth mixed into the output; the loaded layers are not touched. wholeSound = all its layers.
+    void previewPreset(int libraryIndex, bool wholeSound);
+    void stopPreview() noexcept { previewStop_.store(true); }
     void initPreset();
     juce::File saveUserPreset(const juce::String& name, const juce::String& category);
     int currentPreset() const noexcept { return currentPreset_; }
@@ -74,7 +78,19 @@ public:
 
     std::function<void()> onPresetChanged;   // the editor refreshes names, macros, pictures
 
+    static constexpr int kPreviewSamplesMax = 8192;
+
 private:
+    // ---- preview (sound auditioning in the browsers)
+    engine::Synth preview_;
+    juce::SpinLock previewLock_;             // message thread holds it while loading a sound; audio thread only tries
+    std::vector<engine::MidiEvent> previewOn_, previewOff_;   // filled on the message thread under the lock
+    int previewPos_ = 0, previewLen_ = 0, previewTail_ = 0;   // audio thread
+    bool previewActive_ = false;                              // audio thread
+    std::atomic<bool> previewStart_ { false }, previewStop_ { false };
+    std::vector<float> previewL_, previewR_;
+    void renderPreview(float* L, float* R, int n) noexcept;
+
     void timerCallback() override;          // host/interface sync and background instrument loading
     void syncParamsToHost();
     void queueInstrumentLoads();
