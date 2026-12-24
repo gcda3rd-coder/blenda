@@ -35,3 +35,28 @@ jobs:
         with:
           name: Blenda-${{ runner.os }}
           path: build/Desktop/Blenda_artefacts/Release/
+
+  # One-click downloads: every build on main becomes a GitHub release with a zip per system, so the newest is always
+  # at https://github.com/<owner>/<repo>/releases/latest/download/Blenda-Windows.zip (and -macOS, -Linux).
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: plugin
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: art
+      - name: Zip each system
+        run: |
+          cd art
+          for d in */; do d=${d%/}; (cd "$d" && zip -qr "../../$d.zip" .); done
+          ls -la ..
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="build-${{ github.run_number }}"
+          gh release create "$tag" Blenda-*.zip --repo "${{ github.repository }}" --title "Blenda build ${{ github.run_number }}" \
+            --notes "Windows, macOS and Linux builds of ${{ github.sha }}. Unzip; copy the .vst3 folder to your VST3 plug-ins folder (Windows: C:\Program Files\Common Files\VST3) or run the Standalone app." --latest
