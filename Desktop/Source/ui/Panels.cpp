@@ -33,6 +33,10 @@ TopBar::TopBar(BlendaProcessor& p, EditorState& s) : proc_(p), st_(s) {
                                  if (fc.getResult().isDirectory()) proc_.setLibraryFolder(fc.getResult());
                              });
     };
+    support_.setFont(theme::font(11.f, true), false);
+    support_.setColour(juce::HyperlinkButton::textColourId, theme::accent);
+    support_.setTooltip("Blenda is free. If it helps your music, you can buy me a coffee at buymeacoffee.com/gcda3rd");
+    addAndMakeVisible(support_);
     library_.setTooltip("Where Blenda's sample library is (Documents/Blenda/Library by default)");
 }
 
@@ -44,6 +48,7 @@ void TopBar::resized() {
     master_.setBounds(r.removeFromLeft(78));
     r.removeFromLeft(14);
     library_.setBounds(r.removeFromRight(84).withSizeKeepingCentre(84, 28));
+    support_.setBounds(r.removeFromRight(110).withSizeKeepingCentre(106, 28));
     r.removeFromRight(10);
     bpmArea_ = r.removeFromRight(96);
     r.removeFromRight(10);
