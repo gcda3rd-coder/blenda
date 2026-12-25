@@ -67,6 +67,7 @@ private:
     std::array<int, 16> stack_ {};
     int stackSize_ = 0;
     float lastNote_ = 60.f;
+    uint64_t clock_ = 0, lastOnClock_ = 0;   // samples rendered; when the last note started (chord detection for glide)
     LayerEffects* fx_ = nullptr;
     // arpeggiator
     struct Held { int note; float vel; uint32_t order; };

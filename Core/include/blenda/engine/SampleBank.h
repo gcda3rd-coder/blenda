@@ -20,7 +20,7 @@ namespace blenda::engine {
 
 struct SampleZone {
     int root = 60, loKey = 0, hiKey = 127, loVel = 1, hiVel = 127;
-    float tuneCents = 0.f, gainDb = 0.f, sampleRate = 48000.f;
+    float tuneCents = 0.f, gainDb = 0.f, sampleRate = 48000.f;   // tuneCents: SFZ tune + 100 x transpose = how much higher to play
     int loopStart = -1, loopEnd = -1;   // sample frames (inclusive end); -1 = one-shot
     std::vector<int16_t> L, R;          // padded: 1 frame before, 3 after (for cubic interpolation)
     int frames() const noexcept { return int(L.size()) - 4; }

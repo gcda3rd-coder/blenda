@@ -102,8 +102,15 @@ void Layer::voiceNoteOn(int note, float velocity, const LayerSnapshot& s) noexce
         return;
     }
     const int mode = s.i(PolyMode);
-    const float glideFrom = lastNote_;
+    // Glide only when playing legato: another key is still held, and this note isn't part of a chord struck
+    // together (notes within 30 ms). A fresh note never bends in from whatever was played last.
+    bool legato = false;
+    if (mode != 0) legato = stackSize_ > 0;
+    else for (const auto& v : voices_) if (v.active() && v.held() && v.note() != note) { legato = true; break; }
+    const bool chord = clock_ - lastOnClock_ < uint64_t(0.03 * double(sr_));
+    const float glideFrom = legato && !chord ? lastNote_ : float(note);
     lastNote_ = float(note);
+    lastOnClock_ = clock_;
     if (mode != 0) {   // mono / legato: one voice, note stack for last-note priority
         if (stackSize_ < int(stack_.size())) stack_[size_t(stackSize_++)] = note;
         Voice& v = voices_[0];
@@ -299,6 +306,7 @@ void Layer::renderVoices(float* L, float* R, int n, const LayerSnapshot& s) noex
 }
 
 void Layer::render(float* L, float* R, int n, const LayerSnapshot& s, double tempo, const Transport& tr) noexcept {
+    clock_ += uint64_t(n);
     std::fill(L, L + n, 0.f);
     std::fill(R, R + n, 0.f);
     const bool arp = s.on(ArpOn);

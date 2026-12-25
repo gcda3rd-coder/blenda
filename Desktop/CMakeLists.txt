@@ -27,7 +27,7 @@ juce_add_plugin(Blenda
     PLUGIN_CODE Bln1
     PRODUCT_NAME "Blenda"
     BUNDLE_ID "org.blenda.synth"
-    VERSION 0.12.0
+    VERSION 0.12.2
     FORMATS ${BLENDA_FORMATS}
     IS_SYNTH TRUE
     NEEDS_MIDI_INPUT TRUE

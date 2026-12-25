@@ -93,6 +93,37 @@ TEST(mono_legato_and_glide) {
     CHECK(std::fabs(cents(backToFirst, 220.0)) < 10);
 }
 
+TEST(glide_only_when_playing_legato) {
+    for (int mode : { 0, 1 }) {   // poly and mono
+        auto s = bench();
+        auto& p = s->params();
+        p.setLayer(0, O1Wave, 4.f);
+        p.setLayer(0, FiltType, 0.f);
+        p.setLayer(0, Drift, 0.f);
+        p.setLayer(0, ARelease, 0.02f);
+        p.setLayer(0, PolyMode, float(mode));
+        p.setLayer(0, Glide, 300.f);
+        std::vector<float> L, R;
+        // detached: 57 released well before 69 starts -> 69 must start on pitch, no bend in
+        play(*s, Script().on(0.0, 57).off(0.3, 57).on(0.6, 69).off(1.2, 69), 1.3, L, R);
+        const double fresh = strongestHz(L, size_t(0.63 * SR), 2048, 150, 900, 0.5);
+        // legato: 57 still held when 69 starts -> 69 glides up from 57
+        play(*s, Script().on(0.0, 57).on(0.5, 69).off(0.9, 69).off(0.9, 57), 1.0, L, R);
+        const double sliding = strongestHz(L, size_t(0.52 * SR), 2048, 150, 900, 0.5);
+        std::printf("    %s: detached note starts at %.1f Hz (A4 440); legato note starts at %.1f Hz (sliding)\n",
+                    mode ? "mono" : "poly", fresh, sliding);
+        CHECK(std::fabs(cents(fresh, 440.0)) < 10);
+        CHECK(cents(sliding, 440.0) < -200);
+        // a chord struck together never slides between its own notes
+        play(*s, Script().on(0.0, 57).off(0.2, 57).on(0.5, 60).on(0.505, 64).on(0.51, 69), 0.7, L, R);
+        if (mode == 0) {
+            const double top = strongestHz(L, size_t(0.53 * SR), 4096, 400, 480, 0.5);
+            std::printf("    chord: top note at %.1f Hz\n", top);
+            CHECK(std::fabs(cents(top, 440.0)) < 10);
+        }
+    }
+}
+
 TEST(sustain_pedal_and_bend) {
     auto s = bench();
     auto& p = s->params();

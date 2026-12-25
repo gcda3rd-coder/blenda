@@ -27,6 +27,12 @@ For each instrument the builder:
 
 `Tools/check_library.py` verifies tuning, loop seams and clipping.
 
+Tuning pass (0.12.2), run after building:
+    python3 Tools/flatten_pitch_drift.py "Blenda Library"/*/*.sfz   # removes the slow slide of hard plucks/strikes
+    python3 Tools/fix_tuning.py "Blenda Library"/*/*.sfz            # corrects a note's tune only where YIN and the spectrum agree
+Bells and tuned percussion are left alone (their overtones aren't harmonic). `Tools/pitch_audit.cpp` plays every preset
+through the engine and reports each one's tuning and pitch slide.
+
 ## Building it
 
     git clone https://github.com/sgossner/VCSL

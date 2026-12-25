@@ -409,7 +409,7 @@ void Engines::start(Voice& v, int engine, int note, float velocity, const LayerS
         } else if (bank_) {
             if (const SampleZone* z = bank_->pick(src - int(tabs.size()), note, vel127, 0)) {
                 st.gLi = z->left(); st.gRi = z->right(); st.gFrames = z->frames();
-                st.gRootHz = dsp::noteToHz(float(z->root) + z->tuneCents * 0.01f); st.gSr = z->sampleRate;
+                st.gRootHz = dsp::noteToHz(float(z->root) - z->tuneCents * 0.01f); st.gSr = z->sampleRate;   // tune raises playback: the recording itself sits that much lower
             }
         }
         break;
@@ -532,7 +532,9 @@ void Engines::control(Voice& v, int engine, float hz, const LayerSnapshot& s, fl
         const float kt = E(5);
         for (auto& p : st.play) {
             if (!p.z) continue;
-            const float rootHz = dsp::noteToHz(float(p.z->root) + p.z->tuneCents * 0.01f);
+            // SFZ "tune" / "transpose" shift playback: tune=+20 plays 20 cents higher, so the recording sounds at
+            // root - 20 cents and is sped up by that much more (was added the wrong way, doubling each correction)
+            const float rootHz = dsp::noteToHz(float(p.z->root) - p.z->tuneCents * 0.01f);
             const float ratio = std::exp2(std::log2(hz / rootHz) * kt) * p.z->sampleRate / sr_;
             for (int u = 0; u < uni; ++u) p.inc[u] = double(ratio * v.uniRatio(u));
         }
