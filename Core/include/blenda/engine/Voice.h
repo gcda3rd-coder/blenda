@@ -35,12 +35,15 @@ public:
     bool active() const noexcept { return amp_.active(); }
     bool releasing() const noexcept { return amp_.releasing(); }
     bool held() const noexcept { return held_; }
+    // true while start() runs for a note re-struck on a voice that was still sounding (engines crossfade then)
+    bool restruck() const noexcept { return restruck_; }
     void setHeld(bool h) noexcept { held_ = h; }
     int note() const noexcept { return note_; }
     uint64_t age() const noexcept { return age_; }
     void setAge(uint64_t a) noexcept { age_ = a; }
     void legatoTo(int note, const LayerSnapshot& s) noexcept;
-    float ampLevel() const noexcept { return amp_.value(); }
+    // the voice's current output gain (envelope x velocity x modulation)
+    float outGain() const noexcept { return amp_.value() * ampMod_ * velGain_; }
 
     // for the engines (Sources.h)
     int slot() const noexcept { return slot_; }
@@ -74,7 +77,7 @@ private:
     LayerSnapshot modSnap_;   // engine controls with LFO2 applied (only when LFO2 targets them)
     float drift_[kMaxUnison] = {}, driftTarget_[kMaxUnison] = {};
     int unison_ = 1;
-    bool held_ = false, stealing_ = false;
+    bool held_ = false, stealing_ = false, restruck_ = false;
     uint64_t age_ = 0;
     int controlCountdown_ = 0;
 

@@ -206,6 +206,27 @@ TEST(sample_engine_layers_round_robin_and_loops) {
     CHECK(rms(L, size_t(0.6 * SR), size_t(1.0 * SR)) < 1e-4);
 }
 
+TEST(sample_restrike_does_not_click) {
+    // a note struck again while its sound still rings (in its release): the old sound fades out in a few ms
+    // instead of being cut. A steady 220 Hz tone has a constant sample-to-sample change; a cut shows as a jump.
+    SampleBank bank;
+    const int inst = bank.addInstrument("Tone");
+    SampleZone z; z.root = 57;
+    bank.addZone(inst, z, sineData(220.0, 0.5, 96000), {});
+    auto s = engineBench(kSample, { { 7, 0.f } });
+    s->setSampleBank(&bank);
+    s->params().setLayer(0, ARelease, 2.f);
+    std::vector<float> L, R;
+    // struck again 0.3 s in (0.1 s after its release), at a lower velocity, mid-cycle
+    play(*s, Script().on(0.0, 57, 120).off(0.2, 57).on(0.30113, 57, 60), 0.6, L, R);
+    const size_t at = size_t(0.30113 * SR);
+    double worst = 0.0, typical = 0.0;
+    for (size_t i = at - 2400; i < at - 400; ++i) typical = std::max(typical, double(std::fabs(L[i + 1] - L[i])));
+    for (size_t i = at - 64; i < at + 960; ++i) worst = std::max(worst, double(std::fabs(L[i + 1] - L[i])));
+    std::printf("    re-strike: biggest step %.4f (steady tone %.4f)\n", worst, typical);
+    CHECK(worst < typical * 2.5);
+}
+
 TEST(all_engines_realtime_safe_with_four_layers) {
     auto s = bench(128);
     auto& p = s->params();

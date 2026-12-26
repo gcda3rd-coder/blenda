@@ -53,7 +53,9 @@ void Voice::start(int note, float velocity, float glideFromNote, const LayerSnap
     amp_.set(s[AAttack], s[ADecay], s[ASustain] / 100.f, s[ARelease]);
     filt_.set(s[FAttack], s[FDecay], s[FSustain] / 100.f, s[FRelease]);
     if (retrigger || !wasActive) { amp_.gate(true); filt_.gate(true); }
+    restruck_ = wasActive;
     if (sources_ && engine_ != 0) sources_->start(*this, engine_, note, velocity, s);
+    restruck_ = false;
     controlCountdown_ = 0;
 }
 

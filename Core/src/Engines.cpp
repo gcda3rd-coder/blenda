@@ -284,6 +284,9 @@ struct Engines::State {
     // ---- sample
     struct Play { const SampleZone* z = nullptr; double pos[Voice::kMaxUnison] = {}; double inc[Voice::kMaxUnison] = {}; float gain = 0.f; bool done = false; };
     Play play[2];
+    Play old[2];             // a re-struck note: the previous sound, faded out over a few ms so it never clicks
+    float oldGain = 0.f, oldAmp = 1.f;   // oldAmp: the voice's gain when it was re-struck
+    bool oldLoop = true;
     bool loop = true, reverse = false;
     float tiltLpL = 0, tiltLpR = 0, tiltLo = 1, tiltHi = 1, sideGain = 1;
     // ---- granular
@@ -355,11 +358,20 @@ void Engines::start(Voice& v, int engine, int note, float velocity, const LayerS
     const int vel127 = std::clamp(int(velocity * 127.f + 0.5f), 1, 127);
     switch (engine) {
     case kSample: {
+        if (v.restruck() && st.play[0].z && !st.play[0].done && !st.reverse) {
+            st.old[0] = st.play[0];
+            st.old[1] = st.play[1];
+            st.oldGain = 1.f;
+            st.oldAmp = v.outGain();
+            st.oldLoop = st.loop;
+        } else {
+            st.oldGain = 0.f;
+        }
         st.play[0] = {};
         st.play[1] = {};
         st.loop = E(3) > 0.5f;
         st.reverse = E(4) > 0.5f;
-        st.tiltLpL = st.tiltLpR = 0.f;
+        if (!v.restruck()) st.tiltLpL = st.tiltLpR = 0.f;   // re-struck: the tone filter keeps going (no step)
         if (!bank_) break;
         const int inst = s.i(Source);
         const SampleZone* a = bank_->pick(inst, note, vel127, rr_++);
@@ -687,6 +699,27 @@ void Engines::render(Voice& v, int engine, float& outL, float& outR) noexcept {
     switch (engine) {
     case kSample: {
         const float un = 1.f / std::sqrt(float(uni)) * (uni > 1 ? 1.414f : 1.f);
+        if (st.oldGain > 0.f) {   // the re-struck note's previous sound, fading out (5 ms)
+            // the voice's gain changes for the new note (envelope, velocity): keep the old sound at the level it had
+            const float keep = std::min(8.f, st.oldAmp / std::max(v.outGain(), 1e-4f));
+            for (auto& p : st.old) {
+                if (!p.z || p.done || p.gain <= 0.f) continue;
+                const SampleZone& z = *p.z;
+                const bool looping = st.oldLoop && z.looped();
+                const double end = looping ? double(z.loopEnd) + 2.0 : double(z.frames()) - 1.0;
+                for (int u = 0; u < uni; ++u) {
+                    double& pos = p.pos[u];
+                    if (pos < 0.0 || pos >= end) continue;
+                    const float pl = uni > 1 ? v.panL(u) : 0.7071f, pr = uni > 1 ? v.panR(u) : 0.7071f;
+                    const float g = p.gain * st.oldGain * keep * un * 1.414f;
+                    l += hermite(z.left(), pos) * g * pl;
+                    r += hermite(z.right(), pos) * g * pr;
+                    pos += p.inc[u];
+                    if (looping && pos >= double(z.loopEnd) + 1.0) pos -= double(z.loopEnd + 1 - z.loopStart);
+                }
+            }
+            st.oldGain -= 1.f / (0.005f * sr_);
+        }
         for (auto& p : st.play) {
             if (!p.z || p.done || p.gain <= 0.f) continue;
             const SampleZone& z = *p.z;
