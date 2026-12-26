@@ -120,31 +120,4 @@ private:
     Slot slots_[3];
 };
 
-// PLUGINS: your own VST3 instruments as layer sources (scan, choose, open the plugin's window, remove).
-class PluginsPage final : public Page, private juce::Timer {
-public:
-    PluginsPage(BlendaProcessor&, EditorState&);
-    ~PluginsPage() override;
-    void resized() override;
-    void paint(juce::Graphics&) override;
-    void refresh() override;
-
-    void openWindow(int layer);    // the plugin's own interface
-    void closeWindow(int layer);
-
-private:
-    void timerCallback() override;
-    void choose(int layer);
-    void rebuild();
-    struct Row {
-        juce::Label name;
-        juce::TextButton pick { "Choose plugin..." }, open { "Open window" }, remove { "Use Blenda sound" };
-    };
-    std::array<Row, 4> rows_;
-    juce::TextButton scan_ { "Scan for plugins" }, addFolder_ { "Add folder..." };
-    juce::Label status_, folders_;
-    std::array<std::unique_ptr<juce::DocumentWindow>, 4> windows_;
-    std::unique_ptr<juce::FileChooser> chooser_;
-};
-
 } // namespace blenda::desktop

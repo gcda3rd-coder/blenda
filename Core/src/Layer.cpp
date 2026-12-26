@@ -94,6 +94,7 @@ void Layer::setExternal(ExternalSource* e) noexcept {
 }
 
 void Layer::voiceNoteOn(int note, float velocity, const LayerSnapshot& s) noexcept {
+    if (ext_.load(std::memory_order_acquire) == nullptr && externalOnly_.load(std::memory_order_relaxed)) return;   // empty slot
     if (auto* e = ext_.load(std::memory_order_acquire)) {   // outside instrument: transpose, then pass the note on
         const int out = std::clamp(note + int(std::lround(s[Transpose])), 0, 127);
         if (extNote_[size_t(note)] >= 0) e->noteOff(extNote_[size_t(note)]);
@@ -301,6 +302,7 @@ void Layer::renderVoices(float* L, float* R, int n, const LayerSnapshot& s) noex
         e->render(L, R, n);
         return;
     }
+    if (externalOnly_.load(std::memory_order_relaxed)) return;   // plugin-host mode: no plugin, no sound
     for (auto& v : voices_)
         if (v.active()) v.render(L, R, n, s, perf_);
 }

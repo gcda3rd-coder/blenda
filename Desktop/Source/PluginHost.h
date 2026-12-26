@@ -14,6 +14,7 @@
 #include "blenda/engine/Synth.h"
 
 #include <array>
+#include <atomic>
 #include <functional>
 #include <memory>
 
@@ -35,8 +36,11 @@ public:
     void pitchBend(float bend) noexcept override;
     void allNotesOff() noexcept override;
     void render(float* L, float* R, int n) noexcept override;
+    void setBlend(float g) noexcept { blend_.store(g, std::memory_order_relaxed); }   // this slot's share (0..1)
 
 private:
+    std::atomic<float> blend_ { 1.f };
+    float gain_ = 1.f;
     std::unique_ptr<juce::AudioPluginInstance> plugin_;
     juce::PluginDescription desc_;
     juce::AudioBuffer<float> buffer_;
@@ -62,6 +66,13 @@ public:
 
     // ---- layers (message thread)
     bool load(int layer, const juce::PluginDescription& d, juce::String& error, const juce::MemoryBlock* state = nullptr);
+    // opens a plugin without blocking (AUv3 must be); done gets called on the message thread
+    void loadAsync(int layer, const juce::PluginDescription& d, const juce::MemoryBlock* state, std::function<void(bool, juce::String)> done);
+    // favourites and recently used (kept with the plugin list)
+    bool isFavourite(const juce::PluginDescription&) const;
+    void setFavourite(const juce::PluginDescription&, bool);
+    juce::Array<juce::PluginDescription> recentInstruments() const;
+    static juce::String idOf(const juce::PluginDescription&);
     void unload(int layer);
     HostedInstrument* hosted(int layer) const noexcept { return slots_[size_t(layer)].get(); }
     juce::String missing(int layer) const { return missingName_[size_t(layer)]; }   // saved plugin not installed
@@ -78,13 +89,18 @@ public:
 
 private:
     class Scanner;
+    bool install(int layer, std::unique_ptr<juce::AudioPluginInstance>, const juce::PluginDescription&, const juce::MemoryBlock* state);
+    void noteRecent(const juce::PluginDescription&);
+    juce::StringArray favourites_, recent_;
+    std::shared_ptr<int> alive_ = std::make_shared<int>(0);
     void saveSettings() const;
     void loadSettings();
 
     engine::Synth& synth_;
     juce::AudioProcessor& owner_;
     juce::AudioPluginFormatManager formats_;
-    juce::KnownPluginList known_;
+    mutable juce::KnownPluginList known_;
+    mutable juce::Time listTime_;
     juce::StringArray extraFolders_;
     std::array<std::unique_ptr<HostedInstrument>, 4> slots_;
     std::array<juce::String, 4> missingName_;

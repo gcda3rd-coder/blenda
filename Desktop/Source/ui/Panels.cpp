@@ -2,6 +2,8 @@
 // Blenda - Copyright (C) 2026 the Blenda authors (see AUTHORS).
 // Free software under the GNU Affero General Public License v3 or later; see LICENSE.
 #include "Panels.h"
+#include "HostUi.h"
+#include <map>
 
 #include "BinaryData.h"
 #include "blenda/engine/Engines.h"
@@ -24,16 +26,11 @@ TopBar::TopBar(BlendaProcessor& p, EditorState& s) : proc_(p), st_(s) {
     for (auto* b : { &prev_, &next_, &save_, &init_, &library_ }) addAndMakeVisible(b);
     prev_.onClick = [this] { stepPreset(-1); };
     next_.onClick = [this] { stepPreset(1); };
-    init_.onClick = [this] { proc_.initPreset(); };
+    init_.onClick = [this] { proc_.newPatch(); };
+    init_.setTooltip("A new patch: four empty slots");
     save_.onClick = [this] { savePreset(); };
-    library_.onClick = [this] {
-        auto chooser = std::make_shared<juce::FileChooser>("Choose the Blenda Library folder", proc_.libraryFolder());
-        chooser->launchAsync(juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectDirectories,
-                             [this, chooser](const juce::FileChooser& fc) {
-                                 if (fc.getResult().isDirectory()) proc_.setLibraryFolder(fc.getResult());
-                             });
-    };
-    library_.setTooltip("Where Blenda's sample library is (Documents/Blenda/Library by default)");
+    save_.setTooltip("Save this patch: all four slots with their plugins and settings");
+    library_.setVisible(false);
 }
 
 void TopBar::refresh() { repaint(); }
@@ -43,8 +40,7 @@ void TopBar::resized() {
     r.removeFromLeft(150);   // logo
     master_.setBounds(r.removeFromLeft(78));
     r.removeFromLeft(14);
-    library_.setBounds(r.removeFromRight(84).withSizeKeepingCentre(84, 28));
-    r.removeFromRight(10);
+    r.removeFromRight(4);
     bpmArea_ = r.removeFromRight(96);
     r.removeFromRight(10);
     auto pa = r.reduced(0, 4);
@@ -72,13 +68,14 @@ void TopBar::paint(juce::Graphics& g) {
     theme::drawPanel(g, presetArea_.toFloat(), juce::Colour(0xff0c0e12));
     g.setColour(theme::accent);
     g.setFont(theme::font(10.5f, true));
-    g.drawText(proc_.presetCategory().toUpperCase(), presetArea_.reduced(12, 4).removeFromTop(14), juce::Justification::centredLeft);
+    g.drawText((proc_.presetCategory().isEmpty() ? juce::String("PATCH") : proc_.presetCategory()).toUpperCase(),
+               presetArea_.reduced(12, 4).removeFromTop(14), juce::Justification::centredLeft);
     g.setColour(theme::text);
     g.setFont(theme::font(19.f, true));
     g.drawText(proc_.presetName(), presetArea_.reduced(12, 4).withTrimmedTop(12), juce::Justification::centredLeft, true);
     g.setColour(theme::textDim);
     g.setFont(theme::font(10.f));
-    g.drawText("click for all sounds", presetArea_.reduced(12, 4).removeFromTop(14), juce::Justification::centredRight);
+    g.drawText("click for your patches", presetArea_.reduced(12, 4).removeFromTop(14), juce::Justification::centredRight);
     // tempo
     theme::drawPanel(g, bpmArea_.toFloat().reduced(0, 4), juce::Colour(0xff0c0e12));
     g.setColour(theme::textDim);
@@ -94,46 +91,37 @@ void TopBar::mouseUp(const juce::MouseEvent& e) {
 }
 
 void TopBar::showPresetMenu() {
+    proc_.rescanPatches();
     juce::PopupMenu menu;
-    auto& lib = proc_.presets();
-    for (const auto& c : categories()) {
-        juce::PopupMenu sub;
-        for (int i : lib.inCategory(c.name)) sub.addItem(i + 1, juce::String(lib[i].preset.name), true, i == proc_.currentPreset());
-        menu.addSubMenu(c.name, sub);
+    const auto& list = proc_.patches();
+    std::map<juce::String, juce::PopupMenu> groups;
+    for (int i = 0; i < list.size(); ++i) {
+        const auto g = list[i].getParentDirectory() == BlendaProcessor::patchFolder() ? juce::String() : list[i].getParentDirectory().getFileName();
+        groups[g].addItem(i + 1, list[i].getFileNameWithoutExtension(), true, i == proc_.currentPreset());
     }
-    juce::PopupMenu user;
-    for (int i = 0; i < lib.size(); ++i)
-        if (!lib[i].factory) user.addItem(i + 1, juce::String(lib[i].preset.category) + " / " + juce::String(lib[i].preset.name));
-    if (user.getNumItems() > 0) { menu.addSeparator(); menu.addSubMenu("My Presets", user); }
+    for (auto& [g, sub] : groups) if (g.isEmpty()) menu = sub;
+    for (auto& [g, sub] : groups) if (g.isNotEmpty()) menu.addSubMenu(g, sub);
+    if (list.isEmpty()) menu.addItem(-1, "No patches yet: load plugins into the slots, then SAVE", false);
+    menu.addSeparator();
+    menu.addItem(1000, "New patch (empty slots)");
+    menu.addItem(1001, "Save patch...");
     menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(this).withTargetScreenArea(localAreaToGlobal(presetArea_)),
-                       [this](int r) { if (r > 0) proc_.loadPreset(r - 1); });
+                       [this](int r) {
+                           if (r == 1000) proc_.newPatch();
+                           else if (r == 1001) savePreset();
+                           else if (r > 0 && r <= proc_.patches().size()) proc_.loadPatch(proc_.patches()[r - 1]);
+                       });
 }
 
 void TopBar::stepPreset(int delta) {
-    const int n = proc_.presets().size();
+    proc_.rescanPatches();
+    const int n = proc_.patches().size();
     if (n == 0) return;
     const int cur = proc_.currentPreset();
-    proc_.loadPreset(((cur < 0 ? 0 : cur + delta) % n + n) % n);
+    proc_.loadPatch(proc_.patches()[((cur < 0 ? (delta > 0 ? -1 : 0) : cur) + delta + n) % n]);
 }
 
-void TopBar::savePreset() {
-    auto* w = new juce::AlertWindow("Save preset", "Your presets are saved in Documents/Blenda/Presets.", juce::MessageBoxIconType::NoIcon, this);
-    w->addTextEditor("name", proc_.presetName().upToFirstOccurrenceOf(" *", false, false), "Name");
-    juce::StringArray cats;
-    for (const auto& c : categories()) cats.add(c.name);
-    w->addComboBox("category", cats, "Category");
-    if (auto* cb = w->getComboBoxComponent("category")) cb->setText(proc_.presetCategory(), juce::dontSendNotification);
-    w->addButton("Save", 1, juce::KeyPress(juce::KeyPress::returnKey));
-    w->addButton("Cancel", 0, juce::KeyPress(juce::KeyPress::escapeKey));
-    w->enterModalState(true, juce::ModalCallbackFunction::create([this, w](int r) {
-        if (r == 1) {
-            const auto name = w->getTextEditorContents("name").trim();
-            const auto cat = w->getComboBoxComponent("category")->getText();
-            if (name.isNotEmpty() && !proc_.saveUserPreset(name, cat).existsAsFile())
-                juce::AlertWindow::showMessageBoxAsync(juce::MessageBoxIconType::WarningIcon, "Save preset", "The preset could not be saved.");
-        }
-    }), true);
-}
+void TopBar::savePreset() { savePatchDialog(proc_, this); }
 
 // ================================================================ LayerList
 LayerList::Strip::Strip(LayerList& o, int i) : owner(o), index(i) {
@@ -147,13 +135,15 @@ void LayerList::Strip::resized() { power.setBounds(getWidth() - 30, 10, 20, 20);
 
 void LayerList::Strip::paint(juce::Graphics& g) {
     auto& proc = owner.proc_;
+    auto& host = proc.pluginHost();
     const bool sel = owner.st_.layer == index;
-    const bool on = proc.synth().params().layer(index, On) > 0.5f;
+    auto* h = host.hosted(index);
+    const bool on = proc.synth().params().layer(index, On) > 0.5f && h != nullptr;
     const auto col = theme::layerColour(index);
     auto r = getLocalBounds().toFloat().reduced(1.f);
     theme::drawPanel(g, r, sel ? theme::panelHi.brighter(0.05f) : theme::panelHi);
     if (sel) { g.setColour(col); g.drawRoundedRectangle(r, 6.f, 1.5f); }
-    if (dropHover) {   // a sound is being dragged over this slot
+    if (dropHover) {   // a plugin is being dragged over this slot
         g.setColour(col.withAlpha(0.25f));
         g.fillRoundedRectangle(r, 6.f);
         g.setColour(col);
@@ -161,55 +151,102 @@ void LayerList::Strip::paint(juce::Graphics& g) {
     }
     g.setColour(on ? col : theme::textDim.withAlpha(0.4f));
     g.fillRoundedRectangle(r.getX() + 3.f, r.getY() + 6.f, 4.f, r.getHeight() - 12.f, 2.f);
-    // number and picture
     g.setColour(on ? theme::text : theme::textDim);
     g.setFont(theme::font(13.f, true));
     g.drawText(juce::String(index + 1), 12, 6, 16, 16, juce::Justification::centred);
-    const auto img = artImage(artFor(proc.layerCategory(index)));
-    if (img.isValid() && (on || proc.synth().params().layer(index, params::Engine) > 0.5f)) {
-        g.setOpacity(on ? 1.f : 0.35f);
-        g.drawImage(img, juce::Rectangle<float>(12.f, 24.f, 50.f, 50.f), juce::RectanglePlacement::centred);
-        g.setOpacity(1.f);
+    // the plugin's badge
+    auto badge = juce::Rectangle<float>(14.f, 26.f, 44.f, 44.f);
+    if (h) {
+        const auto c = juce::Colour::fromHSV(float((uint32_t) h->description().manufacturerName.toLowerCase().hashCode() % 360) / 360.f, 0.55f, 0.85f, 1.f);
+        g.setGradientFill(juce::ColourGradient(c.brighter(0.2f), badge.getX(), badge.getY(), c.darker(0.4f), badge.getRight(), badge.getBottom(), false));
+        g.fillRoundedRectangle(badge, 9.f);
+        g.setColour(juce::Colours::white.withAlpha(on ? 1.f : 0.5f));
+        g.setFont(theme::font(20.f, true));
+        g.drawText(h->description().name.substring(0, 1).toUpperCase(), badge, juce::Justification::centred);
+    } else {
+        g.setColour(theme::line);
+        g.drawRoundedRectangle(badge.reduced(1.f), 9.f, 1.5f);
+        g.setColour(theme::textDim);
+        g.setFont(theme::font(22.f));
+        g.drawText("+", badge, juce::Justification::centred);
     }
-    // names
-    // an unused layer (off and untouched) says so, instead of naming the default synth
-    const auto& ps = proc.synth().params();
-    const bool untouched = !on && ps.layer(index, params::Engine) < 0.5f && ps.layer(index, Cutoff) == params::kLayerDefs[Cutoff].defaultValue
-                           && ps.layer(index, Volume) == params::kLayerDefs[Volume].defaultValue;
+    const juce::String name = h ? h->description().name : host.missing(index).isNotEmpty() ? "Not installed: " + host.missing(index) : juce::String("Empty slot");
     g.setColour(on ? theme::text : theme::textDim);
     g.setFont(theme::font(13.5f, true));
-    g.drawText(untouched ? juce::String("Empty layer") : proc.layerName(index), 70, 22, getWidth() - 80, 18, juce::Justification::centredLeft, true);
+    g.drawText(name, 70, 22, getWidth() - 80, 18, juce::Justification::centredLeft, true);
     g.setColour(theme::textDim);
     g.setFont(theme::font(11.f));
-    // under the sound's name: what it plays (instrument / engine) when that differs, else its category
-    const auto plays = proc.layerTitle(index);
-    juce::String sub = untouched ? juce::String("load an instrument from the right")
-                                 : (plays != proc.layerName(index) ? plays : proc.layerCategory(index)) + (on ? "" : "  (off)");
-    if (proc.layerLoading(index)) sub = "loading...";
-    if (!untouched && proc.bank().numInstruments() == 0 && int(ps.layer(index, params::Engine) + 0.5f) == engine::kSample) {
-        g.setColour(theme::accent);   // a sampled instrument with no library installed is silent: say why
-        sub = "Sound library not found: click LIBRARY (top right)";
-    }
-    else if (proc.synth().params().layer(index, ArpOn) > 0.5f) sub << "  |  SEQ";
+    juce::String sub = h ? h->description().manufacturerName + (on ? "" : "  (off)") : juce::String("pick or drag in an instrument");
+    if (h && proc.synth().params().layer(index, ArpOn) > 0.5f) sub << "  |  SEQ";
     g.drawText(sub, 70, 40, getWidth() - 80, 16, juce::Justification::centredLeft, true);
-    // activity: playing voices
-    const int voices = proc.synth().activeVoices(index);
+    // its share of the blend
     const float w = float(getWidth() - 82);
     g.setColour(theme::line);
     g.fillRoundedRectangle(70.f, 62.f, w, 4.f, 2.f);
+    const float share = h ? proc.blendShare(index) : 0.f;
     g.setColour(col.withAlpha(0.9f));
-    g.fillRoundedRectangle(70.f, 62.f, w * std::min(1.f, float(voices) / 12.f), 4.f, 2.f);
+    g.fillRoundedRectangle(70.f, 62.f, w * share * share, 4.f, 2.f);
 }
 
-void LayerList::Strip::mouseUp(const juce::MouseEvent&) { owner.st_.selectLayer(index); }
+void LayerList::Strip::mouseUp(const juce::MouseEvent& e) {
+    owner.st_.selectLayer(index);
+    if (e.mods.isPopupMenu() || (e.source.isTouch() && e.getLengthOfMousePress() > 450)) owner.slotMenu(index);
+}
+
+void LayerList::Strip::mouseDoubleClick(const juce::MouseEvent&) {
+    if (owner.proc_.pluginHost().hosted(index)) { if (owner.st_.openPlugin) owner.st_.openPlugin(index); }
+    else owner.st_.selectPage(0);   // empty: to the plugins
+}
+
+void LayerList::slotMenu(int l) {
+    auto& host = proc_.pluginHost();
+    auto* h = host.hosted(l);
+    juce::PopupMenu m, recent;
+    m.addSectionHeader("Slot " + juce::String(l + 1));
+    m.addItem(1, "Open the plugin's window", h != nullptr && h->plugin().hasEditor());
+    m.addItem(2, "Choose a plugin...");
+    const auto rec = host.recentInstruments();
+    for (int i = 0; i < rec.size(); ++i) recent.addItem(100 + i, rec[i].name + "  (" + rec[i].manufacturerName + ")");
+    m.addSubMenu("Recently used", recent, rec.size() > 0);
+    m.addSeparator();
+    m.addItem(3, "Save slot preset...", h != nullptr);
+    m.addItem(4, "Load slot preset...");
+    m.addSeparator();
+    m.addItem(5, "Clear slot", h != nullptr || host.missing(l).isNotEmpty());
+    m.showMenuAsync({}, [this, l, rec](int r) {
+        auto& hst = proc_.pluginHost();
+        if (r == 1 && st_.openPlugin) st_.openPlugin(l);
+        if (r == 2) st_.selectPage(0);
+        if (r >= 100 && r - 100 < rec.size()) loadIntoSlot(proc_, l, rec[r - 100]);
+        if (r == 3) {
+            auto* w = new juce::AlertWindow("Save slot preset", "Slot " + juce::String(l + 1) + ": its plugin, the plugin's settings and the slot's mix, "
+                                            "effects and sequencer. Kept in Documents/Blenda/Slot Presets.", juce::MessageBoxIconType::NoIcon, this);
+            w->addTextEditor("name", proc_.layerName(l), "Name");
+            w->addButton("Save", 1, juce::KeyPress(juce::KeyPress::returnKey));
+            w->addButton("Cancel", 0, juce::KeyPress(juce::KeyPress::escapeKey));
+            w->enterModalState(true, juce::ModalCallbackFunction::create([this, w, l](int res) {
+                if (res == 1 && w->getTextEditorContents("name").trim().isNotEmpty()) proc_.saveSlot(l, w->getTextEditorContents("name"));
+            }), true);
+        }
+        if (r == 4) {
+            chooser_ = std::make_unique<juce::FileChooser>("Load a slot preset", BlendaProcessor::slotFolder(), "*.blendaslot");
+            chooser_->launchAsync(juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles,
+                                  [this, l](const juce::FileChooser& fc) {
+                                      if (fc.getResult().existsAsFile()) { if (st_.closePlugin) st_.closePlugin(l); proc_.loadSlot(l, fc.getResult()); }
+                                  });
+        }
+        if (r == 5) { if (st_.closePlugin) st_.closePlugin(l); hst.unload(l); }
+        refresh();
+    });
+}
 
 void LayerList::Strip::itemDropped(const SourceDetails& d) {
     dropHover = false;
-    const int preset = soundFromDrag(d.description);
-    if (preset >= 0) {
+    juce::PluginDescription desc;
+    if (pluginFromDrag(owner.proc_, d.description, desc)) {
         owner.st_.selectLayer(index);
-        owner.proc_.loadPresetIntoLayer(preset, index);
-        owner.proc_.synth().params().setLayer(index, On, 1.f);
+        if (owner.st_.closePlugin) owner.st_.closePlugin(index);
+        loadIntoSlot(owner.proc_, index, desc);
     }
     repaint();
 }
@@ -231,13 +268,16 @@ void LayerList::resized() {
     for (auto& s : strips_) { s->setBounds(r.removeFromTop(h)); r.removeFromTop(6); }
 }
 
-void LayerList::paint(juce::Graphics& g) { theme::drawHeader(g, getLocalBounds().reduced(12, 4).removeFromTop(18), "Layers"); }
+void LayerList::paint(juce::Graphics& g) { theme::drawHeader(g, getLocalBounds().reduced(12, 4).removeFromTop(18), "Slots"); }
 
 // ================================================================ LayerSettings
 LayerSettings::LayerSettings(BlendaProcessor& p, EditorState& s) : proc_(p), st_(s) {
     for (auto* k : { &vol_, &pan_, &cutoff_, &send1_, &send2_ }) addAndMakeVisible(k);
     addAndMakeVisible(seq_);
     addAndMakeVisible(fx_);
+    addAndMakeVisible(open_);
+    open_.onClick = [this] { if (st_.openPlugin) st_.openPlugin(st_.layer); };
+    open_.setTooltip("The plugin's own window (or double-click the slot)");
     seq_.onClick = [this] { st_.selectPage(3); };
     fx_.onClick = [this] { st_.selectPage(4); };
     st_.addChangeListener(this);
@@ -248,7 +288,7 @@ void LayerSettings::rebind() {
     const int l = st_.layer;
     vol_.bind(proc_.layerParam(l, Volume));
     pan_.bind(proc_.layerParam(l, Pan));
-    cutoff_.bind(proc_.layerParam(l, Cutoff));
+    cutoff_.bind(proc_.layerParam(l, Transpose));
     send1_.bind(proc_.layerParam(l, Send1));
     send2_.bind(proc_.layerParam(l, Send2));
     for (auto* k : { &vol_, &pan_, &cutoff_, &send1_, &send2_ }) k->setColour2(theme::layerColour(l));
@@ -265,11 +305,13 @@ void LayerSettings::resized() {
     layoutGrid(row2.removeFromLeft(row2.getWidth() * 2 / 3), 2, 74, { &send1_, &send2_ });
     seq_.setBounds(row2.removeFromTop(34).reduced(6, 3));
     fx_.setBounds(row2.removeFromTop(34).reduced(6, 3));
+    r.removeFromTop(8);
+    open_.setBounds(r.removeFromTop(32).reduced(6, 0));
 }
 
 void LayerSettings::paint(juce::Graphics& g) {
     auto r = getLocalBounds().reduced(12, 4);
-    theme::drawHeader(g, r.removeFromTop(18), "Layer " + juce::String(st_.layer + 1) + " settings");
+    theme::drawHeader(g, r.removeFromTop(18), "Slot " + juce::String(st_.layer + 1) + " settings");
     theme::drawHeader(g, getLocalBounds().reduced(12, 4).withTrimmedTop(20 + 74).removeFromTop(18), "Sends");
 }
 

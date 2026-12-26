@@ -8,7 +8,7 @@
 #pragma once
 
 #include "PluginProcessor.h"
-#include "ui/Pages.h"
+#include "ui/HostUi.h"
 
 namespace blenda::desktop {
 
@@ -36,15 +36,15 @@ private:
     TopBar top_;
     LayerList layers_;
     LayerSettings layerSettings_;
-    InstrumentBrowser browser_;
-    MacroBar macros_;
+    PatchBrowser browser_;
+    BlendBar macros_;
     KeyboardArea keyboard_;
-    SoundsPage sounds_;
-    InstrumentPage instrument_;
+    PluginBrowserPage plugins_;
     MixPage mix_;
+    BlendPage blend_;
     SequencePage sequence_;
     EffectsPage effects_;
-    PluginsPage plugins_;
+    PluginWindows windows_ { proc_ };
     juce::OwnedArray<juce::TextButton> tabs_;
     juce::TooltipWindow tooltips_ { this, 600 };
     int shownPage_ = -1;

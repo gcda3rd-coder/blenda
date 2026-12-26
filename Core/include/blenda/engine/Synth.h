@@ -57,6 +57,8 @@ public:
     // An outside instrument (e.g. a hosted VST3) as a layer's sound source; nullptr = Blenda's own sound.
     // Set while audio processing is suspended.
     void setExternal(int layer, ExternalSource* e) noexcept { layers_[size_t(layer)].setExternal(e); }
+    void setExternalOnly(bool b) noexcept { externalOnly_ = b; for (auto& l : layers_) l.setExternalOnly(b); }   // plugin-host mode
+    bool isExternalOnly() const noexcept { return externalOnly_; }
     ExternalSource* external(int layer) const noexcept { return layers_[size_t(layer)].external(); }
 
     // UI-thread readouts
@@ -76,6 +78,7 @@ private:
 
     params::Store store_;
     std::array<Layer, params::kNumLayers> layers_;
+    bool externalOnly_ = false;
     std::array<Engines, params::kNumLayers> engines_;
     std::array<LayerSnapshot, params::kNumLayers> snaps_;
     std::array<std::array<std::atomic<int>, kTargetsPerMacro>, kMacros> macroParam_;

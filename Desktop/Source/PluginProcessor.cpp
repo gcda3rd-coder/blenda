@@ -40,14 +40,11 @@ BlendaProcessor::BlendaProcessor()
     for (auto& c : layerCategory_) c = "Oscillators";
     events_.reserve(2048);
     synth_.setSampleBank(bank_.get());
-    if (const char* env = std::getenv("BLENDA_LIBRARY")) libraryFolder_ = juce::File(env);
-    else libraryFolder_ = defaultLibraryFolder();
-    bank_->scanLibrary(libraryFolder_.getFullPathName().toStdString());
-    // start with the first piano, so the plugin makes a nice sound out of the box
-    const auto pianos = presets_.inCategory("Pianos");
-    const int concert = presets_.find("Pianos", "Concert Steinway");
-    if (bank_->numInstruments() > 0 && (concert >= 0 || !pianos.isEmpty())) loadPreset(concert >= 0 ? concert : pianos[0], true);
-    else initPreset();
+    // Blenda is a host for your own instruments: a slot plays only the plugin loaded into it
+    synth_.setExternalOnly(true);
+    host_->onChanged = [this] { if (onPresetChanged) onPresetChanged(); };
+    rescanPatches();
+    newPatch();
     startTimerHz(20);
 }
 
@@ -100,6 +97,7 @@ void BlendaProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiB
             playing = pos->getIsPlaying();
         }
     hostTempo_.store(tempo > 0 ? tempo : double(synth_.params().global(Tempo)), std::memory_order_relaxed);
+    updateBlend(n);
     float* L = buffer.getWritePointer(0);
     float* R = buffer.getNumChannels() > 1 ? buffer.getWritePointer(1) : nullptr;
     if (R) {
@@ -119,6 +117,27 @@ void BlendaProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiB
     renderPreview(L, R, n);
     for (int c = 2; c < buffer.getNumChannels(); ++c) buffer.clear(c, 0, n);
     midi.clear();
+}
+
+// the blend: a position on the square sets each slot's share (bilinear: slot 1 top left, 2 top right,
+// 3 bottom left, 4 bottom right), gliding there over Blend Glide
+void BlendaProcessor::updateBlend(int n) noexcept {
+    const auto& ps = synth_.params();
+    float target[kNumLayers] = { 1.f, 1.f, 1.f, 1.f };
+    if (ps.global(BlendOn) > 0.5f) {
+        const float x = std::clamp(ps.global(BlendX) * 0.01f, 0.f, 1.f), y = std::clamp(ps.global(BlendY) * 0.01f, 0.f, 1.f);
+        const float w[4] = { (1 - x) * (1 - y), x * (1 - y), (1 - x) * y, x * y };
+        // equal-power-ish: the middle isn't quieter than a corner
+        for (int l = 0; l < kNumLayers; ++l) target[l] = std::sqrt(w[l]);
+    }
+    const double sr = getSampleRate() > 0 ? getSampleRate() : 48000.0;
+    const float glide = std::max(1.f, ps.global(BlendGlide)) * 0.001f;
+    const float k = 1.f - std::exp(-float(n) / float(glide * sr));
+    for (int l = 0; l < kNumLayers; ++l) {
+        blendNow_[l] += (target[l] - blendNow_[l]) * k;
+        blendShown_[l].store(blendNow_[l], std::memory_order_relaxed);
+        if (auto* h = host_->hosted(l)) h->setBlend(blendNow_[l]);
+    }
 }
 
 void BlendaProcessor::renderPreview(float* L, float* R, int n) noexcept {
@@ -259,10 +278,107 @@ juce::File BlendaProcessor::saveUserPreset(const juce::String& name, const juce:
     return f;
 }
 
-int BlendaProcessor::getNumPrograms() { return std::max(1, presets_.size()); }
-void BlendaProcessor::setCurrentProgram(int index) { loadPreset(index); }
+// ---------------------------------------------------------------- patches (your setups) and slot presets
+juce::File BlendaProcessor::patchFolder() {
+    auto d = juce::File::getSpecialLocation(juce::File::userDocumentsDirectory).getChildFile("Blenda").getChildFile("Patches");
+    d.createDirectory();
+    return d;
+}
+
+juce::File BlendaProcessor::slotFolder() {
+    auto d = juce::File::getSpecialLocation(juce::File::userDocumentsDirectory).getChildFile("Blenda").getChildFile("Slot Presets");
+    d.createDirectory();
+    return d;
+}
+
+void BlendaProcessor::rescanPatches() {
+    patches_ = patchFolder().findChildFiles(juce::File::findFiles, true, "*.blendapatch");
+    patches_.sort();
+}
+
+void BlendaProcessor::newPatch() {
+    for (int l = 0; l < kNumLayers; ++l) host_->unload(l);
+    Preset init;
+    init.name = "New patch";
+    init.category = "";
+    init.apply(synth_, bank_.get(), nullptr, false);
+    for (int l = 0; l < kNumLayers; ++l) synth_.params().setLayer(l, On, 1.f);
+    currentPreset_ = -1;
+    presetName_ = "New patch";
+    presetCategory_ = "";
+    for (int l = 0; l < kNumLayers; ++l) { layerSound_[l].clear(); layerCategory_[l].clear(); }
+    syncParamsToHost();
+    updateHostDisplay(ChangeDetails().withProgramChanged(true));
+    if (onPresetChanged) onPresetChanged();
+}
+
+juce::File BlendaProcessor::savePatch(const juce::String& name, const juce::String& folder) {
+    auto dir = folder.trim().isEmpty() ? patchFolder() : patchFolder().getChildFile(juce::File::createLegalFileName(folder.trim()));
+    dir.createDirectory();
+    auto f = dir.getChildFile(juce::File::createLegalFileName(name.trim()) + ".blendapatch");
+    presetName_ = name.trim();
+    presetCategory_ = folder.trim();
+    juce::MemoryBlock mb;
+    getStateInformation(mb);
+    if (!f.replaceWithData(mb.getData(), mb.getSize())) return {};
+    rescanPatches();
+    currentPreset_ = patches_.indexOf(f);
+    if (onPresetChanged) onPresetChanged();
+    return f;
+}
+
+bool BlendaProcessor::loadPatch(const juce::File& f) {
+    juce::MemoryBlock mb;
+    if (!f.loadFileAsData(mb)) return false;
+    setStateInformation(mb.getData(), int(mb.getSize()));
+    presetName_ = f.getFileNameWithoutExtension();
+    presetCategory_ = f.getParentDirectory() == patchFolder() ? juce::String() : f.getParentDirectory().getFileName();
+    currentPreset_ = patches_.indexOf(f);
+    updateHostDisplay(ChangeDetails().withProgramChanged(true));
+    if (onPresetChanged) onPresetChanged();
+    return true;
+}
+
+juce::File BlendaProcessor::saveSlot(int layer, const juce::String& name) {
+    auto* h = host_->hosted(layer);
+    if (!h) return {};
+    juce::XmlElement root("BLENDASLOT");
+    root.addChildElement(h->description().createXml().release());
+    juce::MemoryBlock mb;
+    h->plugin().getStateInformation(mb);
+    root.setAttribute("state", mb.toBase64Encoding());
+    auto* ps = root.createNewChildElement("PARAMS");
+    for (int p = 0; p < kNumLayerParams; ++p)
+        ps->setAttribute(juce::String(kLayerDefs[p].id).replaceCharacter('.', '_'), synth_.params().layer(layer, LayerParam(p)));
+    auto f = slotFolder().getChildFile(juce::File::createLegalFileName(name.trim()) + ".blendaslot");
+    return root.writeTo(f) ? f : juce::File();
+}
+
+bool BlendaProcessor::loadSlot(int layer, const juce::File& f) {
+    auto xml = juce::XmlDocument::parse(f);
+    if (!xml || !xml->hasTagName("BLENDASLOT")) return false;
+    juce::PluginDescription d;
+    auto* dx = xml->getChildByName("PLUGIN");
+    if (!dx || !d.loadFromXml(*dx)) return false;
+    for (const auto& k : host_->instruments())
+        if (k.name == d.name && k.manufacturerName == d.manufacturerName) { d = k; break; }
+    if (auto* ps = xml->getChildByName("PARAMS"))
+        for (int p = 0; p < kNumLayerParams; ++p) {
+            const auto id = juce::String(kLayerDefs[p].id).replaceCharacter('.', '_');
+            if (ps->hasAttribute(id)) synth_.params().setLayer(layer, LayerParam(p), float(ps->getDoubleAttribute(id)));
+        }
+    juce::MemoryBlock state;
+    state.fromBase64Encoding(xml->getStringAttribute("state"));
+    juce::String error;
+    const bool ok = host_->load(layer, d, error, &state);
+    syncParamsToHost();
+    return ok;
+}
+
+int BlendaProcessor::getNumPrograms() { return std::max(1, patches_.size()); }
+void BlendaProcessor::setCurrentProgram(int index) { if (index >= 0 && index < patches_.size()) loadPatch(patches_[index]); }
 const juce::String BlendaProcessor::getProgramName(int index) {
-    return index >= 0 && index < presets_.size() ? juce::String(presets_[index].preset.name) : juce::String("Init");
+    return index >= 0 && index < patches_.size() ? patches_[index].getFileNameWithoutExtension() : juce::String("New patch");
 }
 
 void BlendaProcessor::nameLayer(int l, const juce::String& name) {
@@ -272,13 +388,14 @@ void BlendaProcessor::nameLayer(int l, const juce::String& name) {
 
 juce::String BlendaProcessor::layerName(int layer) const {
     if (host_->hosted(layer) || host_->missing(layer).isNotEmpty()) return layerTitle(layer);
+    if (synth_.isExternalOnly()) return "Empty slot";
     const int key = int(synth_.params().layer(layer, params::Engine) + 0.5f) * 1000 + int(synth_.params().layer(layer, Source) + 0.5f);
     // once the instrument itself is changed on the INSTRUMENT page, the slot shows what it plays now
     return layerSound_[layer].isNotEmpty() && key == layerSoundKey_[layer] ? layerSound_[layer] : layerTitle(layer);
 }
 
 juce::String BlendaProcessor::layerTitle(int layer) const {
-    if (auto* h = host_->hosted(layer)) return "VST3: " + h->description().name;
+    if (auto* h = host_->hosted(layer)) return h->description().name;
     if (host_->missing(layer).isNotEmpty()) return "Missing: " + host_->missing(layer);
     const int eng = int(synth_.params().layer(layer, params::Engine) + 0.5f);
     const int src = int(synth_.params().layer(layer, Source) + 0.5f);

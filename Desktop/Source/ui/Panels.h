@@ -16,7 +16,9 @@ struct EditorState : juce::ChangeBroadcaster {
     int layer = 0;   // selected layer
     bool wholeSound = false;   // SOUNDS page: load a sound into the selected layer (default) or replace all layers
     bool preview = true;       // play a short preview when a sound is clicked or scrolled to
-    int page = 0;    // 0 sounds, 1 instrument, 2 mix, 3 sequence, 4 effects, 5 plugins
+    int page = 0;    // 0 plugins, 1 mix, 2 blend, 3 sequence, 4 effects
+    std::function<void(int)> openPlugin;   // a slot's plugin window
+    std::function<void(int)> closePlugin;
     void selectLayer(int l) { if (l != layer) { layer = l; sendChangeMessage(); } }
     void selectPage(int p) { if (p != page) { page = p; sendChangeMessage(); } }
 };
@@ -45,7 +47,7 @@ private:
     BlendaProcessor& proc_;
     EditorState& st_;
     Knob master_ { "MAIN VOLUME" };
-    juce::TextButton prev_ { "<" }, next_ { ">" }, save_ { "SAVE" }, init_ { "INIT" }, library_ { "LIBRARY" };
+    juce::TextButton prev_ { "<" }, next_ { ">" }, save_ { "SAVE" }, init_ { "NEW" }, library_ { "LIBRARY" };
     juce::Rectangle<int> presetArea_, bpmArea_;
 };
 
@@ -63,7 +65,8 @@ private:
         void paint(juce::Graphics&) override;
         void resized() override;
         void mouseUp(const juce::MouseEvent&) override;
-        bool isInterestedInDragSource(const SourceDetails& d) override { return soundFromDrag(d.description) >= 0; }
+        void mouseDoubleClick(const juce::MouseEvent&) override;
+        bool isInterestedInDragSource(const SourceDetails& d) override { return d.description.toString().startsWith("blenda-plugin:"); }
         void itemDragEnter(const SourceDetails&) override { dropHover = true; repaint(); }
         void itemDragExit(const SourceDetails&) override { dropHover = false; repaint(); }
         void itemDropped(const SourceDetails& d) override;
@@ -73,6 +76,8 @@ private:
         bool dropHover = false;
     };
     void changeListenerCallback(juce::ChangeBroadcaster*) override { repaint(); for (auto& s : strips_) s->repaint(); }
+    void slotMenu(int layer);
+    std::unique_ptr<juce::FileChooser> chooser_;
     BlendaProcessor& proc_;
     EditorState& st_;
     std::vector<std::unique_ptr<Strip>> strips_;
@@ -91,8 +96,8 @@ private:
     void rebind();
     BlendaProcessor& proc_;
     EditorState& st_;
-    Knob vol_ { "VOL" }, pan_ { "PAN" }, cutoff_ { "FILTER" }, send1_ { "FX1 REVERB" }, send2_ { "FX2 DELAY" };
-    juce::TextButton seq_ { "SEQ" }, fx_ { "FX" };
+    Knob vol_ { "VOL" }, pan_ { "PAN" }, cutoff_ { "TRANSPOSE" }, send1_ { "FX1 REVERB" }, send2_ { "FX2 DELAY" };
+    juce::TextButton seq_ { "SEQ" }, fx_ { "FX" }, open_ { "OPEN PLUGIN" };
 };
 
 class InstrumentBrowser final : public juce::Component, private juce::ListBoxModel {

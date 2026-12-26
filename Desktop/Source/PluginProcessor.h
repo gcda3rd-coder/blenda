@@ -79,6 +79,19 @@ public:
 
     std::function<void()> onPresetChanged;   // the editor refreshes names, macros, pictures
 
+    // ---- patches: a whole setup (the four slots' plugins and their settings, Blenda's mix, blend, effects,
+    // sequencer) saved in Documents/Blenda/Patches; slot presets: one slot's plugin and settings
+    static juce::File patchFolder();
+    static juce::File slotFolder();
+    void rescanPatches();
+    const juce::Array<juce::File>& patches() const noexcept { return patches_; }
+    void newPatch();                                                 // four empty slots
+    juce::File savePatch(const juce::String& name, const juce::String& folder);
+    bool loadPatch(const juce::File&);
+    juce::File saveSlot(int layer, const juce::String& name);
+    bool loadSlot(int layer, const juce::File&);
+    float blendShare(int layer) const noexcept { return blendShown_[layer].load(std::memory_order_relaxed); }
+
     static constexpr int kPreviewSamplesMax = 8192;
 
 private:
@@ -93,6 +106,10 @@ private:
     void renderPreview(float* L, float* R, int n) noexcept;
 
     void timerCallback() override;          // host/interface sync and background instrument loading
+    void updateBlend(int n) noexcept;
+    float blendNow_[params::kNumLayers] = { 1.f, 1.f, 1.f, 1.f };
+    std::atomic<float> blendShown_[params::kNumLayers] { 1.f, 1.f, 1.f, 1.f };
+    juce::Array<juce::File> patches_;
     void syncParamsToHost();
     void queueInstrumentLoads();
     void afterLoad(const engine::Preset& p, int index, bool waitForSamples = false);

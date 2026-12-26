@@ -58,7 +58,11 @@ void HostedInstrument::render(float* L, float* R, int n) noexcept {
         if (outs >= 1) {
             const float* l = view.getReadPointer(0);
             const float* r = view.getReadPointer(outs >= 2 ? 1 : 0);
-            for (int i = 0; i < chunk; ++i) { L[done + i] += l[i]; R[done + i] += r[i]; }
+            // the blend: this slot's share of the mix, gliding to its target
+            const float target = blend_.load(std::memory_order_relaxed);
+            const float step = (target - gain_) / float(std::max(1, chunk));
+            for (int i = 0; i < chunk; ++i) { gain_ += step; L[done + i] += l[i] * gain_; R[done + i] += r[i] * gain_; }
+            gain_ = target;
         }
         done += chunk;
     }
@@ -110,11 +114,12 @@ private:
 
 // ============================================================ PluginHost
 PluginHost::PluginHost(engine::Synth& synth, juce::AudioProcessor& owner) : synth_(synth), owner_(owner) {
-    juce::addDefaultFormatsToManager(formats_);   // VST3 (and AU on macOS)
+    juce::addDefaultFormatsToManager(formats_);   // VST3 on Windows/Mac, AU/AUv3 on Mac and iPad
     loadSettings();
 }
 
 PluginHost::~PluginHost() {
+    alive_.reset();
     scanner_.reset();
     for (int l = 0; l < 4; ++l) synth_.setExternal(l, nullptr);
 }
@@ -130,18 +135,42 @@ void PluginHost::loadSettings() {
         if (auto* list = xml->getChildByName("KNOWNPLUGINS")) known_.recreateFromXml(*list);
         if (auto* folders = xml->getChildByName("FOLDERS"))
             for (auto* f : folders->getChildIterator()) extraFolders_.addIfNotAlreadyThere(f->getStringAttribute("path"));
+        if (auto* fav = xml->getChildByName("FAVOURITES"))
+            for (auto* f : fav->getChildIterator()) favourites_.addIfNotAlreadyThere(f->getStringAttribute("id"));
+        if (auto* rec = xml->getChildByName("RECENT"))
+            for (auto* f : rec->getChildIterator()) recent_.add(f->getStringAttribute("id"));
     }
 }
 
 void PluginHost::saveSettings() const {
     juce::XmlElement root("BLENDAPLUGINS");
-    if (auto list = known_.createXml()) root.addChildElement(list.release());
+    // the list is shared (Roomtone scans into it too): keep what another app found since this one read it
+    juce::KnownPluginList merged;
+    if (auto xml = juce::XmlDocument::parse(settingsFolder().getChildFile("plugins.xml")))
+        if (auto* list = xml->getChildByName("KNOWNPLUGINS")) merged.recreateFromXml(*list);
+    for (const auto& d : known_.getTypes()) merged.addType(d);
+    if (auto list = merged.createXml()) root.addChildElement(list.release());
     auto* folders = root.createNewChildElement("FOLDERS");
     for (const auto& f : extraFolders_) folders->createNewChildElement("FOLDER")->setAttribute("path", f);
+    auto* fav = root.createNewChildElement("FAVOURITES");
+    for (const auto& f : favourites_) fav->createNewChildElement("P")->setAttribute("id", f);
+    auto* rec = root.createNewChildElement("RECENT");
+    for (const auto& f : recent_) rec->createNewChildElement("P")->setAttribute("id", f);
     root.writeTo(settingsFolder().getChildFile("plugins.xml"));
 }
 
 juce::Array<juce::PluginDescription> PluginHost::instruments() const {
+    // pick up plug-ins another app (Roomtone) scanned since
+    const auto file = settingsFolder().getChildFile("plugins.xml");
+    if (!scanning_ && file.getLastModificationTime() != listTime_) {
+        listTime_ = file.getLastModificationTime();
+        if (auto xml = juce::XmlDocument::parse(file))
+            if (auto* list = xml->getChildByName("KNOWNPLUGINS")) {
+                juce::KnownPluginList other;
+                other.recreateFromXml(*list);
+                for (const auto& d : other.getTypes()) known_.addType(d);
+            }
+    }
     juce::Array<juce::PluginDescription> out;
     for (const auto& d : known_.getTypes())
         if (d.isInstrument && !d.name.equalsIgnoreCase("Blenda"))   // never Blenda inside Blenda
@@ -151,6 +180,26 @@ juce::Array<juce::PluginDescription> PluginHost::instruments() const {
                || (a.manufacturerName.equalsIgnoreCase(b.manufacturerName) && a.name.compareIgnoreCase(b.name) < 0);
     });
     return out;
+}
+
+juce::String PluginHost::idOf(const juce::PluginDescription& d) { return d.createIdentifierString(); }
+bool PluginHost::isFavourite(const juce::PluginDescription& d) const { return favourites_.contains(idOf(d)); }
+void PluginHost::setFavourite(const juce::PluginDescription& d, bool f) {
+    if (f) favourites_.addIfNotAlreadyThere(idOf(d)); else favourites_.removeString(idOf(d));
+    saveSettings();
+}
+juce::Array<juce::PluginDescription> PluginHost::recentInstruments() const {
+    juce::Array<juce::PluginDescription> out;
+    const auto all = instruments();
+    for (const auto& id : recent_)
+        for (const auto& d : all) if (idOf(d) == id) { out.add(d); break; }
+    return out;
+}
+void PluginHost::noteRecent(const juce::PluginDescription& d) {
+    recent_.removeString(idOf(d));
+    recent_.insert(0, idOf(d));
+    while (recent_.size() > 12) recent_.remove(recent_.size() - 1);
+    saveSettings();
 }
 
 juce::StringArray PluginHost::searchFolders() const {
@@ -204,11 +253,40 @@ void PluginHost::prepare(double sampleRate, int maxBlock) {
 bool PluginHost::load(int layer, const juce::PluginDescription& d, juce::String& error, const juce::MemoryBlock* state) {
     if (layer < 0 || layer >= 4) { error = "no such layer"; return false; }
     if (d.name.equalsIgnoreCase("Blenda")) { error = "Blenda cannot be loaded inside itself."; return false; }
+    bool async = false;
+    for (auto* f : formats_.getFormats())
+        if (f->getName() == d.pluginFormatName) async = f->requiresUnblockedMessageThreadDuringCreation(d);
+    if (async) {   // AUv3 (iPad, Mac): opened in the background
+        loadAsync(layer, d, state, nullptr);
+        return true;
+    }
     auto instance = formats_.createPluginInstance(d, sampleRate_, maxBlock_, error);
     if (!instance) {
         if (error.isEmpty()) error = "The plugin could not be opened.";
         return false;
     }
+    return install(layer, std::move(instance), d, state);
+}
+
+void PluginHost::loadAsync(int layer, const juce::PluginDescription& d, const juce::MemoryBlock* state,
+                           std::function<void(bool, juce::String)> done) {
+    auto st = std::make_shared<juce::MemoryBlock>(state ? *state : juce::MemoryBlock());
+    std::weak_ptr<int> alive = alive_;
+    formats_.createPluginInstanceAsync(d, sampleRate_, maxBlock_,
+        [this, layer, d, st, done, alive](std::unique_ptr<juce::AudioPluginInstance> instance, const juce::String& err) {
+            if (alive.expired()) return;
+            const bool ok = instance != nullptr && install(layer, std::move(instance), d, st->getSize() > 0 ? st.get() : nullptr);
+            if (!ok) {
+                missingName_[size_t(layer)] = d.name + (err.isNotEmpty() ? " (" + err + ")" : juce::String());
+                if (onChanged) onChanged();
+            }
+            if (done) done(ok, err);
+        });
+}
+
+bool PluginHost::install(int layer, std::unique_ptr<juce::AudioPluginInstance> instance, const juce::PluginDescription& d,
+                         const juce::MemoryBlock* state) {
+    noteRecent(d);
     auto hosted = std::make_unique<HostedInstrument>(std::move(instance), d);
     if (state != nullptr && state->getSize() > 0)
         hosted->plugin().setStateInformation(state->getData(), int(state->getSize()));

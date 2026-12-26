@@ -23,3 +23,9 @@ G(DlyFeedback, "dly.fb",        "Feedback",   0, 95, 35,     Lin,    Pct,  nullp
 G(DlyTone,     "dly.tone",      "Delay Tone", 0, 100, 60,    Lin,    Pct,  nullptr)
 G(DlyLevel,    "dly.level",     "Delay Level", -60, 6, 0,    Lin,    Db,   nullptr)
 G(Tempo,       "tempo",         "Tempo",      40, 240, 120,  Lin,    None, nullptr)   // when the host gives none
+// ---- blend: the four layers' plugins mixed by a position on a square (layer 1 top left, 2 top right,
+// 3 bottom left, 4 bottom right); off = each layer at its own volume
+G(BlendOn,     "blend.on",      "Blend",      0, 1, 0,       Bool,   None, nullptr)
+G(BlendX,      "blend.x",       "Blend X",    0, 100, 50,    Lin,    Pct,  nullptr)
+G(BlendY,      "blend.y",       "Blend Y",    0, 100, 50,    Lin,    Pct,  nullptr)
+G(BlendGlide,  "blend.glide",   "Blend Glide", 0, 2000, 120, Lin,    Ms,   nullptr)

@@ -6,19 +6,22 @@
 namespace blenda::desktop {
 
 namespace {
-const char* const kPages[] = { "SOUNDS", "INSTRUMENT", "MIX", "SEQUENCE", "EFFECTS", "PLUGINS" };
-constexpr int kNumPages = 6;
+const char* const kPages[] = { "PLUGINS", "MIX", "BLEND", "SEQUENCE", "EFFECTS" };
+constexpr int kNumPages = 5;
 constexpr int kTopH = 62, kLeftW = 262, kRightW = 262, kMacroH = 92, kKeysH = 96, kTabH = 34;
 } // namespace
 
 BlendaEditor::BlendaEditor(BlendaProcessor& p)
     : AudioProcessorEditor(p), proc_(p), top_(p, state_), layers_(p, state_), layerSettings_(p, state_), browser_(p, state_),
-      macros_(p), keyboard_(p), sounds_(p, state_), instrument_(p, state_), mix_(p, state_), sequence_(p, state_), effects_(p, state_), plugins_(p, state_) {
+      macros_(p), keyboard_(p), plugins_(p, state_), mix_(p, state_), blend_(p, state_), sequence_(p, state_), effects_(p, state_) {
     setLookAndFeel(&look_);
     addAndMakeVisible(root_);
     for (juce::Component* c : std::initializer_list<juce::Component*> { &top_, &layers_, &layerSettings_, &browser_, &macros_, &keyboard_ })
         root_.addAndMakeVisible(c);
-    for (juce::Component* c : std::initializer_list<juce::Component*> { &sounds_, &instrument_, &mix_, &sequence_, &effects_, &plugins_ }) root_.addChildComponent(c);
+    for (juce::Component* c : std::initializer_list<juce::Component*> { &plugins_, &mix_, &blend_, &sequence_, &effects_ }) root_.addChildComponent(c);
+    state_.openPlugin = [this](int l) { windows_.open(l); };
+    state_.closePlugin = [this](int l) { windows_.close(l); };
+    proc_.pluginHost().beforeRemove = [this](int l) { windows_.close(l); };   // never a window on a closed plugin
     for (int i = 0; i < kNumPages; ++i) {
         auto* b = tabs_.add(new juce::TextButton(kPages[i]));
         b->setRadioGroupId(1);
@@ -32,10 +35,9 @@ BlendaEditor::BlendaEditor(BlendaProcessor& p)
         juce::MessageManager::callAsync([safe] {
             if (!safe) return;
             safe->top_.refresh();
-            safe->macros_.refresh();
             safe->layers_.refresh();
             safe->browser_.refresh();
-            safe->instrument_.refresh();
+            safe->plugins_.rebuild();
             safe->repaint();
         });
     };
@@ -44,19 +46,20 @@ BlendaEditor::BlendaEditor(BlendaProcessor& p)
     setResizeLimits(kWidth * 2 / 3, kHeight * 2 / 3, kWidth * 2, kHeight * 2);
     if (auto* c = getConstrainer()) c->setFixedAspectRatio(double(kWidth) / double(kHeight));
     setSize(kWidth, kHeight);
-    macros_.refresh();
     startTimerHz(15);
 }
 
 BlendaEditor::~BlendaEditor() {
     proc_.onPresetChanged = nullptr;
+    proc_.pluginHost().beforeRemove = nullptr;
+    windows_.closeAll();
     state_.removeChangeListener(this);
     setLookAndFeel(nullptr);
 }
 
 void BlendaEditor::showPage(int p) {
     shownPage_ = p;
-    juce::Component* pages[] = { &sounds_, &instrument_, &mix_, &sequence_, &effects_, &plugins_ };
+    juce::Component* pages[] = { &plugins_, &mix_, &blend_, &sequence_, &effects_ };
     for (int i = 0; i < kNumPages; ++i) {
         pages[i]->setVisible(i == p);
         tabs_[i]->setToggleState(i == p, juce::dontSendNotification);
@@ -65,7 +68,6 @@ void BlendaEditor::showPage(int p) {
 
 void BlendaEditor::changeListenerCallback(juce::ChangeBroadcaster*) {
     if (state_.page != shownPage_) showPage(state_.page);
-    browser_.refresh();
     for (int i = 0; i < kNumPages; ++i) tabs_[i]->setColour(juce::TextButton::buttonOnColourId, theme::layerColour(state_.layer));
     repaint();
 }
@@ -74,8 +76,9 @@ void BlendaEditor::timerCallback() {
     layers_.refresh();
     top_.refresh();
     keyboard_.repaint();
+    macros_.repaint();
     switch (shownPage_) {
-    case 1: instrument_.refresh(); break;
+    case 2: blend_.refresh(); break;
     case 3: sequence_.refresh(); break;
     case 4: effects_.refresh(); break;
     default: break;
@@ -98,7 +101,7 @@ void BlendaEditor::resized() {
     auto tabs = r.removeFromTop(kTabH).reduced(8, 4);
     const int tw = tabs.getWidth() / kNumPages;
     for (auto* t : tabs_) t->setBounds(tabs.removeFromLeft(tw).reduced(2, 0));
-    for (juce::Component* c : std::initializer_list<juce::Component*> { &sounds_, &instrument_, &mix_, &sequence_, &effects_, &plugins_ }) c->setBounds(r);
+    for (juce::Component* c : std::initializer_list<juce::Component*> { &plugins_, &mix_, &blend_, &sequence_, &effects_ }) c->setBounds(r);
 }
 
 } // namespace blenda::desktop

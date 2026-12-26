@@ -49,6 +49,8 @@ public:
     // while audio processing is suspended; the caller keeps the object alive while it is set.
     void setExternal(ExternalSource* e) noexcept;
     ExternalSource* external() const noexcept { return ext_.load(std::memory_order_acquire); }
+    // Plugin-host mode: a layer with no outside instrument is silent (Blenda's own voices never play)
+    void setExternalOnly(bool b) noexcept { externalOnly_.store(b, std::memory_order_relaxed); }
 
 private:
     void voiceNoteOn(int note, float velocity, const LayerSnapshot& s) noexcept;
@@ -81,6 +83,7 @@ private:
     int arpPlayingCount_ = 0;
     dsp::Smoother gainL_, gainR_;
     std::atomic<ExternalSource*> ext_ { nullptr };
+    std::atomic<bool> externalOnly_ { false };
     std::array<int8_t, 128> extNote_ {};     // note sent to the outside instrument for each played key (-1 = none)
     float extBend_ = 0.f, extMod_ = 0.f;
 };
