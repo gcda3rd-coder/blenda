@@ -40,6 +40,7 @@ BlendaProcessor::BlendaProcessor()
     for (auto& c : layerCategory_) c = "Oscillators";
     events_.reserve(2048);
     synth_.setSampleBank(bank_.get());
+    scanSoundPacks();
     // Blenda is a host for your own instruments: a slot plays only the plugin loaded into it
     synth_.setExternalOnly(true);
     host_->onChanged = [this] { if (onPresetChanged) onPresetChanged(); };
@@ -137,6 +138,7 @@ void BlendaProcessor::updateBlend(int n) noexcept {
         blendNow_[l] += (target[l] - blendNow_[l]) * k;
         blendShown_[l].store(blendNow_[l], std::memory_order_relaxed);
         if (auto* h = host_->hosted(l)) h->setBlend(blendNow_[l]);
+        else synth_.setOwnGain(l, blendNow_[l]);
     }
 }
 
@@ -296,6 +298,67 @@ void BlendaProcessor::rescanPatches() {
     patches_.sort();
 }
 
+std::vector<BlendaProcessor::SoundPack>& BlendaProcessor::soundPacks() {
+    static std::vector<SoundPack> p;
+    return p;
+}
+
+void BlendaProcessor::addSoundPack(const juce::String& name, const juce::File& presets, const juce::File& instruments) {
+    if (!presets.isDirectory()) return;
+    for (auto& p : soundPacks()) if (p.presets == presets) return;
+    soundPacks().push_back({ name, presets, instruments });
+}
+
+void BlendaProcessor::scanSoundPacks() {
+    juce::Array<juce::File> done { libraryFolder_ };
+    for (auto& p : soundPacks())
+        if (p.instruments.isDirectory() && !done.contains(p.instruments)) {
+            done.add(p.instruments);
+            bank_->scanLibrary(p.instruments.getFullPathName().toStdString());
+        }
+}
+
+std::vector<BlendaProcessor::PackSound> BlendaProcessor::packSounds() const {
+    std::vector<PackSound> out;
+    for (auto& pack : soundPacks()) {
+        const auto& name = pack.name;
+        auto cats = pack.presets.findChildFiles(juce::File::findDirectories, false);
+        cats.sort();
+        for (auto& c : cats) {
+            auto files = c.findChildFiles(juce::File::findFiles, false, "*.json");
+            files.sort();
+            for (auto& f : files) {
+                // only sounds whose recordings are here (or that need none)
+                const auto j = juce::JSON::parse(f);
+                bool ok = true;
+                if (auto* src = j["sources"].getDynamicObject())
+                    for (auto& s : src->getProperties())
+                        if (bank_->find(s.value.toString().toStdString()) < 0) ok = false;
+                if (ok) out.push_back({ name, c.getFileName(), f.getFileNameWithoutExtension(), f });
+            }
+        }
+    }
+    return out;
+}
+
+bool BlendaProcessor::loadSoundIntoSlot(int layer, const juce::File& file) {
+    Preset p;
+    if (!p.parse(file.loadFileAsString().toStdString())) return false;
+    host_->unload(layer);
+    suspendProcessing(true);
+    p.applyLayer(synth_, bank_.get(), 0, layer, nullptr, false);
+    synth_.setOwnSound(layer, true);
+    synth_.params().setLayer(layer, On, 1.f);
+    suspendProcessing(false);
+    layerSound_[layer] = file.getFileNameWithoutExtension();
+    layerSoundKey_[layer] = int(synth_.params().layer(layer, params::Engine) + 0.5f) * 1000 + int(synth_.params().layer(layer, Source) + 0.5f);
+    layerCategory_[layer] = file.getParentDirectory().getFileName();
+    syncParamsToHost();
+    queueInstrumentLoads();
+    if (onPresetChanged) onPresetChanged();
+    return true;
+}
+
 void BlendaProcessor::newPatch() {
     for (int l = 0; l < kNumLayers; ++l) host_->unload(l);
     Preset init;
@@ -388,7 +451,7 @@ void BlendaProcessor::nameLayer(int l, const juce::String& name) {
 
 juce::String BlendaProcessor::layerName(int layer) const {
     if (host_->hosted(layer) || host_->missing(layer).isNotEmpty()) return layerTitle(layer);
-    if (synth_.isExternalOnly()) return "Empty slot";
+    if (synth_.isExternalOnly() && !synth_.ownSound(layer)) return "Empty slot";
     const int key = int(synth_.params().layer(layer, params::Engine) + 0.5f) * 1000 + int(synth_.params().layer(layer, Source) + 0.5f);
     // once the instrument itself is changed on the INSTRUMENT page, the slot shows what it plays now
     return layerSound_[layer].isNotEmpty() && key == layerSoundKey_[layer] ? layerSound_[layer] : layerTitle(layer);
@@ -449,6 +512,7 @@ void BlendaProcessor::setLibraryFolder(const juce::File& dir) {
     new (bank_.get()) engine::SampleBank();
     libraryFolder_ = dir;
     bank_->scanLibrary(dir.getFullPathName().toStdString());
+    scanSoundPacks();
     keep.apply(synth_, bank_.get(), nullptr, false);
     suspendProcessing(false);
     queueInstrumentLoads();
@@ -471,6 +535,9 @@ void BlendaProcessor::getStateInformation(juce::MemoryBlock& dest) {
     juce::String names;
     for (int l = 0; l < kNumLayers; ++l) names << layerSound_[l] << "~" << layerSoundKey_[l] << (l + 1 < kNumLayers ? "|" : "");
     root->setProperty("layerSounds", names);
+    juce::String own;
+    for (int l = 0; l < kNumLayers; ++l) own << (synth_.ownSound(l) ? "1" : "0");
+    root->setProperty("ownSounds", own);
     if (auto hosted = host_->saveState(); hosted->getNumChildElements() > 0)
         root->setProperty("hosted", hosted->toString(juce::XmlElement::TextFormat().singleLine().withoutHeader()));
     const juce::String json = juce::JSON::toString(juce::var(root.get()), true);
@@ -495,6 +562,9 @@ void BlendaProcessor::setStateInformation(const void* data, int size) {
     }
     const auto hosted = juce::parseXML(v.getProperty("hosted", "").toString());
     host_->restoreState(hosted.get());
+    const juce::String own = v.getProperty("ownSounds", "").toString();
+    for (int l = 0; l < kNumLayers; ++l) synth_.setOwnSound(l, own[l] == '1' && host_->hosted(l) == nullptr);
+    queueInstrumentLoads();
     if (onPresetChanged) onPresetChanged();
 }
 

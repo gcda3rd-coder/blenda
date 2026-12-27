@@ -90,6 +90,16 @@ public:
     bool loadPatch(const juce::File&);
     juce::File saveSlot(int layer, const juce::String& name);
     bool loadSlot(int layer, const juce::File&);
+    // ---- sound packs: the host app's own instruments (Roomtone's), playable in a slot in place of a plugin.
+    // A pack: <presets>/<Category>/*.json and the recordings they play, <instruments>/<Category>/*.sfz.
+    // Add them before creating the processor.
+    struct PackSound { juce::String pack, category, name; juce::File file; };
+    struct SoundPack { juce::String name; juce::File presets, instruments; };
+    static void addSoundPack(const juce::String& name, const juce::File& presets, const juce::File& instruments);
+    static std::vector<SoundPack>& soundPacks();
+    std::vector<PackSound> packSounds() const;
+    bool loadSoundIntoSlot(int layer, const juce::File& presetFile);
+    bool slotHasSound(int layer) const noexcept { return synth_.ownSound(layer); }
     float blendShare(int layer) const noexcept { return blendShown_[layer].load(std::memory_order_relaxed); }
 
     static constexpr int kPreviewSamplesMax = 8192;
@@ -112,6 +122,7 @@ private:
     juce::Array<juce::File> patches_;
     void syncParamsToHost();
     void queueInstrumentLoads();
+    void scanSoundPacks();
     void afterLoad(const engine::Preset& p, int index, bool waitForSamples = false);
 
     engine::Synth synth_;

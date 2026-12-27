@@ -295,6 +295,7 @@ bool PluginHost::install(int layer, std::unique_ptr<juce::AudioPluginInstance> i
     std::unique_ptr<HostedInstrument> old;
     owner_.suspendProcessing(true);   // the audio thread is not rendering while the layer's source changes
     synth_.setExternal(layer, hosted.get());
+    synth_.setOwnSound(layer, false);
     old = std::move(slots_[size_t(layer)]);
     slots_[size_t(layer)] = std::move(hosted);
     owner_.suspendProcessing(false);
@@ -310,6 +311,7 @@ void PluginHost::unload(int layer) {
     std::unique_ptr<HostedInstrument> old;
     owner_.suspendProcessing(true);
     synth_.setExternal(layer, nullptr);
+    synth_.setOwnSound(layer, false);
     old = std::move(slots_[size_t(layer)]);
     owner_.suspendProcessing(false);
     missingName_[size_t(layer)].clear();

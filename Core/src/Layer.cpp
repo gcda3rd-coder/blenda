@@ -94,7 +94,8 @@ void Layer::setExternal(ExternalSource* e) noexcept {
 }
 
 void Layer::voiceNoteOn(int note, float velocity, const LayerSnapshot& s) noexcept {
-    if (ext_.load(std::memory_order_acquire) == nullptr && externalOnly_.load(std::memory_order_relaxed)) return;   // empty slot
+    if (ext_.load(std::memory_order_acquire) == nullptr && externalOnly_.load(std::memory_order_relaxed)
+        && !ownSound_.load(std::memory_order_relaxed)) return;   // empty slot
     if (auto* e = ext_.load(std::memory_order_acquire)) {   // outside instrument: transpose, then pass the note on
         const int out = std::clamp(note + int(std::lround(s[Transpose])), 0, 127);
         if (extNote_[size_t(note)] >= 0) e->noteOff(extNote_[size_t(note)]);
@@ -302,7 +303,8 @@ void Layer::renderVoices(float* L, float* R, int n, const LayerSnapshot& s) noex
         e->render(L, R, n);
         return;
     }
-    if (externalOnly_.load(std::memory_order_relaxed)) return;   // plugin-host mode: no plugin, no sound
+    if (externalOnly_.load(std::memory_order_relaxed) && !ownSound_.load(std::memory_order_relaxed))
+        return;   // plugin-host mode: no plugin, no sound
     for (auto& v : voices_)
         if (v.active()) v.render(L, R, n, s, perf_);
 }
@@ -354,7 +356,8 @@ void Layer::render(float* L, float* R, int n, const LayerSnapshot& s, double tem
     }
     fx_->process(L, R, n, s, tempo);
     // volume and constant-power pan, smoothed
-    const float g = s.on(On) ? dsp::dbToGain(s[Volume]) : 0.f;
+    const float g = (s.on(On) ? dsp::dbToGain(s[Volume]) : 0.f)
+                  * (ownSound_.load(std::memory_order_relaxed) ? ownGain_.load(std::memory_order_relaxed) : 1.f);
     const float pan = s[Pan] * 0.01f;
     const float tl = g * std::sqrt(0.5f * (1.f - pan)) * 1.414f, trg = g * std::sqrt(0.5f * (1.f + pan)) * 1.414f;
     for (int i = 0; i < n; ++i) {

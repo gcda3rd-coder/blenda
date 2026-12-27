@@ -59,6 +59,9 @@ public:
     void setExternal(int layer, ExternalSource* e) noexcept { layers_[size_t(layer)].setExternal(e); }
     void setExternalOnly(bool b) noexcept { externalOnly_ = b; for (auto& l : layers_) l.setExternalOnly(b); }   // plugin-host mode
     bool isExternalOnly() const noexcept { return externalOnly_; }
+    void setOwnSound(int layer, bool b) noexcept { layers_[size_t(layer)].setOwnSound(b); }   // plays in host mode
+    bool ownSound(int layer) const noexcept { return layers_[size_t(layer)].ownSound(); }
+    void setOwnGain(int layer, float g) noexcept { layers_[size_t(layer)].setOwnGain(g); }
     ExternalSource* external(int layer) const noexcept { return layers_[size_t(layer)].external(); }
 
     // UI-thread readouts

@@ -402,7 +402,7 @@ void BlendBar::paint(juce::Graphics& g) {
         auto bar = m.removeFromTop(8).toFloat();
         g.setColour(theme::line);
         g.fillRoundedRectangle(bar, 3.f);
-        const float share = proc_.pluginHost().hosted(l) ? proc_.blendShare(l) : 0.f;
+        const float share = (proc_.pluginHost().hosted(l) || proc_.slotHasSound(l)) ? proc_.blendShare(l) : 0.f;
         g.setColour(c);
         g.fillRoundedRectangle(bar.withWidth(bar.getWidth() * share * share), 3.f);
     }

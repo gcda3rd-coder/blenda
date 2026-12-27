@@ -51,6 +51,10 @@ public:
     ExternalSource* external() const noexcept { return ext_.load(std::memory_order_acquire); }
     // Plugin-host mode: a layer with no outside instrument is silent (Blenda's own voices never play)
     void setExternalOnly(bool b) noexcept { externalOnly_.store(b, std::memory_order_relaxed); }
+    // ...unless one of Blenda's own sounds was put in the slot (a sound pack's instrument)
+    void setOwnSound(bool b) noexcept { ownSound_.store(b, std::memory_order_relaxed); }
+    bool ownSound() const noexcept { return ownSound_.load(std::memory_order_relaxed); }
+    void setOwnGain(float g) noexcept { ownGain_.store(g, std::memory_order_relaxed); }   // its share of a blend
 
 private:
     void voiceNoteOn(int note, float velocity, const LayerSnapshot& s) noexcept;
@@ -84,6 +88,8 @@ private:
     dsp::Smoother gainL_, gainR_;
     std::atomic<ExternalSource*> ext_ { nullptr };
     std::atomic<bool> externalOnly_ { false };
+    std::atomic<bool> ownSound_ { false };
+    std::atomic<float> ownGain_ { 1.f };
     std::array<int8_t, 128> extNote_ {};     // note sent to the outside instrument for each played key (-1 = none)
     float extBend_ = 0.f, extMod_ = 0.f;
 };

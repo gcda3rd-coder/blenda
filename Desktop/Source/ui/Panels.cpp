@@ -138,7 +138,8 @@ void LayerList::Strip::paint(juce::Graphics& g) {
     auto& host = proc.pluginHost();
     const bool sel = owner.st_.layer == index;
     auto* h = host.hosted(index);
-    const bool on = proc.synth().params().layer(index, On) > 0.5f && h != nullptr;
+    const bool own = h == nullptr && proc.slotHasSound(index);   // one of the app's own sounds
+    const bool on = proc.synth().params().layer(index, On) > 0.5f && (h != nullptr || own);
     const auto col = theme::layerColour(index);
     auto r = getLocalBounds().toFloat().reduced(1.f);
     theme::drawPanel(g, r, sel ? theme::panelHi.brighter(0.05f) : theme::panelHi);
@@ -163,6 +164,12 @@ void LayerList::Strip::paint(juce::Graphics& g) {
         g.setColour(juce::Colours::white.withAlpha(on ? 1.f : 0.5f));
         g.setFont(theme::font(20.f, true));
         g.drawText(h->description().name.substring(0, 1).toUpperCase(), badge, juce::Justification::centred);
+    } else if (own) {
+        g.setGradientFill(juce::ColourGradient(col.brighter(0.2f), badge.getX(), badge.getY(), col.darker(0.5f), badge.getRight(), badge.getBottom(), false));
+        g.fillRoundedRectangle(badge, 9.f);
+        g.setColour(juce::Colours::white.withAlpha(on ? 1.f : 0.5f));
+        g.setFont(theme::font(20.f, true));
+        g.drawText(proc.layerName(index).substring(0, 1).toUpperCase(), badge, juce::Justification::centred);
     } else {
         g.setColour(theme::line);
         g.drawRoundedRectangle(badge.reduced(1.f), 9.f, 1.5f);
@@ -170,20 +177,22 @@ void LayerList::Strip::paint(juce::Graphics& g) {
         g.setFont(theme::font(22.f));
         g.drawText("+", badge, juce::Justification::centred);
     }
-    const juce::String name = h ? h->description().name : host.missing(index).isNotEmpty() ? "Not installed: " + host.missing(index) : juce::String("Empty slot");
+    const juce::String name = h ? h->description().name : own ? proc.layerName(index) : host.missing(index).isNotEmpty() ? "Not installed: " + host.missing(index) : juce::String("Empty slot");
     g.setColour(on ? theme::text : theme::textDim);
     g.setFont(theme::font(13.5f, true));
     g.drawText(name, 70, 22, getWidth() - 80, 18, juce::Justification::centredLeft, true);
     g.setColour(theme::textDim);
     g.setFont(theme::font(11.f));
-    juce::String sub = h ? h->description().manufacturerName + (on ? "" : "  (off)") : juce::String("pick or drag in an instrument");
+    juce::String sub = h ? h->description().manufacturerName + (on ? "" : "  (off)")
+                     : own ? proc.layerCategory(index) + (on ? "" : "  (off)")
+                           : juce::String("pick or drag in an instrument (right-click: sounds)");
     if (h && proc.synth().params().layer(index, ArpOn) > 0.5f) sub << "  |  SEQ";
     g.drawText(sub, 70, 40, getWidth() - 80, 16, juce::Justification::centredLeft, true);
     // its share of the blend
     const float w = float(getWidth() - 82);
     g.setColour(theme::line);
     g.fillRoundedRectangle(70.f, 62.f, w, 4.f, 2.f);
-    const float share = h ? proc.blendShare(index) : 0.f;
+    const float share = (h || own) ? proc.blendShare(index) : 0.f;
     g.setColour(col.withAlpha(0.9f));
     g.fillRoundedRectangle(70.f, 62.f, w * share * share, 4.f, 2.f);
 }
@@ -195,6 +204,7 @@ void LayerList::Strip::mouseUp(const juce::MouseEvent& e) {
 
 void LayerList::Strip::mouseDoubleClick(const juce::MouseEvent&) {
     if (owner.proc_.pluginHost().hosted(index)) { if (owner.st_.openPlugin) owner.st_.openPlugin(index); }
+    else if (owner.proc_.slotHasSound(index)) owner.slotMenu(index);
     else owner.st_.selectPage(0);   // empty: to the plugins
 }
 
@@ -208,12 +218,25 @@ void LayerList::slotMenu(int l) {
     const auto rec = host.recentInstruments();
     for (int i = 0; i < rec.size(); ++i) recent.addItem(100 + i, rec[i].name + "  (" + rec[i].manufacturerName + ")");
     m.addSubMenu("Recently used", recent, rec.size() > 0);
+    // the host app's own instruments (Roomtone's sounds), played by Blenda in this slot
+    const auto sounds = proc_.packSounds();
+    std::map<juce::String, std::map<juce::String, juce::PopupMenu>> packs;
+    for (size_t i = 0; i < sounds.size(); ++i) packs[sounds[i].pack][sounds[i].category].addItem(1000 + int(i), sounds[i].name);
+    for (auto& [pack, cats] : packs) {
+        juce::PopupMenu pm;
+        for (auto& [c, sub] : cats) pm.addSubMenu(c, sub);
+        m.addSubMenu(pack, pm);
+    }
     m.addSeparator();
     m.addItem(3, "Save slot preset...", h != nullptr);
     m.addItem(4, "Load slot preset...");
     m.addSeparator();
-    m.addItem(5, "Clear slot", h != nullptr || host.missing(l).isNotEmpty());
-    m.showMenuAsync({}, [this, l, rec](int r) {
+    m.addItem(5, "Clear slot", h != nullptr || host.missing(l).isNotEmpty() || proc_.slotHasSound(l));
+    m.showMenuAsync({}, [this, l, rec, sounds](int r) {
+        if (r >= 1000 && r - 1000 < int(sounds.size())) {
+            if (st_.closePlugin) st_.closePlugin(l);
+            proc_.loadSoundIntoSlot(l, sounds[size_t(r - 1000)].file);
+        }
         auto& hst = proc_.pluginHost();
         if (r == 1 && st_.openPlugin) st_.openPlugin(l);
         if (r == 2) st_.selectPage(0);
