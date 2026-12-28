@@ -31,6 +31,9 @@ jobs:
       - name: Build AU (macOS)
         if: runner.os == 'macOS'
         run: cmake --build build --config Release --target Blenda_AU -j4
+      - name: Add the manual
+        shell: bash
+        run: cp "docs/Blenda Manual.pdf" build/Desktop/Blenda_artefacts/Release/
       - uses: actions/upload-artifact@v4
         with:
           name: Blenda-${{ runner.os }}
