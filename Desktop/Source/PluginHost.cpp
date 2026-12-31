@@ -24,6 +24,9 @@ void HostedInstrument::prepare(double sampleRate, int maxBlock) {
     const int ch = std::max({ 2, plugin_->getTotalNumInputChannels(), plugin_->getTotalNumOutputChannels() });
     buffer_.setSize(ch, maxBlock_, false, true, false);
     midi_.ensureSize(4096);
+    delayL_.assign(size_t(sampleRate * 1.0) + 8, 0.f);   // up to a second of alignment
+    delayR_.assign(delayL_.size(), 0.f);
+    delayPos_ = 0;
 }
 
 void HostedInstrument::noteOn(int note, float velocity) noexcept {
@@ -61,7 +64,21 @@ void HostedInstrument::render(float* L, float* R, int n) noexcept {
             // the blend: this slot's share of the mix, gliding to its target
             const float target = blend_.load(std::memory_order_relaxed);
             const float step = (target - gain_) / float(std::max(1, chunk));
-            for (int i = 0; i < chunk; ++i) { gain_ += step; L[done + i] += l[i] * gain_; R[done + i] += r[i] * gain_; }
+            // lined up with the slowest hosted plugin: this one's sound waits the difference
+            const int want = delayL_.empty() ? 0 : std::min(int(delayL_.size()) - 1, std::max(0, alignTo_.load(std::memory_order_relaxed) - latency()));
+            if (want != delayNow_) { std::fill(delayL_.begin(), delayL_.end(), 0.f); std::fill(delayR_.begin(), delayR_.end(), 0.f); delayNow_ = want; }
+            const int size = int(delayL_.size());
+            for (int i = 0; i < chunk; ++i) {
+                gain_ += step;
+                float a = l[i], b = r[i];
+                if (delayNow_ > 0) {
+                    const int rd = (delayPos_ - delayNow_ + size) % size;
+                    delayL_[size_t(delayPos_)] = a; delayR_[size_t(delayPos_)] = b;
+                    a = delayL_[size_t(rd)]; b = delayR_[size_t(rd)];
+                    delayPos_ = (delayPos_ + 1) % size;
+                }
+                L[done + i] += a * gain_; R[done + i] += b * gain_;
+            }
             gain_ = target;
         }
         done += chunk;

@@ -17,6 +17,7 @@
 #include <atomic>
 #include <functional>
 #include <memory>
+#include <vector>
 
 namespace blenda::desktop {
 
@@ -37,9 +38,15 @@ public:
     void allNotesOff() noexcept override;
     void render(float* L, float* R, int n) noexcept override;
     void setBlend(float g) noexcept { blend_.store(g, std::memory_order_relaxed); }   // this slot's share (0..1)
+    int latency() const noexcept { return plugin_ ? std::max(0, plugin_->getLatencySamples()) : 0; }
+    // lines this slot up with the slowest one: its output waits (alignTo - its own delay) samples
+    void alignTo(int samples) noexcept { alignTo_.store(std::max(0, samples), std::memory_order_relaxed); }
 
 private:
     std::atomic<float> blend_ { 1.f };
+    std::atomic<int> alignTo_ { 0 };
+    std::vector<float> delayL_, delayR_;   // the alignment delay
+    int delayPos_ = 0, delayNow_ = 0;
     float gain_ = 1.f;
     std::unique_ptr<juce::AudioPluginInstance> plugin_;
     juce::PluginDescription desc_;
@@ -75,6 +82,13 @@ public:
     static juce::String idOf(const juce::PluginDescription&);
     void unload(int layer);
     HostedInstrument* hosted(int layer) const noexcept { return slots_[size_t(layer)].get(); }
+    // the delay the hosted plugins add (the slowest one, in samples); the others are lined up to it
+    int alignLatency() noexcept {
+        int m = 0;
+        for (auto& sl : slots_) if (sl) m = std::max(m, sl->latency());
+        for (auto& sl : slots_) if (sl) sl->alignTo(m);
+        return m;
+    }
     juce::String missing(int layer) const { return missingName_[size_t(layer)]; }   // saved plugin not installed
     void prepare(double sampleRate, int maxBlock);
 

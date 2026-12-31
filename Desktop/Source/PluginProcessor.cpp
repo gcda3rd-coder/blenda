@@ -501,6 +501,10 @@ void BlendaProcessor::syncParamsToHost() {
 void BlendaProcessor::timerCallback() {
     syncParamsToHost();          // macro or preset changes made by Blenda itself
     queueInstrumentLoads();      // a source picked in the interface or by automation
+    if (host_) {                 // the hosts it runs in line other tracks up with your plugins' delay
+        const int lat = host_->alignLatency();
+        if (lat != getLatencySamples()) setLatencySamples(lat);
+    }
 }
 
 void BlendaProcessor::setLibraryFolder(const juce::File& dir) {
